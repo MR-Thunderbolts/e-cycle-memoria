@@ -7,16 +7,16 @@ def cell(cls, icon, title, body, chip=None):
     return c + '</div>'
 
 D['BMC'] = '<figure class="bmc2 dark-fig"><div class="bg">' + \
- cell('k1', 'handshake', 'Socios clave', '<p>Pañiwe, alianza ancla por confirmar. Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje. TRAEE, posible financiador futuro.</p>', ('Supuesto', 'w')) + \
- cell('k2', 'construction', 'Actividades clave', '<p>Desarrollar el software de gestión y la web ciudadana. Mantener vigentes los datos de puntos.</p>') + \
+ cell('k1', 'handshake', 'Socios clave', '<p>Pañiwe, operador piloto objetivo (sin contacto aún). Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje.</p>', ('Supuesto', 'w')) + \
+ cell('k2', 'construction', 'Actividades clave', '<p>Configurar el software para el operador piloto y desarrollar la web ciudadana. Mantener vigentes los datos de puntos.</p>') + \
  cell('k3', 'inventory_2', 'Recursos clave', '<p>MVP publicado, sistema de diseño y alianza técnica de backend y logística.</p>') + \
- cell('k4 hi', 'diamond', 'Propuesta de valor', '<div class="who"><span class="ib"><span class="ms">business</span></span><b>Operador</b></div><p>Gestión y trazabilidad por aparato y categoría, rutas por sector y reportes para la Ley REP, más volumen domiciliario.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Ciudadano</b></div><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p>') + \
+ cell('k4 hi', 'diamond', 'Propuesta de valor', '<div class="who"><span class="ib"><span class="ms">business</span></span><b>Operador</b></div><p>Trazabilidad por aparato y categoría, herramientas para organizar su logística de retiro (agrupar por sector, rutas) y reportes para la Ley REP. Sin flota de e-cycle.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Ciudadano</b></div><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p>') + \
  cell('k5', 'support_agent', 'Relación', '<p>Piloto acompañado con el operador y soporte continuo.</p>') + \
- cell('k6', 'hub', 'Canales', '<p>Web app (PWA) para el ciudadano, sin tienda de apps. Venta directa al operador. Municipio como puente.</p>') + \
- cell('k7', 'groups', 'Segmentos', '<div class="who"><span class="ib"><span class="ms">payments</span></span><b>Paga</b></div><p>Operadores de gestión de RAEE con puntos y campañas.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Usa</b></div><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p>', ('Supuesto', 'w')) + \
- cell('k8', 'receipt_long', 'Estructura de costos', '<p>Desarrollo y hosting del software; incorporación de comercios para el canje. La logística del retiro la asume el operador. Montos por estimar.</p>', ('Por estimar', 'g')) + \
- cell('k9 hi', 'trending_up', 'Fuentes de ingreso', '<p>Licencia de software más un fee por tonelada certificada, como ReSimple. e-cycle no puede ser Sistema de Gestión (Ley REP, art. 10): es proveedor tecnológico.</p>', ('Supuesto · validar con Pañiwe', 'w')) + \
- '</div><figcaption class="cap">Fig. 5.9 · Modelo de negocio, primer borrador (I+E III, evaluación 3). El operador paga por gestión y trazabilidad; el ciudadano usa gratis.</figcaption></figure>'
+ cell('k6', 'hub', 'Canales', '<p>Web app (PWA) para el ciudadano, sin tienda de apps. Venta directa al operador piloto. Municipio como puente.</p>') + \
+ cell('k7', 'groups', 'Segmentos', '<div class="who"><span class="ib"><span class="ms">payments</span></span><b>Podría pagar</b></div><p>Operador piloto de RAEE (hipótesis) o, como alternativa, el productor y su sistema de gestión.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Usa</b></div><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p>', ('Supuesto', 'w')) + \
+ cell('k8', 'receipt_long', 'Estructura de costos', '<p>Desarrollo y hosting del software; incorporación de comercios para el canje. La logística y la flota del retiro son del operador. Montos por estimar.</p>', ('Por estimar', 'g')) + \
+ cell('k9 hi', 'trending_up', 'Fuentes de ingreso', '<p>Hipótesis: configuración y licencia al operador piloto, más cobro variable por aparato o tonelada trazada; alternativa: suscripción del productor o su sistema de gestión. e-cycle no es Sistema de Gestión (Ley 20.920, art. 20) ni opera flota propia.</p>', ('Hipótesis · validar con un operador', 'w')) + \
+ '</div><figcaption class="cap">Fig. 5.9 · Modelo de negocio, primer borrador (I+E III, evaluación 3). Quién paga es una hipótesis (operador piloto o productor y su sistema de gestión); el ciudadano usa gratis.</figcaption></figure>'
 
 # ---------- Mapa de navegación ----------
 tabs = [

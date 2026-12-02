@@ -3,7 +3,7 @@ BLOCKS = {}
 
 BLOCKS['FIGS'] = '''
 <div class="stats">
-  <div class="stat"><b>5,5 %</b><span>del RAEE recolectado en 2017 vino de hogares (313 de 5.677 t)</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
+  <div class="stat"><b>5,5 %</b><span>del RAEE recolectado en 2017 llegó por entrega directa y puntos verdes (313 de 5.677 t): proxy, no mide solo hogares</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
   <div class="stat"><b>3,4 %</b><span>de los RAEE generados recibió tratamiento formal</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
   <div class="stat"><b>94 %</b><span>se declara poco o nada informado sobre la Ley REP</span><small><a href="#ref-unab">IPP UNAB, 2024</a></small></div>
   <div class="stat"><b>3 → 45 %</b><span>meta de recolección del DS 22, del primer al décimo año</span><small><a href="#ref-ds22">DS 22, 2026</a></small></div>
@@ -83,21 +83,21 @@ BLOCKS['RESULTS'] = '''
 
 BLOCKS['BMC'] = '''
 <div class="bmc">
-  <div class="b1"><span class="eyebrow">Socios clave</span><p>Pañiwe, alianza ancla por confirmar. Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje. TRAEE, posible financiador futuro.</p></div>
-  <div class="b2"><span class="eyebrow">Actividades clave</span><p>Desarrollar el software de gestión y la web ciudadana. Mantener vigentes los datos de puntos.</p></div>
+  <div class="b1"><span class="eyebrow">Socios clave</span><p>Pañiwe, operador piloto objetivo (sin contacto aún). Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje.</p></div>
+  <div class="b2"><span class="eyebrow">Actividades clave</span><p>Configurar el software para el operador piloto y desarrollar la web ciudadana. Mantener vigentes los datos de puntos.</p></div>
   <div class="b3"><span class="eyebrow">Recursos clave</span><p>MVP publicado, sistema de diseño y alianza técnica de backend y logística.</p></div>
-  <div class="b4"><span class="eyebrow">Propuesta de valor</span><div class="vp2"><span class="tag pay">Operador · paga</span><p>Gestión y trazabilidad por aparato y categoría, rutas por sector y reportes para la Ley REP, más volumen domiciliario.</p><span class="tag use">Ciudadano · usa</span><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p></div></div>
+  <div class="b4"><span class="eyebrow">Propuesta de valor</span><div class="vp2"><span class="tag pay">Operador piloto · podría pagar</span><p>Trazabilidad por aparato y categoría, herramientas para organizar su logística de retiro (agrupar por sector, rutas) y reportes para la Ley REP. Sin flota de e-cycle.</p><span class="tag use">Ciudadano · usa</span><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p></div></div>
   <div class="b5"><span class="eyebrow">Relación</span><p>Piloto acompañado con el operador y soporte continuo.</p></div>
-  <div class="b6"><span class="eyebrow">Canales</span><p>Web app para el ciudadano. Venta directa al operador. Municipio como puente.</p></div>
-  <div class="b7"><span class="eyebrow">Segmentos</span><span class="tag pay">Paga</span><p>Operadores de gestión de RAEE con puntos y campañas.</p><span class="tag use">Usa</span><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p></div>
-  <div class="b8"><span class="eyebrow">Costos</span><p>Desarrollo y hosting; incorporación de comercios. La logística del retiro la asume el operador. Montos por estimar.</p></div>
-  <div class="b9"><span class="eyebrow">Ingresos</span><p>Licencia de software más fee por tonelada certificada. e-cycle no puede ser Sistema de Gestión (Art. 10).</p></div>
+  <div class="b6"><span class="eyebrow">Canales</span><p>Web app para el ciudadano. Venta directa al operador piloto. Municipio como puente.</p></div>
+  <div class="b7"><span class="eyebrow">Segmentos</span><span class="tag pay">Podría pagar</span><p>Operador piloto de RAEE (hipótesis) o, como alternativa, el productor y su sistema de gestión.</p><span class="tag use">Usa</span><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p></div>
+  <div class="b8"><span class="eyebrow">Costos</span><p>Desarrollo y hosting; incorporación de comercios. La logística y la flota del retiro son del operador. Montos por estimar.</p></div>
+  <div class="b9"><span class="eyebrow">Ingresos</span><p>Hipótesis: configuración y licencia al operador piloto, más cobro variable por aparato o tonelada trazada; alternativa: suscripción del productor o su sistema de gestión. e-cycle no es Sistema de Gestión (Art. 20) ni opera flota propia.</p></div>
 </div>
-<p class="cap"><span class="chip c-sup">Supuesto</span> Primer borrador del modelo de negocio (I+E III, evaluación 3). Se valida con un operador.</p>
+<p class="cap"><span class="chip c-sup">Supuesto</span> Primer borrador del modelo de negocio (I+E III, evaluación 3), ajustado a software para un operador piloto con logística del operador. Proyección: se valida con un operador.</p>
 '''
 
 A = [
- ("A","Benchmark de 7 casos","Tabla completa de modelos de negocio revisados (sept. 2026)","2.3","Por adjuntar",None),
+ ("A","Benchmark de casos","Tabla de modelos de negocio revisados (sept. 2026); lo que no tiene fuente se retiró del texto","2.3","Por adjuntar",None),
  ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6","PDF entregado",None),
  ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1)","Mirada técnica del consultor del proyecto","4.1","PDF entregado",None),
  ("D","Memoria de Título, EV1","Primera versión de la memoria. Versión histórica: algunas cifras se corrigieron en el cap. 1","—","PDF entregado",None),
