@@ -47,7 +47,7 @@ R = [100, 190, 280]
 sectors = [(90, 210, "CIUDADANÍA Y COMERCIO"), (-30, 90, "OPERACIÓN Y VALORIZACIÓN"), (210, 330, "ESTADO Y SISTEMA DE GESTIÓN")]
 nodes = [
  ("Hogar · vecinos", 0, 150, "ok"), ("Comercios del canje", 1, 150, "proj"), ("Reciclapp", 2, 150, "ref"),
- ("Pañiwe", 0, 30, "warn"), ("Midas Chile", 1, -12, "ref"), ("Chilenter", 1, 32, "ref"), ("ReSimple · envases", 2, 62, "ref"),
+ ("Pañiwe", 0, 30, "warn"), ("Midas Chile", 1, -12, "ref"), ("Chilenter", 1, 32, "ref"), ("Recicladores de base", 1, 55, "ref"), ("ReSimple · envases", 2, 62, "ref"),
  ("Municipalidad La Florida", 0, 270, "ok"), ("TRAEE", 1, 318, "ref"), ("Productores obligados", 2, 298, "ref"), ("MMA · SMA", 2, 242, "ref"),
 ]
 col = {"ok": "#1DE9B6", "warn": "#F29B38", "ref": "#8E9492", "proj": "#8E9492"}

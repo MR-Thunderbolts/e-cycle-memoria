@@ -71,3 +71,18 @@ for code,name,gi in R:
 D['NINER']=('<figure class="niner"><div class="nr-axis"><span>Más circular</span><i></i><span>Menos circular</span></div><ol>'+li+'</ol>'
  '<div class="nr-g">'+''.join(f'<span class="g{i}">{g}</span>' for i,g in enumerate(grp))+'</div>'
  '<figcaption class="cap">Fig. 3.1 · Escalera de estrategias de circularidad (9R), adaptada de <a href="#ref-potting">Potting et al. (2017)</a>. En menta, dónde actúa e-cycle.</figcaption></figure>')
+
+
+# ---------- 5.3.1 Recorrido de un aparato (SVG del borrador, con clases propias) ----------
+import os as _os, re as _re
+_svg = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'diagrama-flujo-solucion.svg')).read()
+_svg = _re.sub(r'<style>.*?</style>', '', _svg, flags=_re.S)
+_svg = _re.sub(r'<metadata>.*?</metadata>', '', _svg, flags=_re.S)
+_svg = _re.sub(r'\sxmlns:c2pa="[^"]*"', '', _svg)
+_svg = _re.sub(r'class="([^"]+)"', lambda m: 'class="' + ' '.join('fs-' + c for c in m.group(1).split()) + '"', _svg)
+for _v in ('prs','exs','pjs','outs','line'): _svg = _svg.replace(f'var(--{_v})', f'var(--fs-{_v})')
+_svg = _svg.replace('aria-labelledby="t d"','aria-labelledby="fs-t fs-d"').replace('<title id="t">','<title id="fs-t">').replace('<desc id="d">','<desc id="fs-d">')
+_svg = _svg.replace('<svg ', '<svg class="fs-svg" ', 1)
+D['FLOW'] = ('<figure class="flowsol">' + _svg +
+  '<figcaption class="cap">Fig. 5.3 · Recorrido de un aparato en e-cycle. Verde: existe hoy. Ámbar punteado: propuesto, no implementado. '
+  'Violeta punteado: proyección o hipótesis sin validar. Gris: actor externo a e-cycle.</figcaption></figure>')
