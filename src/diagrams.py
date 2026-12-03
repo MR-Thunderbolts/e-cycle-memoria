@@ -3,7 +3,7 @@ D = {}
 
 # ---------- 1.3 Cadena de porqués ----------
 rungs = [
- ("Problema","Los RAEE de los hogares casi no llegan al circuito formal: el canal doméstico fue el 5,5 % de lo recolectado en 2017.","ver","MMA, FCh y E2BIZ, 2019"),
+ ("Problema","Los RAEE de los hogares casi no llegan al circuito formal: solo el 5,5 % de lo recolectado en 2017 llegó por entrega directa y puntos verdes (proxy del canal no empresarial).","ver","MMA, FCh y E2BIZ, 2019"),
  ("¿Por qué? 1","Los hogares guardan los aparatos en vez de entregarlos: 7 de 12 los dejan en un cajón.","ver","Encuesta propia, n = 12"),
  ("¿Por qué? 2","No saben dónde llevarlos (62,5 %) y el esfuerzo es desproporcionado al objeto (50 % menciona distancia u horarios).","ver","Encuesta propia, n = 12"),
  ("¿Por qué? 3","La recolección formal está pensada para el canal empresa (94 % de lo recolectado); el hogar no tiene un canal propio.","int","Dato verificado · lectura del autor"),
@@ -19,8 +19,8 @@ D['LADDER'] = '<figure class="ladder">' + ''.join(
 D['GAP'] = '''
 <figure class="gapbar">
   <div class="gb-head"><span class="eyebrow">RAEE recolectado en Chile, 2017 · 5.677 t</span></div>
-  <div class="gb-bar"><div class="gb-e" style="--w:94.5%"><span>Empresas e instituciones · 5.364 t · 94 %</span></div><div class="gb-h" style="--w:5.5%"></div></div>
-  <div class="gb-lab"><b>313 t · 5,5 %</b> vino de hogares</div>
+  <div class="gb-bar"><div class="gb-e" style="--w:94.5%"><span>Convenios con empresas gestoras · 5.364 t · 94 %</span></div><div class="gb-h" style="--w:5.5%"></div></div>
+  <div class="gb-lab"><b>313 t · 5,5 %</b> por entrega directa, puntos verdes y campañas (proxy: no mide solo hogares)</div>
   <figcaption class="cap">Fuente: <a href="#ref-mma2">MMA, FCh y E2BIZ (2019)</a>, Informe N.º 2, Cuadro 1.</figcaption>
 </figure>'''
 
@@ -41,7 +41,7 @@ D['DIAMOND'] = '''
   <g font-family="JetBrains Mono, monospace" font-size="11" fill="#8E9492" text-anchor="middle"><text x="240" y="248">Problema definido</text><text x="720" y="248">Solución evaluada</text></g>
 </svg>
 <div class="dd-cols">
-  <div><b>Descubrir</b><span>Investigación documental · encuesta exploratoria 2025 · benchmark de 7 casos · mapa de actores · visita a terreno</span></div>
+  <div><b>Descubrir</b><span>Investigación documental · encuesta exploratoria 2025 · benchmark de casos públicos · mapa de actores · visita a terreno</span></div>
   <div><b>Definir</b><span>5 porqués · FODA y PESTEL · pregunta y objetivos · requerimientos</span></div>
   <div><b>Desarrollar</b><span>Flujos en FigJam · sistema de diseño · prototipo Figma V2.1 · MVP en Vercel</span></div>
   <div><b>Entregar</b><span>Entrevista técnica · reunión municipal · focus group · Maze · revisión experta · iteración</span></div>
@@ -64,8 +64,8 @@ cx, cy = 400, 290
 rings = [(85,"Contacto directo"),(170,"Cadena de valorización"),(250,"Sistema y norma")]
 nodes = [
  ("Hogar · vecinos",0,250,"ok"),("Pañiwe",0,330,"warn"),("Municipalidad\nLa Florida",0,50,"ok"),("Comercios del canje",0,172,"proj"),
- ("Midas Chile",1,290,"ref"),("Chilenter",1,20,"ref"),("Reciclapp",1,235,"ref"),("Redciclach",1,195,"ref"),
- ("TRAEE",2,320,"ref"),("Productores\nobligados",2,30,"ref"),("MMA · SMA",2,255,"ref"),("ReSimple\n(modelo)",2,135,"ref"),
+ ("Midas Chile",1,290,"ref"),("Chilenter",1,20,"ref"),("Reciclapp",1,235,"ref"),
+ ("TRAEE",2,320,"ref"),("Productores\nobligados",2,30,"ref"),("MMA · SMA",2,255,"ref"),("ReSimple\n(envases)",2,135,"ref"),
 ]
 col = {"ok":"#1DE9B6","warn":"#F29B38","ref":"#6C7270","proj":"#6C7270"}
 svg = f'<svg viewBox="0 0 800 590" role="img" aria-label="Mapa de actores por proximidad al aparato en desuso">'
@@ -150,16 +150,16 @@ months=[(dt.date(2026,11,1),"Nov"),(dt.date(2026,12,1),"Dic")]
 hs='<figure class="hitos"><div class="ht-axis">'+''.join(f'<span style="left:{pos(d):.1f}%">{m}</span>' for d,m in months)+'<span style="left:0">Oct</span></div>'
 hs+='<div class="ht-row"><span class="ht-lab">Plan</span><div class="ht-track">'+''.join(f'<div class="ht-m p" style="left:{pos(d):.1f}%"><i></i><span>{t}<small>{d.day:02d}/{d.month:02d}</small></span></div>' for d,t in plan)+'</div></div>'
 hs+='<div class="ht-row"><span class="ht-lab">Real</span><div class="ht-track">'+''.join(f'<div class="ht-m r {c}" style="left:{pos(d):.1f}%"><i></i><span>{t}<small>{d.day:02d}/{d.month:02d}</small></span></div>' for d,t,c in real)+'</div></div>'
-hs+='<figcaption class="cap">Fig. 5.10 · Hitos del plan de implementación frente a lo ocurrido. El focus group (ciclo 1) se hizo en noviembre; su fecha exacta está por confirmar.</figcaption></figure>'
+hs+='<figcaption class="cap">Fig. 5.10 · Hitos del plan de implementación frente a lo ocurrido. El focus group (ciclo 1) se hizo el 12/11/2026.</figcaption></figure>'
 D['HITOS']=hs
 
 # ---------- Diagnóstico: FODA en cuadrantes ----------
 D['FODA'] = '''<figure class="foda2">
 <span class="ax ax-t">Interno</span><span class="ax ax-r">Externo</span><span class="ax ax-l">A favor</span><span class="ax ax-b">En contra</span>
 <div class="q f"><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
-<div class="q o"><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal doméstico casi vacío (313 de 5.677 t)</li><li>La Municipalidad abre un puente local</li></ul></div>
+<div class="q o"><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal de entrega directa y puntos verdes casi vacío (313 de 5.677 t, proxy)</li><li>La Municipalidad abre un puente local</li></ul></div>
 <div class="q d"><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, sin backend</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil</li></ul></div>
-<div class="q a"><h4>Amenazas</h4><ul><li>Los obligados priorizan el canal empresa (94 %)</li><li>Reciclapp y Redciclach ya operan en B2C</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
+<div class="q a"><h4>Amenazas</h4><ul><li>El canal formal es casi todo convenio con empresas (94 %)</li><li>Reciclapp ya opera retiros en B2C (campañas)</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
 <figcaption class="cap">Fig. DG.1 · FODA del proyecto a noviembre de 2026.</figcaption></figure>'''
 
 # ---------- 5.4 Componente de Retiro (igual a la app) ----------
@@ -202,7 +202,10 @@ D['PROTO'] = '''
     <span class="eyebrow">Pruébalo aquí</span>
     <h4>El producto, funcionando</h4>
     <p>El MVP en Vercel es la versión de mayor fidelidad, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o cambia a la pestaña de Figma para ver el prototipo que se testeó en Maze.</p>
-    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 12 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
 </div>
 '''
+from blocks import _qr, VERCEL, FIGMA
+D['PROTO'] = D['PROTO'].replace('QRVERCEL', _qr(VERCEL)).replace('QRFIGMA', _qr(FIGMA))

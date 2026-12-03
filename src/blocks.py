@@ -1,9 +1,19 @@
 # Bloques HTML que se insertan en los marcadores <!--X--> del contenido.
 BLOCKS = {}
 
+import io as _io
+def _qr(url):
+    import segno
+    buf = _io.BytesIO()
+    segno.make(url, error='m').save(buf, kind='svg', xmldecl=False, svgns=True, nl=False, scale=4, border=0, dark='#121212', light=None, omitsize=True, svgclass='qrsvg', lineclass=None)
+    return buf.getvalue().decode()
+VERCEL = 'https://e-cycle-tau.vercel.app'
+FIGMA = 'https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4'
+
+
 BLOCKS['FIGS'] = '''
 <div class="stats">
-  <div class="stat"><b>5,5 %</b><span>del RAEE recolectado en 2017 vino de hogares (313 de 5.677 t)</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
+  <div class="stat"><b>5,5 %</b><span>del RAEE recolectado en 2017 llegó por entrega directa y puntos verdes (313 de 5.677 t): proxy, no mide solo hogares</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
   <div class="stat"><b>3,4 %</b><span>de los RAEE generados recibió tratamiento formal</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
   <div class="stat"><b>94 %</b><span>se declara poco o nada informado sobre la Ley REP</span><small><a href="#ref-unab">IPP UNAB, 2024</a></small></div>
   <div class="stat"><b>3 → 45 %</b><span>meta de recolección del DS 22, del primer al décimo año</span><small><a href="#ref-ds22">DS 22, 2026</a></small></div>
@@ -40,10 +50,11 @@ BLOCKS['PROTO'] = '''
     <h4>El MVP, funcionando</h4>
     <p>Es la versión de mayor fidelidad del producto, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o ábrelo en tu celular.</p>
     <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/proto/jV6NVg7yiB1AiKIu9M7VG6" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
-    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 12 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
 </div>
-'''
+'''.replace('QRVERCEL', _qr(VERCEL)).replace('QRFIGMA', _qr(FIGMA))
 
 BLOCKS['CYCLES'] = '''
 <div class="cycles">
@@ -83,21 +94,21 @@ BLOCKS['RESULTS'] = '''
 
 BLOCKS['BMC'] = '''
 <div class="bmc">
-  <div class="b1"><span class="eyebrow">Socios clave</span><p>Pañiwe, alianza ancla por confirmar. Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje. TRAEE, posible financiador futuro.</p></div>
-  <div class="b2"><span class="eyebrow">Actividades clave</span><p>Desarrollar el software de gestión y la web ciudadana. Mantener vigentes los datos de puntos.</p></div>
+  <div class="b1"><span class="eyebrow">Socios clave</span><p>Pañiwe, operador piloto objetivo (sin contacto aún). Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje.</p></div>
+  <div class="b2"><span class="eyebrow">Actividades clave</span><p>Configurar el software para el operador piloto y desarrollar la web ciudadana. Mantener vigentes los datos de puntos.</p></div>
   <div class="b3"><span class="eyebrow">Recursos clave</span><p>MVP publicado, sistema de diseño y alianza técnica de backend y logística.</p></div>
-  <div class="b4"><span class="eyebrow">Propuesta de valor</span><div class="vp2"><span class="tag pay">Operador · paga</span><p>Gestión y trazabilidad por aparato y categoría, rutas por sector y reportes para la Ley REP, más volumen domiciliario.</p><span class="tag use">Ciudadano · usa</span><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p></div></div>
+  <div class="b4"><span class="eyebrow">Propuesta de valor</span><div class="vp2"><span class="tag pay">Operador piloto · usa</span><p>Trazabilidad por aparato y categoría, herramientas para organizar su logística de retiro (agrupar por sector, rutas) y reportes para la Ley REP. Sin flota de e-cycle.</p><span class="tag use">Ciudadano · usa</span><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p></div></div>
   <div class="b5"><span class="eyebrow">Relación</span><p>Piloto acompañado con el operador y soporte continuo.</p></div>
-  <div class="b6"><span class="eyebrow">Canales</span><p>Web app para el ciudadano. Venta directa al operador. Municipio como puente.</p></div>
-  <div class="b7"><span class="eyebrow">Segmentos</span><span class="tag pay">Paga</span><p>Operadores de gestión de RAEE con puntos y campañas.</p><span class="tag use">Usa</span><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p></div>
-  <div class="b8"><span class="eyebrow">Costos</span><p>Desarrollo y hosting; incorporación de comercios. La logística del retiro la asume el operador. Montos por estimar.</p></div>
-  <div class="b9"><span class="eyebrow">Ingresos</span><p>Licencia de software más fee por tonelada certificada. e-cycle no puede ser Sistema de Gestión (Art. 10).</p></div>
+  <div class="b6"><span class="eyebrow">Canales</span><p>Web app para el ciudadano. Venta directa al operador piloto. Municipio como puente.</p></div>
+  <div class="b7"><span class="eyebrow">Segmentos</span><span class="tag pay">Podría pagar</span><p>Sistema de gestión o productor (por el dato trazado), con el operador piloto como usuario del software. Hipótesis.</p><span class="tag use">Usa</span><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p></div>
+  <div class="b8"><span class="eyebrow">Costos</span><p>Desarrollo y hosting; incorporación de comercios. La logística y la flota del retiro son del operador. Montos por estimar.</p></div>
+  <div class="b9"><span class="eyebrow">Ingresos</span><p>Hipótesis híbrida, no validada con operadores: el operador piloto usa el software (configuración y licencia) y el sistema de gestión o el productor pagaría por el dato trazado, con un cobro variable por aparato o tonelada trazada. e-cycle no es Sistema de Gestión (Art. 20) ni opera flota propia.</p></div>
 </div>
-<p class="cap"><span class="chip c-sup">Supuesto</span> Primer borrador del modelo de negocio (I+E III, evaluación 3). Se valida con un operador.</p>
+<p class="cap"><span class="chip c-sup">Supuesto</span> Primer borrador del modelo de negocio (I+E III, evaluación 3), ajustado a software para un operador piloto con logística del operador. Proyección: se valida con un operador.</p>
 '''
 
 A = [
- ("A","Benchmark de 7 casos","Tabla completa de modelos de negocio revisados (sept. 2026)","2.3","Por adjuntar",None),
+ ("A","Benchmark de casos","Tabla de modelos de negocio revisados (sept. 2026); lo que no tiene fuente se retiró del texto","2.3","Por adjuntar",None),
  ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6","PDF entregado",None),
  ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1)","Mirada técnica del consultor del proyecto","4.1","PDF entregado",None),
  ("D","Memoria de Título, EV1","Primera versión de la memoria. Versión histórica: algunas cifras se corrigieron en el cap. 1","—","PDF entregado",None),

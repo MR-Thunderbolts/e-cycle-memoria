@@ -33,7 +33,7 @@ for x, lab, sub in [(0, "Inicio", "Aparatos que no salen del hogar"), (2*q, "Pro
     svg += f'<text x="{x}" y="6" text-anchor="{anchor}" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" fill="#4F5957">{sub}</text></g>'
 svg += '</svg>'
 methods = [
- ["Investigación documental", "Encuesta exploratoria 2025", "Benchmark de 7 casos", "Visita a terreno"],
+ ["Investigación documental", "Encuesta exploratoria 2025", "Benchmark de casos públicos", "Visita a terreno"],
  ["5 porqués", "FODA y PESTEL", "Pregunta y objetivos", "Requerimientos"],
  ["Flujos en FigJam", "Sistema de diseño v2", "Prototipo Figma V2.1", "MVP en Vercel"],
  ["Entrevista técnica", "Reunión municipal", "Focus group · Maze", "Revisión experta"],
@@ -46,8 +46,8 @@ cx, cy = 420, 330
 R = [100, 190, 280]
 sectors = [(90, 210, "CIUDADANÍA Y COMERCIO"), (-30, 90, "OPERACIÓN Y VALORIZACIÓN"), (210, 330, "ESTADO Y SISTEMA DE GESTIÓN")]
 nodes = [
- ("Hogar · vecinos", 0, 150, "ok"), ("Comercios del canje", 1, 150, "proj"), ("Reciclapp", 2, 122, "ref"), ("Redciclach", 2, 178, "ref"),
- ("Pañiwe", 0, 30, "warn"), ("Midas Chile", 1, -12, "ref"), ("Chilenter", 1, 32, "ref"), ("ReSimple · modelo", 2, 62, "ref"),
+ ("Hogar · vecinos", 0, 150, "ok"), ("Comercios del canje", 1, 150, "proj"), ("Reciclapp", 2, 150, "ref"),
+ ("Pañiwe", 0, 30, "warn"), ("Midas Chile", 1, -12, "ref"), ("Chilenter", 1, 32, "ref"), ("Recicladores de base", 1, 55, "ref"), ("ReSimple · envases", 2, 62, "ref"),
  ("Municipalidad La Florida", 0, 270, "ok"), ("TRAEE", 1, 318, "ref"), ("Productores obligados", 2, 298, "ref"), ("MMA · SMA", 2, 242, "ref"),
 ]
 col = {"ok": "#1DE9B6", "warn": "#F29B38", "ref": "#8E9492", "proj": "#8E9492"}
@@ -93,8 +93,8 @@ D['FODA'] = '''<figure class="swot">
     <div class="sw f"><b class="L">F</b><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
     <div class="sw d"><b class="L">D</b><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, sin backend</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil (75 %)</li></ul></div>
     <span class="sw-rh">Origen externo</span>
-    <div class="sw o"><b class="L">O</b><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal doméstico casi vacío (313 de 5.677 t)</li><li>La Municipalidad abre un puente local</li></ul></div>
-    <div class="sw a"><b class="L">A</b><h4>Amenazas</h4><ul><li>Los obligados priorizan el canal empresa (94 %)</li><li>Reciclapp y Redciclach ya operan en B2C</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
+    <div class="sw o"><b class="L">O</b><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal de entrega directa y puntos verdes casi vacío (313 de 5.677 t, proxy)</li><li>La Municipalidad abre un puente local</li></ul></div>
+    <div class="sw a"><b class="L">A</b><h4>Amenazas</h4><ul><li>El canal formal es casi todo convenio con empresas (94 %)</li><li>Reciclapp ya opera retiros en B2C (campañas)</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
   </div>
   <figcaption class="cap">Fig. DG.1 · Matriz FODA a noviembre de 2026.</figcaption>
 </figure>'''
@@ -164,13 +164,13 @@ for code, name, (p0, p1), real in rows:
             g += f'<span class="tbd" style="left:{x(p1):.2f}%"></span><span class="glab tb" style="left:calc({x(p1):.2f}% + 28px)">{lab}</span>'
     g += '</div></div>'
 g += f'<div class="today" data-d0="{d0.isoformat()}" data-d1="{d1.isoformat()}" hidden><span></span></div>'
-g += '</div><div class="legend lt"><span><i class="lg-pl"></i>Planificado</span><span><i class="lg-rb"></i>Realizado</span><span><i class="lg-w"></i>Sin respuesta</span><span><i class="lg-t"></i>Por confirmar</span><span><i class="lg-hoy"></i>Hoy</span></div>'
+g += '</div><div class="legend lt"><span><i class="lg-pl"></i>Planificado</span><span><i class="lg-rb"></i>Realizado</span><span><i class="lg-w"></i>Sin respuesta</span><span><i class="lg-t"></i>Pendiente</span><span><i class="lg-hoy"></i>Hoy</span></div>'
 g += '<figcaption class="cap">Fig. 5.10 · Carta Gantt del plan de implementación (Unidad 2) frente a lo ocurrido. La línea menta marca el día en que se lee.</figcaption></figure>'
 D['HITOS'] = g
 
 # ---------- 1.3 Cadena de porqués v2 ----------
 rungs = [
- ("P", "Problema", "Los RAEE de los hogares casi no llegan al circuito formal: el canal doméstico fue el 5,5 % de lo recolectado en 2017.", "ver", "MMA, FCh y E2BIZ, 2019"),
+ ("P", "Problema", "Los RAEE de los hogares casi no llegan al circuito formal: solo el 5,5 % de lo recolectado en 2017 llegó por entrega directa y puntos verdes (proxy del canal no empresarial).", "ver", "MMA, FCh y E2BIZ, 2019"),
  ("1", "¿Por qué?", "Los hogares guardan los aparatos en vez de entregarlos: 7 de 12 los dejan en un cajón.", "ver", "Encuesta propia, n = 12"),
  ("2", "¿Por qué?", "No saben dónde llevarlos (62,5 %) y el esfuerzo es desproporcionado al objeto (50 % menciona distancia u horarios).", "ver", "Encuesta propia, n = 12"),
  ("3", "¿Por qué?", "La recolección formal está pensada para el canal empresa (94 % de lo recolectado); el hogar no tiene un canal propio.", "int", "Dato verificado · lectura del autor"),

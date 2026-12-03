@@ -2,17 +2,23 @@
 
 ## Resumen {#resumen}
 
-En Chile, los residuos electrónicos de los hogares casi no llegan al circuito formal. En 2017, el canal doméstico aportó solo el 5,5 % de lo recolectado (313 de 5.677 toneladas) y apenas el 3,4 % de los RAEE generados se trató formalmente ([MMA, Fundación Chile y E2BIZ, 2019](#ref-mma2)). Además, el 94 % de la población se declara poco o nada informada sobre la Ley REP ([IPP UNAB, 2024](#ref-unab)).
+En Chile, los residuos electrónicos de los hogares casi no llegan al circuito formal. En 2017, solo el 5,5 % de lo recolectado (313 de 5.677 toneladas) llegó por canales de entrega directa y puntos verdes, y el 94 % por convenios con empresas; el aporte de los hogares es una parte de ese 5,5 %. Además, apenas el 3,4 % de los RAEE generados se trató formalmente ([MMA, Fundación Chile y E2BIZ, 2019](#ref-mma2)). Además, el 94 % de la población se declara poco o nada informada sobre la Ley REP ([IPP UNAB, 2024](#ref-unab)).
 
 e-cycle es una plataforma web que conecta a los hogares con los operadores que recolectan y valorizan residuos de aparatos eléctricos y electrónicos (RAEE). Su promesa combina clasificación, trazabilidad y educación. El proyecto se desarrolló con el Doble Diamante y un enfoque sistémico.
 
-Hoy existe un MVP de la capa ciudadana publicado en Vercel: es solo frontend, muestra 12 puntos reales de recolección en cinco comunas del sur de la Región Metropolitana y mantiene de ejemplo solo los comercios del canje. Se evaluó con usuarios en dos ciclos —un focus group presencial con cerca de 15 estudiantes de INACAP y un test no moderado en Maze con 12 personas— y con una revisión experta de diseño de producto. Las capas de Gestión y Conductor existen como diseño en Figma y quedan como proyección: no hubo conversación con un operador, por lo que la tesis B2B se declara no validada.
+Hoy existe un MVP de la capa ciudadana publicado en Vercel: es solo frontend, muestra 11 puntos reales de recolección en cinco comunas del sur de la Región Metropolitana y mantiene de ejemplo solo los comercios del canje. Se evaluó con usuarios en dos ciclos —un focus group presencial con cerca de 15 estudiantes de INACAP y un test no moderado en Maze con 12 personas— y con una revisión experta de diseño de producto. Las capas de Gestión y Conductor existen como diseño en Figma y quedan como proyección: no hubo conversación con un operador, por lo que la tesis B2B se declara no validada.
+
+<div class="stats">
+  <div class="stat"><b>5,5 %</b><span>de lo recolectado en 2017 llegó por entrega directa y puntos verdes (proxy, no solo hogares)</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
+  <div class="stat"><b>94 %</b><span>se declara poco o nada informado sobre la Ley REP</span><small><a href="#ref-unab">IPP UNAB, 2024</a></small></div>
+  <div class="stat"><b>91,7 %</b><span>completó la tarea de pedir un retiro en el test de Maze (11 de 12)</span><small>Evidencia propia, n = 12</small></div>
+</div>
 
 <p class="todo">Pendiente: reescribir el resumen con la voz del autor al cerrar el capítulo 6.</p>
 
 ## Abstract {#abstract}
 
-In Chile, household e-waste rarely reaches the formal system. In 2017 the residential channel accounted for only 5.5% of the e-waste collected (313 of 5,677 tonnes), and just 3.4% of the e-waste generated was formally treated (MMA, Fundación Chile & E2BIZ, 2019). In addition, 94% of the population reports knowing little or nothing about Chile's Extended Producer Responsibility law (IPP UNAB, 2024). e-cycle is a web platform that connects households with the operators that collect and recover waste electrical and electronic equipment (WEEE), built around classification, traceability and education. The citizen layer exists as a frontend-only MVP with sample data, tested with users in two cycles (an in-person focus group with about 15 students and an unmoderated Maze study with 12 participants) and reviewed by a senior product designer. The Management and Driver layers remain Figma designs; with no operator conversation, the B2B thesis is declared unvalidated.
+In Chile, household e-waste rarely reaches the formal system. In 2017, only 5.5% of the e-waste collected (313 of 5,677 tonnes) came through direct drop-off channels and green points, while 94% came from agreements with companies; households account for part of that 5.5%. Just 3.4% of the e-waste generated was formally treated (MMA, Fundación Chile & E2BIZ, 2019). In addition, 94% of the population reports knowing little or nothing about Chile's Extended Producer Responsibility law (IPP UNAB, 2024). e-cycle is a web platform that connects households with the operators that collect and recover waste electrical and electronic equipment (WEEE), built around classification, traceability and education. The citizen layer exists as a frontend-only MVP with sample data, tested with users in two cycles (an in-person focus group with about 15 students and an unmoderated Maze study with 12 participants) and reviewed by a senior product designer. The Management and Driver layers remain Figma designs; with no operator conversation, the B2B thesis is declared unvalidated.
 
 ## Introducción {#introduccion}
 
@@ -28,7 +34,9 @@ El documento se organiza en ocho capítulos. El primero delimita el tema, el cas
 
 Gestión de los residuos de aparatos eléctricos y electrónicos (RAEE) de origen doméstico en la Región Metropolitana, en el marco de la [Ley 20.920](#ref-ley) (Ley REP) y del [Decreto Supremo N.º 22 de 2025](#ref-ds22).
 
-La solución es una plataforma web de clasificación, trazabilidad y educación. Quien paga es la empresa operadora que recolecta y valoriza RAEE; quien usa la capa ciudadana es el hogar que tiene aparatos en desuso.
+La solución es una plataforma web de clasificación, trazabilidad y educación, planteada como software configurado para un operador piloto (Pañiwe es el operador objetivo, aún sin contacto) que además le facilita organizar su logística de retiro: agrupar solicitudes por sector, ordenar rutas y registrar cada aparato. e-cycle no es Sistema de Gestión (Art. 20 de la [Ley 20.920](#ref-ley)) ni opera una flota propia. Quien usa la capa ciudadana es el hogar que tiene aparatos en desuso.
+
+**Quién paga es una hipótesis, no validada con operadores.** Se plantea un modelo híbrido: el operador piloto usa el software y el sistema de gestión (o el productor), que es a quien la ley obliga a financiar la gestión ([Fundación Chile y MMA, 2019](#ref-fch), p. 7) y que contrata a los operadores, pagaría por el dato trazado. El modelo es una proyección. <span class="chip c-pro">Proyección</span>
 
 ## 1.2 Caso de investigación {#s1-2}
 
@@ -53,9 +61,9 @@ El 17/11/2026, Valeria Gutiérrez, de la Dirección de Medio Ambiente, Aseo, Orn
 
 <!--FIGS-->
 
-**Innovación.** Se revisaron siete casos (Reciclapp, Vínculo Verde, ReSimple, RLG/Reconomy, Karo Sambhav, Muta y Back Market). Ninguno cubre a la vez la clasificación por categoría legal del DS 22, la trazabilidad por aparato y una capa ciudadana.
+**Innovación.** En la información pública revisada (Reciclapp, ReBits y New Hope Ecotech) no se encontró una oferta que combine a la vez la clasificación por categoría legal del DS 22, la trazabilidad por aparato y una capa ciudadana. Es una lectura del autor, no una revisión sistemática. <span class="chip c-int">Interpretación del autor</span>
 
-**Viabilidad.** *Legal:* e-cycle no puede ser Sistema de Gestión, porque el Art. 10 de la Ley REP lo reserva a los productores; se posiciona como proveedor de software para los operadores. *Técnica:* existe un MVP de la capa ciudadana publicado y probado con usuarios. *Económica:* depende de validar la tarifa con un operador (ver 5.9).
+**Viabilidad.** *Legal:* e-cycle no puede ser Sistema de Gestión, porque el Art. 20 de la Ley 20.920 exige que los sistemas colectivos se integren exclusivamente por productores; se posiciona como software configurado para un operador piloto, sin flota propia. *Técnica:* existe un MVP de la capa ciudadana publicado y probado con usuarios. *Económica:* depende de validar quién paga (operador piloto o productor y su sistema de gestión) y a qué tarifa (ver 5.9); es una proyección no validada con operadores.
 
 ## 1.5 Objetivo general {#s1-5}
 
@@ -67,7 +75,9 @@ Diseñar una plataforma web de clasificación y trazabilidad de aparatos eléctr
 2. **Diseñar** el sistema en tres interfaces (ciudadano, conductor y panel del operador), con sus flujos de clasificación, retiro y trazabilidad por aparato.
 3. **Evaluar** los prototipos con usuarios y con expertos, para verificar que el recorrido ciudadano se completa sin ayuda.
 
-**Resultado del corte del 2 de noviembre (H1).** No hubo conversación con un operador: el correo exploratorio a Pañiwe (29/09) y el contacto directo obtenido por la Municipalidad (17/11) siguen sin respuesta. Según el criterio fijado de antemano, la tesis B2B se declara **no validada**. Como este es un proyecto académico, el alcance no cambia: la capa ciudadana es la que se construye y evalúa, y Gestión y Conductor se mantienen como **proyección diseñada** en Figma. <span class="chip c-pro">Proyección</span>
+**Resultado del corte del 2 de noviembre (H1).** Hasta esa fecha no hubo conversación con un operador: el correo exploratorio a Pañiwe (29/09) no tuvo respuesta. Según el criterio fijado de antemano, la tesis B2B se declara **no validada**. Como este es un proyecto académico, el alcance no cambia: la capa ciudadana es la que se construye y evalúa, y Gestión y Conductor se mantienen como **proyección diseñada** en Figma. <span class="chip c-pro">Proyección</span>
+
+**Actualización al 17 de noviembre.** El contacto directo obtenido por la Municipalidad el 17/11 tampoco tuvo respuesta. No hubo conversación con ningún operador y no se hará más contacto con Pañiwe, MSUR ni TRAEE para esta entrega: la información disponible es la definitiva y la tesis B2B queda **no validada**.
 
 ## 1.7 Metodología de diseño {#s1-7}
 
@@ -83,12 +93,12 @@ La [Ley 20.920](#ref-ley) obliga a los productores de productos prioritarios, en
 
 <!--TIMELINE-->
 
-- **Art. 10.** El Sistema de Gestión lo constituyen los productores obligados: e-cycle no puede ser uno.
-- **Art. 29.** Retiro en retail de más de 400 m², hoy a través de TRAEE.
-- **Art. 32.** Recolección domiciliaria coordinada por un GRANSIC: el horizonte hacia 2028.
-- **Art. 36.** Gestor registrado: posible evolución futura.
+- **Art. 20 (Ley 20.920).** Los sistemas colectivos de gestión se integran exclusivamente por productores: e-cycle no puede ser uno.
+- **Art. 29 (DS 22).** Los comercializadores de más de 400 m² deben convenir con un sistema de gestión una instalación de recepción de residuos, sin costo para el consumidor.
+- **Art. 32 (DS 22).** Recolección domiciliaria por los GRANSIC, al menos dos veces al año: el horizonte hacia 2028.
+- **Art. 36 (DS 22).** Los gestores deben inscribirse en la Ventanilla Única del RETC.
 
-**Posición del proyecto.** e-cycle es un "sistema operativo de operadores": software de gestión y trazabilidad para quienes recolectan y valorizan RAEE. La ventana 2026–2028 permite madurar el producto antes de que el cumplimiento del canal doméstico sea exigible. Según la Municipalidad de La Florida, Pañiwe participa en la mesa de trabajo del decreto y el orden entre actores llegará con el DS 22, porque hoy "no hay incentivo". <span class="chip c-int">Según la entrevistada</span>
+**Posición del proyecto.** e-cycle es un "sistema operativo de operadores": software de gestión y trazabilidad, configurado para un operador piloto, que además le facilita organizar su logística de retiro (la flota es del operador). La ventana 2026–2028 permite madurar el producto antes de que el cumplimiento del canal doméstico sea exigible. Según la Municipalidad de La Florida, Pañiwe participa en la mesa de trabajo del decreto y el orden entre actores llegará con el DS 22, porque hoy "no hay incentivo". <span class="chip c-int">Según la entrevistada</span>
 
 <p class="todo">Pendiente: tabla de metas por categoría desde el texto oficial del DS 22.</p>
 
@@ -96,19 +106,23 @@ La [Ley 20.920](#ref-ley) obliga a los productores de productos prioritarios, en
 
 <!--ACTORS-->
 
-Pañiwe es el único operador con que trabaja la Municipalidad de La Florida y la alianza ancla del proyecto, pero no ha respondido. Midas Chile (valorizador catalogado por el MMA, certificado R2v3) y Chilenter (reacondicionamiento) están aguas abajo. TRAEE es el sistema de gestión de referencia y un posible financiador futuro. Reciclapp y Redciclach son competencia y referencia en el espacio ciudadano; ReSimple gestiona envases y sirve solo como modelo de negocio.
+Pañiwe es el único operador con que trabaja la Municipalidad de La Florida y el operador objetivo del proyecto. Entre febrero y julio de 2026 participó, junto a TRAEE y la asociación de municipios MSUR, en un piloto de recolección de RAEE y pilas en Santiago, La Florida y San Bernardo ([Oyarzún, 2026a](#ref-desc-traee)). Ese piloto es público; e-cycle no participó en él y no tuvo contacto con Pañiwe, que no respondió el correo del 29/09 ni el contacto por la Municipalidad del 17/11: no hay alianza y no se hará más contacto para esta entrega. Midas Chile, valorizador de RAEE certificado bajo la norma R2 desde 2016 ([Oyarzún, 2026b](#ref-desc-midas)), y Chilenter, fundación vinculada al reciclaje electrónico ([Contenidos HN, 2018](#ref-chilenter)), están aguas abajo. TRAEE opera el primer sistema de gestión colectivo (GRANSIC) de RAEE y pilas, impulsado por la Cámara de Comercio de Santiago y la ASCC ([Oyarzún, 2026a](#ref-desc-traee)). Reciclapp ofrece retiros a domicilio en campañas puntuales ([Ducret, 2025](#ref-chocale)) y es referencia en el espacio ciudadano; ReSimple, sistema de gestión de envases, licita la recolección a terceros ([Fajardo, 2023](#ref-latercera)) y sirve de referencia de cómo fluye el financiamiento de la REP. Los recicladores de base son actores del sistema: la Ley 20.920 los define como quienes se dedican en forma directa y habitual a la recolección selectiva de residuos domiciliarios o asimilables e incluye su integración en la gestión ([Ley 20.920](#ref-ley)); el DS 22 exige que el plan de gestión incluya un plan de formalización de recicladores de base (art. 11 q) ([DS 22](#ref-ds22)), y para participar de la REP deben estar en el Registro Nacional de Recicladores de Base y certificar sus competencias con ChileValora ([MMA, 2026a](#ref-mma-rb)). e-cycle los considera parte del sistema y no competencia; derivarles aparatos sería una propuesta no validada con ellos.
 
+
+<blockquote class="pull"><p>«¿Pero dónde llegan? ¿Qué se hace?»</p><footer>Maricel Oñate, Electrónica Circular, sobre la trazabilidad de los puntos de recepción · <a href="#ref-desc-traee">Oyarzún, 2026a</a></footer></blockquote>
 
 ## 2.3 Estado del arte {#s2-3}
 
-Se revisaron siete casos en septiembre de 2026 ([Anexo A](#anexos)). Dejan dos lecciones:
+Se revisaron casos y actores con información pública verificable, citados en cada afirmación ([Anexo A](#anexos)). Dejan dos lecciones:
 
-1. **El modelo solo ciudadano no se sostiene en Chile.** El hogar no paga por reciclar; el ingreso tiene que venir del operador o del productor obligado.
-2. **Escala lo que se vuelve obligatorio.** ReSimple cobra una licencia de software más un fee por tonelada validada ante la autoridad.
+1. **El hogar no es quien paga.** La Ley 20.920 obliga a los productores a organizar y financiar la gestión ([Fundación Chile y MMA, 2019](#ref-fch), p. 7), y la literatura sobre REP describe el mismo diseño: el productor financia mediante un sistema colectivo y el cumplimiento de todos los actores, incluidos los que recolectan, es un problema de diseño del sistema ([Khetriwal et al., 2009](#ref-khetriwal)); el ingreso de un software de trazabilidad tiene que venir del operador o del productor obligado. <span class="chip c-int">Interpretación del autor</span>
+2. **El dinero de la REP baja desde el productor.** Los sistemas de gestión se financian con aportes de los productores y contratan operadores por licitación (ReSimple, [Fajardo, 2023](#ref-latercera)). El software de cumplimiento REP se ofrece a las empresas obligadas con suscripción anual (ReBits, [Llompart, 2023](#ref-rebits)); Rubicon, en Estados Unidos, cobra suscripción de software y opera con transportistas externos, sin activos propios ([Rosengren, 2021](#ref-rubicon)). Cómo cobraría e-cycle es una hipótesis por validar.
 
-En el espacio ciudadano, Reciclapp retira RAEE a domicilio y Redciclach opera contenedores inteligentes. Ambos resuelven la entrega; ninguno conecta lo que entrega el ciudadano con la información que el operador necesita para cumplir la REP. <span class="chip c-int">Interpretación del autor</span>
+En el espacio ciudadano, Reciclapp resuelve la entrega con campañas de retiro ([Ducret, 2025](#ref-chocale)). Hasta donde alcanza la información pública revisada, no conecta lo que entrega el ciudadano con la información que el operador necesita para cumplir la REP. <span class="chip c-int">Interpretación del autor</span>
 
-**Tendencias.** Cuatro tendencias empujan hacia un software de trazabilidad pagado por el operador: la obligación legal con fecha (DS 22, 2028), el canal domiciliario vacío (5,5 %), el software cobrado al obligado (ReSimple) y la trazabilidad e incentivos digitales ([Mugerwa et al., 2025](#ref-mugerwa)).
+El caso más cercano es el piloto de 2026 de TRAEE, MSUR y Pañiwe en La Florida, Santiago y San Bernardo ([Oyarzún, 2026a](#ref-desc-traee)): muestra que en la comuna ya hay un sistema de gestión y un operador recolectando, y que quien contrata al operador es el sistema de gestión. e-cycle no participó.
+
+**Tendencias.** Cuatro tendencias empujan hacia un software de trazabilidad: la obligación legal con fecha (DS 22, 2028), el canal de entrega directa y puntos verdes casi vacío (5,5 %, proxy), el software de cumplimiento que ya se ofrece al obligado (ReBits, [Llompart, 2023](#ref-rebits); New Hope Ecotech, [s. f.](#ref-newhope)) y los incentivos digitales al reciclaje ([Mugerwa et al., 2025](#ref-mugerwa)). Por eso el modelo se plantea como híbrido: el operador usa el software y el sistema de gestión o el productor pagaría por el dato trazado (hipótesis, no validada con operadores).
 
 <!--CH dg|DG|Diagnóstico general|Necesidades del ciudadano y el estado del proyecto frente a su entorno.-->
 
@@ -116,7 +130,7 @@ En el espacio ciudadano, Reciclapp retira RAEE a domicilio y Redciclach opera co
 
 | Necesidad | Prioridad | Cómo responde el MVP | Estado |
 |---|---|---|---|
-| Saber dónde llevar el aparato | Crítica | Mapa y lista de puntos, con la ficha de cada punto | Resuelta: 12 puntos reales en 5 comunas del sur |
+| Saber dónde llevar el aparato | Crítica | Mapa y lista de puntos, con la ficha de cada punto | Resuelta: 11 puntos reales en 5 comunas del sur |
 | Un esfuerzo proporcional al objeto | Alta | Retiro a domicilio desde 5 kg | Probada: 91,7 % de éxito <span class="chip c-sup">Quién retira: supuesto</span> |
 | Recibir algo a cambio | Alta | Beneficios y canje en comercios | Probada: 75 % de éxito, la tarea más débil |
 | Ver que la acción tuvo efecto | Alta | Dato educativo al terminar el escaneo | Parcial: no hay seguimiento tras la entrega |
@@ -131,39 +145,49 @@ En el espacio ciudadano, Reciclapp retira RAEE a domicilio y Redciclach opera co
 | Dimensión | Análisis |
 |---|---|
 | Político-legal | Ley 20.920 y DS 22/2025, con metas exigibles desde el 07/05/2028 |
-| Económico | Los modelos B2C puros no se sostienen; los SaaS cobrados a obligados sí escalan |
+| Económico | El financiamiento de la REP recae en los productores; el software de cumplimiento se ofrece al obligado con suscripción anual ([Llompart, 2023](#ref-rebits)) |
 | Social | El 94 % se declara poco o nada informado sobre la Ley REP |
-| Tecnológico | Trazabilidad con blockchain (Wee Chile) y sensores de llenado ya existen en el ecosistema |
+| Tecnológico | Plataformas de trazabilidad para productores ya existen en el ecosistema ([New Hope Ecotech, s. f.](#ref-newhope); [Llompart, 2023](#ref-rebits)) |
 | Ecológico | Solo el 3,4 % de los RAEE se trató formalmente en 2017 |
-| Legal | e-cycle no puede ser Sistema de Gestión (Art. 10) |
+| Legal | e-cycle no puede ser Sistema de Gestión (Art. 20 de la Ley 20.920) |
 
 <!--CH c3|03|Marco teórico|Las fuentes que explican el problema y respaldan las decisiones de diseño.-->
 
 ## 3.1 Magnitud del problema {#s3-1}
 
-En 2022 el mundo generó 62 millones de toneladas de RAEE y solo el 22 % se recolectó y recicló formalmente ([ITU y UNITAR, 2024](#ref-gem)). En Chile, la generación se estimó en 9,6 kg por habitante en 2017, con una proyección de 13,9 kg en 2027 ([MMA, FCh y E2BIZ, 2019](#ref-mma1), p. 8).
+En 2022 el mundo generó 62 millones de toneladas de RAEE y solo el 22,3 % se recolectó y recicló formalmente ([ITU y UNITAR, 2024](#ref-gem)). En Chile, la generación se estimó en 9,6 kg por habitante en 2017, con una proyección de 13,9 kg en 2027 ([MMA, FCh y E2BIZ, 2019](#ref-mma1), resumen ejecutivo).
 
-## 3.2 El canal doméstico chileno {#s3-2}
+## 3.2 El canal de entrega directa y puntos verdes {#s3-2}
 
-En 2017, de las 5.677 toneladas recolectadas, 5.364 (94 %) provinieron de empresas e instituciones y solo 313 (5,5 %) fueron de origen residencial. Apenas el 3,4 % de los RAEE generados recibió tratamiento formal ([MMA, FCh y E2BIZ, 2019](#ref-mma2), pp. 9–10).
+<blockquote class="pull"><p>«Entrega directa a plantas de pretratamiento: para el caso de industrias, comercio y comunidades»</p><footer>MMA, FCh y E2BIZ (2019), Informe N.º 2, p. 23 · <a href="#ref-mma2">ver referencia</a></footer></blockquote>
+
+En 2017, de las 5.677 toneladas de RAEE recolectadas en Chile, 5.364 (94 %) llegaron por convenios con empresas gestoras y 313 (5,5 %) por los canales de entrega directa, puntos verdes y campañas ([MMA, FCh y E2BIZ, 2019](#ref-mma2), Cuadro 1, p. 10). El informe define la entrega directa como la de "industrias, comercio y comunidades" (p. 23), por lo que ese 5,5 % no mide solo a los hogares: es un proxy, y el aporte residencial es menor o igual a esa cifra. Apenas el 3,4 % de los RAEE generados recibió tratamiento formal (p. 10).
 
 ## 3.3 Responsabilidad Extendida del Productor {#s3-3}
 
 La REP nace como un principio de política ambiental: extender la responsabilidad del fabricante a todo el ciclo de vida del producto, y en especial a su recuperación, reciclaje y disposición final después del consumo ([Lindhqvist, 2000](#ref-lindhqvist)). Chile la adopta con la [Ley 20.920](#ref-ley): los productores de aparatos eléctricos y electrónicos deben organizar y financiar la recolección y valorización por medio de sistemas de gestión, con metas que el [DS 22](#ref-ds22) hace exigibles desde 2028.
 
-**Qué implica para el diseño.** Si la obligación y el costo recaen en el productor y en quien gestiona por él, el que paga no es el hogar. Por eso e-cycle se plantea como software para el operador y no cobra al ciudadano. Además, como la ley reserva el rol de sistema de gestión a los productores organizados (art. 10), e-cycle solo puede ser proveedor tecnológico. <span class="chip c-int">Lectura del autor</span>
+**Qué implica para el diseño.** Si la obligación y el costo recaen en el productor y en quien gestiona por él, el que paga no es el hogar. Por eso e-cycle no cobra al ciudadano y se plantea como software configurado para un operador piloto; si el pagador resulta ser el sistema de gestión o el productor, el producto no cambia, cambia el cliente. Además, como el Art. 20 de la ley exige que los sistemas colectivos se integren exclusivamente por productores, e-cycle solo puede ser proveedor tecnológico. <span class="chip c-int">Lectura del autor</span>
 
 ## 3.4 Comportamiento: por qué no se recicla {#s3-4}
 
-La teoría del comportamiento planificado explica la intención de actuar a partir de tres factores: la actitud hacia la conducta, la presión social percibida y el control que la persona cree tener para realizarla ([Ajzen, 1991](#ref-ajzen)). Un metaanálisis de 37 muestras (18.410 personas) sobre reciclaje de RAEE encontró que la actitud, la efectividad percibida de las políticas y la comodidad se asocian con la intención de reciclar con efectos muy grandes, y que la intención se traduce en conducta ([Puzzo y Prati, 2024](#ref-puzzo1)). Un estudio posterior de los mismos autores midió la comodidad de los centros de acopio (cercanía, disponibilidad y experiencia de uso) y encontró que influye directamente en la conducta de reciclaje ([Puzzo y Prati, 2025](#ref-puzzo2)).
+La teoría del comportamiento planificado explica la intención de actuar a partir de tres factores: la actitud hacia la conducta, la presión social percibida y el control que la persona cree tener para realizarla ([Ajzen, 1991](#ref-ajzen)). Un metaanálisis de 37 muestras (18.410 personas) sobre reciclaje de RAEE encontró que la comodidad (ρ = 0,49) y las actitudes (ρ = 0,42) son los correlatos más fuertes de la intención de reciclar, y que la intención se asocia con la conducta (ρ = 0,42); son correlaciones con la intención, no mediciones de conducta ([Puzzo y Prati, 2024](#ref-puzzo1)). Un estudio posterior de los mismos autores analizó el efecto de los factores situacionales de comodidad en la conducta de reciclaje de RAEE ([Puzzo y Prati, 2025](#ref-puzzo2)).
+
+<div class="stats">
+  <div class="stat"><b>7 de 12</b><span>guardan su último aparato en un cajón</span><small>Encuesta exploratoria, 2025, no representativa</small></div>
+  <div class="stat"><b>62,5 %</b><span>de quienes no reciclaron no supo dónde llevarlo (5 de 8)</span><small>Encuesta exploratoria, 2025, no representativa</small></div>
+  <div class="stat"><b>10 de 12</b><span>dejan de usar un aparato cada 2 o 3 años o casi nunca</span><small>Maze, nov. 2026, n = 12</small></div>
+</div>
 
 La evidencia propia apunta en la misma dirección: el competidor real de e-cycle no es otro punto de reciclaje, sino la inercia de acumular. El 58,3 % guarda el aparato en un cajón y el 62,5 % de quienes no reciclaron no supo dónde llevarlo (encuesta exploratoria, n = 12, 2025). En Maze, 10 de 12 personas dejan de usar un aparato cada 2 o 3 años o casi nunca.
+
+Fuera de Chile se observa lo mismo. En una encuesta a 181 jóvenes británicos, solo el 33,7 % de los teléfonos que tuvieron volvió al sistema y los que se guardan pasan más tiempo guardados (3 años) que en uso (1 año y 11 meses) ([Wilson et al., 2017](#ref-wilson)). En Polonia, la razón más frecuente para acumular es un posible uso futuro ([Nowakowski, 2019](#ref-nowakowski)). Son muestras de otros contextos: respaldan la barrera, no su magnitud en Chile.
 
 **Qué implica para el diseño.** La barrera no parece ser la actitud, sino el control percibido: no saber dónde ni cómo. Por eso e-cycle invierte en encontrar el punto, saber qué recibe y pedir retiro, más que en convencer. <span class="chip c-int">Lectura del autor</span>
 
 ## 3.5 Incentivos {#s3-5}
 
-[Mugerwa, Chen, Kachule y Nakanwagi (2025)](#ref-mugerwa) encontraron que la motivación del usuario y la comodidad tecnológica determinan la adopción de una app de recompensas por reciclaje, y que los incentivos personalizados se asocian a mayor participación. e-cycle mantiene beneficios y canje, pero eliminó la gamificación: la motivación medida está dividida (41,7 % ambiental, 33,3 % por recompensa) y en Maze el beneficio concreto fue el segundo motivo de uso.
+[Shevchenko, Laitala y Danko (2019)](#ref-shevchenko) proponen un bono electrónico que compensa a los consumidores por los costos de transacción de entregar correctamente el aparato, y [Mugerwa, Chen, Kachule y Nakanwagi (2025)](#ref-mugerwa) diseñaron e implementaron una app móvil de recompensas para aumentar la participación en el reciclaje en ciudades en desarrollo. e-cycle mantiene beneficios y canje, pero eliminó la gamificación: la motivación medida está dividida (41,7 % ambiental, 33,3 % por recompensa) y en Maze el beneficio concreto fue el segundo motivo de uso.
 
 ## 3.6 Economía circular: reparar antes de reciclar {#s3-6}
 
@@ -171,11 +195,13 @@ La evidencia propia apunta en la misma dirección: el competidor real de e-cycle
 
 <!--NINER-->
 
-**Qué implica para el diseño.** La recolección de e-cycle opera en R8, pero los beneficios se orientan a reparar (descuentos en servicio técnico, cables y cargadores) y el destino aguas abajo incluye la reutilización (Chilenter). Así, el producto empuja hacia los niveles altos sin dejar de cumplir la meta de recolección. <span class="chip c-sup">Hipótesis · comercios de ejemplo</span>
+**Qué implica para el diseño.** La recolección de e-cycle opera en R8, pero los beneficios se orientan a reparar (descuentos en servicio técnico, cables y cargadores) y el destino aguas abajo puede incluir la reutilización. Así, el producto empuja hacia los niveles altos sin dejar de cumplir la meta de recolección. <span class="chip c-sup">Hipótesis · comercios de ejemplo</span>
 
 ## 3.7 Confianza y trazabilidad {#s3-7}
 
-En un análisis conjunto con 184 residentes en China, la confianza en el reciclador fue el atributo más importante para decidir reciclar residuos electrónicos (27,8 % de importancia), por sobre la forma de compensación y el precio; la certificación y supervisión del gobierno fue el nivel preferido, por temor a la filtración de datos personales ([Wang, Wang y Chen, 2023](#ref-wang)). El contexto es distinto al chileno y la muestra es joven, pero coincide con lo observado aquí: en Maze, ver el impacto quedó último como motivo de uso, y aun así 6 de 10 respuestas abiertas piden saber qué pasó con el aparato después de entregarlo.
+En un análisis conjunto con 184 residentes en China, la confianza en el reciclador fue el atributo más importante para decidir reciclar residuos electrónicos (27,78 % de importancia) ([Wang, Wang y Chen, 2023](#ref-wang)). El contexto es distinto al chileno, pero coincide con lo observado aquí: en Maze, ver el impacto quedó último como motivo de uso, y aun así 6 de 10 respuestas abiertas piden saber qué pasó con el aparato después de entregarlo.
+
+En una encuesta a 271 hogares de India que ya reciclan, la confianza y seguridad percibidas y el valor percibido predijeron la adopción de una app de reciclaje de RAEE, y la facilidad de uso no fue un predictor significativo ([Verma et al., 2025](#ref-verma)).
 
 **Qué implica para el diseño.** La trazabilidad no se ofrece como un panel de impacto, sino como respuesta a una pregunta concreta: «¿qué pasó con mi aparato?». Es también el dato que el operador necesita para reportar sus metas. <span class="chip c-int">Lectura del autor</span>
 
@@ -183,9 +209,9 @@ En un análisis conjunto con 184 residentes en China, la confianza en el recicla
 
 | Concepto | Fuente | Decisión de diseño |
 |---|---|---|
-| REP | Lindhqvist (2000); Ley 20.920 | Cobrar al operador, no al hogar; ser proveedor tecnológico, no sistema de gestión |
+| REP | Lindhqvist (2000); Ley 20.920 | No cobrar al hogar; ser proveedor tecnológico, no sistema de gestión; quién paga (operador o productor) es una hipótesis |
 | Comportamiento planificado y comodidad | Ajzen (1991); Puzzo y Prati (2024, 2025) | Encontrar el punto, saber qué recibe y pedir retiro, antes que persuadir |
-| Incentivos | Mugerwa et al. (2025) | Beneficio directo y canje; sin gamificación |
+| Incentivos | Shevchenko et al. (2019); Mugerwa et al. (2025) | Beneficio directo y canje; sin gamificación |
 | Escalera de circularidad | Potting et al. (2017) | Beneficios orientados a reparar; reutilización aguas abajo |
 | Confianza | Wang et al. (2023) | Trazabilidad como respuesta a «¿qué pasó con mi aparato?» |
 
@@ -193,19 +219,21 @@ En un análisis conjunto con 184 residentes en China, la confianza en el recicla
 
 ## 4.1 Instrumentos aplicados {#s4-1}
 
-| Instrumento | Fecha | Participantes | Qué aportó |
-|---|---|---|---|
-| Encuesta exploratoria a ciudadanos | 21/09/2025 | 12 | Barreras y motivaciones del hogar |
-| Investigación documental y benchmark | Ago–sep 2026 | 7 casos | Antecedentes y estado del arte |
-| Entrevista técnica a Daniel Muñoz | 15/09/2026 | Consultor técnico | Operación de retiro y trazabilidad |
-| Visita a terreno en La Florida | 20/10/2026 | Vecinos y junta de vecinos | Puntos retirados y contenedores mal usados |
-| Reunión con la Municipalidad de La Florida | 17/11/2026 | Valeria Gutiérrez | Cómo opera la recolección y contacto de Pañiwe |
-| Sesión presencial de navegación con Daniel Muñoz | Nov. 2026 | Consultor técnico | Observación del uso del MVP (sin registro escrito) |
-| Focus group sobre el MVP (ciclo 1) | 12/11/2026 | ~15 estudiantes INACAP | Fricciones del recorrido |
-| Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios |
-| Test no moderado en Maze (ciclo 2) | 23–24/11/2026 | 12 | Éxito, abandono y motivos de uso |
+| Instrumento | Fecha | Participantes | Qué aportó | Registro |
+|---|---|---|---|---|
+| Encuesta exploratoria a ciudadanos | 21/09/2025 | 12 | Barreras y motivaciones del hogar | <span class="chip c-sup">Por confirmar</span> |
+| Investigación documental y benchmark | Ago–dic 2026 | Fuentes públicas | Antecedentes y estado del arte | [Referencias](#s7) |
+| Entrevista técnica a Daniel Muñoz | 15/09/2026 | Consultor técnico | Operación de retiro y trazabilidad | Anexo C (PDF entregado) |
+| Visita a terreno en La Florida | 20/10/2026 | Vecinos y junta de vecinos | Puntos retirados y contenedores mal usados | <span class="chip c-int">Registro no conservado</span> |
+| Reunión con la Municipalidad de La Florida | 17/11/2026 | Valeria Gutiérrez | Cómo opera la recolección y contacto de Pañiwe | <span class="chip c-ver">Registro disponible (archivo del autor)</span> |
+| Sesión presencial de navegación con Daniel Muñoz | Nov. 2026 | Consultor técnico | Observación del uso del MVP | <span class="chip c-int">Registro no conservado</span> (sin registro escrito) |
+| Focus group sobre el MVP (ciclo 1) | 12/11/2026 | ~15 estudiantes INACAP | Fricciones del recorrido | <span class="chip c-ver">Registro disponible (archivo del autor)</span> |
+| Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios | <span class="chip c-sup">Por confirmar</span> |
+| Test no moderado en Maze (ciclo 2) | 23–24/11/2026 | 12 | Éxito, abandono y motivos de uso | [Reporte en Maze ↗](https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro){target=_blank} |
 
-Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Re-Use) se diseñaron pero no se aplicaron: el correo a Pañiwe del 29/09 y el contacto directo obtenido el 17/11 no tuvieron respuesta. Van en el [Anexo C](#anexos).
+<aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
+
+Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) se diseñaron pero no se aplicaron: el correo a Pañiwe del 29/09 y el contacto directo obtenido el 17/11 no tuvieron respuesta. Van en el [Anexo C](#anexos).
 
 ## 4.2 Análisis de datos {#s4-2}
 
@@ -216,6 +244,17 @@ Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Re-Use) se di
 **Ciclos de testeo.** Ver resultados en [5.8](#s5-8).
 
 **Limitaciones.** Muestras pequeñas y por conveniencia; ninguna entrevista aplicada a un operador; el MVP no tiene datos de uso real.
+
+## 4.3 Protoarquetipos de usuario {#s4-3}
+
+Cuatro perfiles de trabajo armados solo con datos que ya están en esta Memoria. No son personas validadas ni tienen nombre, edad ni ocupación inventados: describen un comportamiento. <span class="chip c-int">Protoarquetipo, no persona validada</span>
+
+<div class="arqs">
+<article class="arq"><h4>El del cajón</h4><dl><dt>Hace hoy</dt><dd>Guarda el aparato y no sabe dónde llevarlo.</dd><dt>Evidencia</dt><dd>Encuesta exploratoria (n = 12): 7 de 12 lo guardan en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.</dd><dt>e-cycle responde</dt><dd>Explorar: mapa y lista de puntos con la ficha de cada punto.</dd></dl></article>
+<article class="arq"><h4>El que espera que se lo retiren</h4><dl><dt>Hace hoy</dt><dd>Deja de usar un aparato cada 2 o 3 años o casi nunca y quiere un esfuerzo proporcional.</dd><dt>Evidencia</dt><dd>Maze (n = 12): 10 de 12 descartan cada 2 o 3 años o casi nunca; «que lo retiren en mi casa» lidera el ranking (2,0); 6 de 10 respuestas abiertas piden saber qué pasó con el aparato.</dd><dt>e-cycle responde</dt><dd>Retiro desde 5 kg (91,7 % completó la tarea); el seguimiento posterior es solo diseño.</dd></dl></article>
+<article class="arq"><h4>El vecino del punto fijo</h4><dl><dt>Hace hoy</dt><dd>Ve un contenedor y cree que es para basura; los puntos cambian sin aviso.</dd><dt>Evidencia</dt><dd>Visita a terreno del 20/10 y reunión con la Municipalidad del 17/11: llegan otros desechos a los puntos fijos y la difusión funciona en eventos, no en puntos fijos.</dd><dt>e-cycle responde</dt><dd>Pre-clasificación por categoría.</dd></dl></article>
+<article class="arq hyp"><h4>El operador que prioriza la confiabilidad logística</h4><dl><dt>Hace hoy</dt><dd>Elige por confiabilidad logística, según el criterio que declaró la Municipalidad.</dd><dt>Evidencia</dt><dd>Una sola fuente indirecta. No hubo entrevista con ningún operador.</dd><dt>e-cycle responde</dt><dd>Capa Gestión, solo en Figma.</dd></dl><span class="chip c-sup">Hipótesis B2B · sin validar</span></article>
+</div>
 
 <!--CH c5|05|Propuesta de diseño|Del objetivo de diseño al prototipo: qué se construyó, cómo se probó y qué cambió.-->
 
@@ -247,21 +286,77 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 | Segmento | Propuesta | Evidencia |
 |---|---|---|
-| Operador de gestión (paga) | Información por aparato y categoría para operar y cumplir metas, rutas por sector y más volumen domiciliario | <span class="chip c-sup">Supuesto</span> sin conversación con un operador |
+| Operador piloto (usa el software; podría pagar) | Información por aparato y categoría para operar y cumplir metas, y herramientas para organizar su logística de retiro (agrupar por sector, rutas); el camión es suyo | <span class="chip c-sup">Supuesto</span> sin conversación con un operador |
+| Sistema de gestión o productor (podría pagar el dato trazado) | Trazabilidad por aparato para reportar metas, un tipo de producto que ya se ofrece a los obligados ([New Hope Ecotech, s. f.](#ref-newhope)) | <span class="chip c-sup">Supuesto</span> sin conversación con un productor |
 | Ciudadano (usa) | Saber dónde y qué entregar, pedir retiro y recibir un beneficio | Dos ciclos de testeo |
 
-**Pertinencia.** Responde al problema real (el aparato se guarda por inercia y el retiro a domicilio fue el motivo de uso n.º 1); llena un vacío del estado del arte (nadie devuelve información sobre el destino, y 6 de 10 lo piden); y va con la tendencia que paga (la REP exige metas desde 2028 y el modelo que escala cobra software al obligado, no al hogar).
+**Pertinencia.** Responde al problema real (el aparato se guarda por inercia y el retiro a domicilio fue el motivo de uso n.º 1); llena un vacío del estado del arte (en la información pública revisada, ninguna oferta devuelve al ciudadano el destino del aparato, y 6 de 10 lo piden); y va con la tendencia que paga (la REP exige metas desde 2028 y el costo recae en el productor, no en el hogar).
+
+## 5.3.1 Cómo funciona la solución {#s5-3-1}
+
+**Visión.** e-cycle es un software configurado para un operador piloto de RAEE, no un servicio de recolección: la capa ciudadana ayuda al hogar a declarar y entregar sus aparatos, y las capas de gestión y de conductor, hoy solo diseñadas, ayudarían al operador a organizar sus retiros y a registrar cada aparato. e-cycle no es sistema de gestión, porque el Art. 20 de la [Ley 20.920](#ref-ley) reserva esa figura a los productores, y no opera flota propia: el camión y el personal son del operador. Quién pagaría por el software es una hipótesis híbrida no validada con operadores: el operador usaría el software y el sistema de gestión o el productor, a quien la ley obliga a financiar la gestión ([Fundación Chile y MMA, 2019](#ref-fch), p. 7), pagaría por el dato trazado. <span class="chip c-pro">Proyección</span>
+
+**Cómo leer esta sección.** Cada función lleva un rótulo: <span class="chip c-ver">Existe hoy</span> es lo que hace el prototipo publicado; <span class="chip c-sup">Propuesto · no implementado</span> es lo diseñado o planteado que no se programó; <span class="chip c-pro">Proyección · tesis B2B no validada</span> depende de que un operador o un productor adopte el software, algo que no se ha conversado con ninguno.
+
+### Las tres capas
+
+**Capa Ciudadano.** <span class="chip c-ver">Existe hoy</span> Es una web app progresiva, sin backend: todo corre en el navegador. Tiene cuatro destinos. *Explorar* muestra un mapa y una lista de puntos de recolección, con buscador por comuna o dirección; los puntos corresponden a lugares reales de La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo, mientras las distancias, las posiciones en el mapa y los comercios del canje son datos de ejemplo. *Retiro* guía en cuatro pasos (qué, dónde, cuándo y revisión) una solicitud de retiro a domicilio, muestra el peso estimado y el avance hacia los 5 kg que lo hacen gratuito, y señala cuánta carga lleva el sector. La solicitud no se envía a ningún sistema: la carga del sector es un valor fijo de ejemplo y no hay operador que reciba el pedido. *Escanear*, solo en celular, simula la lectura del QR de un punto (el QR no se interpreta y el prototipo usa siempre el mismo punto), pide declarar cuántos aparatos de cada categoría se entregan (celulares, baterías, notebooks, cables), simula una verificación y suma puntos, con un dato educativo sobre el material de mayor puntaje. *Beneficios* muestra el saldo, los premios canjeables, un código de canje generado en el propio navegador y un historial; los comercios son ejemplos. La cuenta es opcional, se crea con teléfono y código SMS (en el prototipo el código es fijo y existe una cuenta demostrativa) y, sin cuenta, los puntos se guardan 30 días en el navegador.
+
+**Capa Gestión.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es el panel que usaría el operador piloto. Existe como diseño en Figma, sin código ni prueba con un operador, y se propone que cubra cinco funciones: recibir los avisos de entrega y las solicitudes de retiro; registrar en recepción el peso y una segunda clasificación del aparato; agrupar lo recibido en lotes; seguir cada lote hasta el valorizador; y emitir reportes con la información que el sistema de gestión necesita para cumplir las metas del [DS 22](#ref-ds22). La segunda clasificación en recepción es la que podría corregir la que el ciudadano declaró.
+
+**Capa Conductor.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es la vista de quien conduce el camión del operador. También existe solo como diseño: lista de retiros del día ordenados por sector, ruta propuesta y confirmación de cada retiro con evidencia de entrega (el tipo de evidencia está por definir). Es la fuente del dato de retiro que alimentaría a Gestión.
+
+### Recorrido de un aparato, de punta a punta
+
+<!--FLOW-->
+
+1. **Declarar.** <span class="chip c-ver">Existe hoy</span> La persona indica qué aparato entrega, en una categoría y una cantidad, en Escanear o en el paso «qué» de Retiro.
+2. **Pre-clasificar.** <span class="chip c-ver">Existe hoy</span> La categoría elegida al declarar es la única clasificación del prototipo: sirve para que el aparato vaya al destino que el punto acepta y evita mezclar residuos, el problema que describió la Municipalidad en los puntos fijos. Al terminar el escaneo se muestra un dato educativo. No hay reconocimiento del aparato ni validación del contenido. Una clasificación asistida, en la que un modelo de IA (por ejemplo, Claude Haiku) identifique el aparato desde una foto y sugiera su destino, es una **hipótesis futura sin prototipo ni prueba**, y no forma parte de lo que hoy hace e-cycle. <span class="chip c-sup">Hipótesis · no implementado</span>
+3. **Entregar o pedir retiro.** El camino de entrega en un punto y el formulario de retiro existen como interfaz, pero sin conexión con ningún operador. Que el pedido llegue a un panel real y que la entrega se confirme es parte de lo propuesto. <span class="chip c-sup">Propuesto · no implementado</span>
+4. **Recibir y registrar.** El operador pesa, revisa y registra cada aparato, y corrige la categoría si hace falta. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
+5. **Armar lote.** Lo recibido se agrupa por categoría y peso en lotes con identificador, lo que mantiene el vínculo entre el aparato, el punto de entrega y el lote. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
+6. **Valorizador.** El lote pasa a una planta de valorización, como las que operan aguas abajo en el ecosistema (por ejemplo, [Midas Chile](#ref-desc-midas)). Es otro actor y está fuera del software; e-cycle solo registra la entrega.
+7. **Reporte REP.** Con los registros de lotes se arma la información que el sistema de gestión o el productor presentaría para acreditar el cumplimiento. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
+
+### Datos que se generan y quién los usa
+
+| Dato | Se genera en | Quién lo usaría | Estado |
+|---|---|---|---|
+| Categoría y cantidad declaradas | Declaración del ciudadano | El operador, para anticipar qué llega; el ciudadano, para su saldo de puntos | Existe hoy, solo en el navegador |
+| Solicitud de retiro: aparatos, peso estimado, sector, días y franjas | Paso a paso de Retiro | El operador, para agrupar retiros por sector | Interfaz existe; sin envío ni receptor |
+| Peso real y segunda clasificación | Recepción del operador | El operador y el sistema de gestión | Proyección |
+| Lote, destino y fecha de entrega al valorizador | Panel de Gestión | Sistema de gestión y productor | Proyección |
+| Evidencia de retiro | App del conductor | El operador | Proyección |
+
+El valor del dato trazado es la hipótesis central del modelo. La Ley 20.920 pone en el productor la obligación de organizar y financiar la gestión, y el sistema de gestión colectivo contrata a los operadores ([Fajardo, 2023](#ref-latercera)); ese sistema necesita información para reportar metas, y ya existen ofertas de software de cumplimiento para las empresas obligadas ([Llompart, 2023](#ref-rebits); [New Hope Ecotech, s. f.](#ref-newhope)). Un registro por aparato desde el hogar hasta el valorizador podría ser un insumo de ese reporte, pero no se ha comprobado que un sistema de gestión o un productor lo necesite ni que lo pague. <span class="chip c-int">Interpretación del autor</span>
+
+### Qué hace el software para que el operador organice su logística
+
+El software no transporta nada: ordena la información para que el operador decida. Se propone que reúna las solicitudes de retiro por sector, muestre cuántos kilos acumula cada sector frente a la capacidad del camión (hoy el prototipo ya muestra esa barra al ciudadano, con un valor de ejemplo), sugiera rutas para el día, entregue a cada conductor su lista y registre la confirmación. Con ello, el operador controla cuándo sale el camión, con qué carga y por qué ruta, y e-cycle no necesita camiones, conductores ni autorización de transporte propia. El patrón de un software que coordina transportistas externos sin tener activos propios existe en otros mercados ([Rubicon, en Rosengren, 2021](#ref-rubicon)). <span class="chip c-sup">Propuesto · no implementado</span> Que esta ayuda ahorre trabajo al operador es un supuesto: no se conoce cómo agrupa hoy sus pedidos ni cuánto le cuesta hacerlo.
+
+### Límites y qué falta validar
+
+- **Alcance del prototipo.** No hay backend, ni base de datos, ni conexión con un operador. El código SMS, la cuenta, los premios, los comercios y la carga del sector son de ejemplo, y el QR del punto es simulado. Lo evaluado con usuarios fue la capa ciudadana, en dos ciclos ([5.8](#s5-8)).
+- **Clasificación.** Solo existe la categoría declarada por la persona, que puede equivocarse. La clasificación asistida con IA es una hipótesis: faltaría definir qué modelo, con qué datos, con qué exactitud y qué ocurre cuando el modelo duda.
+- **Operador.** No hubo conversación con Pañiwe ni con otro operador; el correo del 29/09 y el contacto por la Municipalidad del 17/11 no tuvieron respuesta. Falta saber cómo agrupa hoy sus retiros, qué registra, si querría cambiar su forma de operar y si pagaría.
+- **Pagador.** El modelo híbrido (operador que usa y sistema de gestión o productor que pagaría) no se ha probado con ninguno de los dos. Los precios y la forma de cobro son hipótesis sin cifra.
+- **Trazabilidad real.** El seguimiento hasta el valorizador y el reporte REP dependen de que el operador registre, y de acuerdos con el valorizador y el sistema de gestión que hoy no existen.
+- **Datos personales.** Un registro por aparato asociado a una persona exige definir qué se guarda, por cuánto tiempo y con qué consentimiento; no está resuelto en el prototipo.
 
 ## 5.4 Escalabilidad y sostenibilidad {#s5-4}
 
 <div class="cards4">
-<div><h4>Retiro colectivo por sector</h4><p>El camión sale cuando el sector completa el peso mínimo (5 kg por solicitud): menos viajes por kilo recolectado.</p><span class="chip c-sup">Por validar con el operador</span></div>
-<div><h4>Web app sin tienda de apps</h4><p>Un aparato se descarta cada 2 o 3 años: no se justifica una app instalada todo el año.</p><span class="chip c-ver">10 de 12 en Maze</span></div>
-<div><h4>Reparar antes de reciclar</h4><p>Los beneficios son descuentos en reparación de celulares, cables o cargadores: alargan la vida útil antes del reciclaje. Servicios técnicos y tiendas podrían ser además puntos de recolección: los «embajadores e-cycle».</p><span class="chip c-sup">Hipótesis · comercios de ejemplo</span></div>
+<div><h4>Retiro colectivo por sector</h4><p>El camión del operador sale cuando el sector completa el peso mínimo (5 kg por solicitud): menos viajes por kilo recolectado. e-cycle no opera flota propia.</p><span class="chip c-sup">Por validar con el operador</span></div>
+<div><h4>Web app sin tienda de apps</h4><p>Quienes respondieron dejan de usar un aparato cada 2 o 3 años o casi nunca: no se justifica una app instalada todo el año.</p><span class="chip c-ver">10 de 12 en Maze</span></div>
+<div><h4>Reparar antes de reciclar</h4><p>Los beneficios son descuentos en reparación de celulares, cables o cargadores: alargan la vida útil antes del reciclaje. Servicios técnicos y tiendas podrían ser además puntos de recolección: los «embajadores e-cycle». El sello SEC certifica productos, no talleres (<a href="#ref-sec">SEC, s. f.</a>): como criterio propuesto, los comercios del canje que vendan cargadores o cables deberían exhibir productos con sello SEC. Un diagnóstico de CONADECUS no encontró información primaria sobre servicios de reparación de Santiago (<a href="#ref-conadecus">CONADECUS, 2024</a>), así que e-cycle tendría que definir sus propios criterios.</p><span class="chip c-sup">Hipótesis · comercios de ejemplo</span></div>
 <div><h4>Que llegue al destino correcto</h4><p>La pre-clasificación por categoría evita mezclar residuos, el problema que la Municipalidad describe en los puntos fijos.</p><span class="chip c-ver">Terreno y Municipalidad</span></div>
 </div>
 
-**Escalabilidad.** El modelo escala por operador, no por usuario: cada operador que adopta el software suma sus puntos, campañas y comunas, y la capa ciudadana se replica sin costo marginal relevante. El horizonte es la recolección domiciliaria del Art. 32 hacia 2028. <span class="chip c-pro">Proyección</span>
+**Escalabilidad.** El modelo escala por operador, no por usuario: cada operador que adopta el software (hoy, un operador piloto) suma sus puntos, campañas y comunas, y la capa ciudadana se replica sin costo marginal relevante. El horizonte es la recolección domiciliaria del Art. 32 hacia 2028. El piloto de 2026 de TRAEE, MSUR y Pañiwe en La Florida ([Oyarzún, 2026a](#ref-desc-traee)) indica que el sistema de gestión y el operador ya operan en la comuna del caso; una eventual entrada de e-cycle pasaría por ellos, sin contacto hasta hoy. <span class="chip c-pro">Proyección</span>
+
+**Propuesta futura · no aplicada ni evaluada.** Como complemento educativo fuera de la plataforma, se diseñó una propuesta de campaña barrial para reducir la brecha de información sobre qué es un RAEE, dónde dejarlo y qué pasa después: el vecino no sabe qué es ni dónde dejarlo (encuesta exploratoria, n = 12, no representativa) y la confianza en el destino de lo entregado es baja en el reciclaje en general. La propuesta tiene tres piezas base: un afiche para sedes vecinales con la dirección escrita del punto más cercano y un QR al mapa (el QR no es la única vía de acceso), una guía «Sí va / No va» para el contenedor y un carrusel de cinco láminas para redes. Su lema de trabajo es «Sácalo del cajón, despeja tu casa». La propuesta no promete retiro a domicilio, rotula como proyección cualquier mención al destino de los aparatos y no se ejecutó ni se midió; si se aplicara, se mediría con QR parametrizados por punto físico y con una revisión de la pureza del material en los puntos. No forma parte de lo entregado ni de lo evaluado con usuarios.
+
+**Línea futura · no propuesta ni evaluada.** El canje de puntos en servicios técnicos (formales o informales, con productos certificados por la SEC) queda como una línea futura de beneficios. No forma parte de la solución actual ni se probó con usuarios: hoy el canje funciona con comercios de ejemplo.
 
 <!--SIM-->
 
@@ -281,7 +376,7 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 **Sistema visual compartido.** Un paso, una decisión: cada pantalla pide una sola decisión con su dato clave a la vista. Plus Jakarta Sans e íconos Material Symbols Rounded; modos claro, oscuro y alto contraste; áreas táctiles de 44 × 44.
 
-<p class="todo">Pendiente: capturas de la versión previa junto a la actual.</p>
+<div class="gapbox"><span class="eyebrow">Hueco señalado</span><p>Aquí van los pares antes/después de las pantallas (versión previa con gamificación frente a la versión vigente). Las capturas están en el computador del autor y aún no se incorporan.</p></div>
 
 ## 5.7 Prototipo y ficha técnica {#s5-7}
 
@@ -294,9 +389,9 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 | Despliegue | Vercel · [e-cycle-tau.vercel.app](https://e-cycle-tau.vercel.app) |
 | Destinos | Explorar (mapa y lista de puntos) · Retiro (4 pasos, gratis desde 5 kg) · Escanear (QR simulado) · Beneficios (saldo, canje e historial) |
 | Cuenta | Opcional, con teléfono y código SMS; sin cuenta, los puntos se guardan 30 días en el navegador |
-| Datos | 12 puntos reales de recolección en La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo. Los comercios del canje siguen siendo de ejemplo |
+| Datos | 11 puntos reales de recolección en La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo. Los comercios del canje siguen siendo de ejemplo |
 | Accesibilidad | Áreas táctiles de 44 × 44, respeta "reducir movimiento", textos en español de Chile |
-| Diseño | Figma «E-Cycle V2.1» · Design System v2 |
+| Diseño | Figma «E-Cycle V2.1» · Design System v2 · [archivo de diseño en Figma](https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4) |
 
 ## 5.8 Evaluación del proyecto {#s5-8}
 
@@ -316,7 +411,7 @@ La capa ciudadana se evaluó en dos ciclos con método y muestra distintos, con 
 
 ## 5.9 Presupuesto {#s5-9}
 
-Etapa académica, precios de octubre de 2026 ([Vercel, 2026](#ref-vercel)). Dólares a $940 más 19 % de IVA.
+Etapa académica, precios consultados el 2 de diciembre de 2026 ([Vercel, s. f.](#ref-vercel); [Anthropic, s. f.](#ref-claude); [Figma, s. f.](#ref-figma)). Dólares a $940 más 19 % de IVA.
 
 | Partida | Monto mensual (CLP) |
 |---|---|
@@ -325,10 +420,84 @@ Etapa académica, precios de octubre de 2026 ([Vercel, 2026](#ref-vercel)). Dól
 | Vercel Pro | $22.372 |
 | Alimentación, transporte y gastos comunes del autor | $145.000 |
 | **Total directo** | **$212.116** |
-| Horas del autor (16 h/semana a $5.307) | $367.658 |
-| **Costo mensual total** | **$579.774** |
+| Horas del autor (16 h/semana, valorizadas con el supuesto de abajo) | $205.333 |
+| **Costo mensual total** | **$417.449** |
 
-**Modelo de ingresos (proyección).** Licencia de software más un fee por tonelada certificada, como ReSimple. <span class="chip c-sup">Validar con un operador</span>
+Claude Pro cuesta US$20 al mes con pago mensual ([Anthropic, s. f.](#ref-claude)); Figma Professional, US$20 al mes con pago mensual y US$16 con pago anual ([Figma, s. f.](#ref-figma)). Las páginas muestran los precios sin impuestos; el IVA de 19 % y el dólar a $940 son supuestos del autor. Figma es gratuito para estudiantes verificados ([Figma, s. f.](#ref-figma)), por lo que esa partida podría ser cero; no se confirmó en la cuenta del autor. **Valor de la hora del autor (supuesto).** No se encontró una referencia pública del valor hora de un estudiante de diseño, así que se valoriza la hora al ingreso mínimo mensual como piso conservador: $539.000 desde el 1 de enero de 2026 ([Ministerio del Trabajo y Previsión Social, 2025](#ref-mintrab)), sobre la jornada de 42 horas semanales vigente desde el 26 de abril de 2026 ([Galarce Mascaró, 2026](#ref-pauta)). Fórmula: valor hora = $539.000 ÷ (42 h × 4,33 semanas) ≈ $2.964; horas del autor = 16 h × 4,33 = 69,28 h al mes; costo = $539.000 × 16 ÷ 42 = $205.333. Los $212.116 directos más $205.333 dan $417.449 al mes. La versión anterior usaba $5.307 la hora sin fuente y daba $579.774. <span class="chip c-sup">Supuesto del autor</span>
+
+**Modelo de negocio (proyección, no validada con operadores).** Combina dos piezas. *A, puerta de entrada:* software configurado para un operador piloto (Pañiwe es el operador objetivo, aún sin contacto), con un pago de configuración y una licencia. *D, extensión:* el mismo software le facilita organizar su logística de retiro (agrupar solicitudes por sector, ordenar rutas y registrar cada aparato); el camión y el conductor son del operador.
+
+**Sin flota propia.** El Fondo para el Reciclaje 2026 del MMA lo postulan solo municipalidades o asociaciones de municipalidades y excluye la compra de vehículos ([MMA, 2025](#ref-fpr)), por lo que no financiaría una flota de e-cycle.
+
+**Quién paga es una hipótesis: híbrido dentro de A+D, no validado con operadores.** El operador piloto usa el software (configuración y licencia) y el sistema de gestión, o el productor, pagaría por el dato trazado, con un cobro variable por aparato o tonelada trazada. El respaldo es indirecto: el productor financia mediante el sistema de gestión, que contrata al operador ([Fundación Chile y MMA, 2019](#ref-fch), p. 7; [Khetriwal et al., 2009](#ref-khetriwal)); a los obligados ya se les ofrece software de cumplimiento ([Llompart, 2023](#ref-rebits); [New Hope Ecotech, s. f.](#ref-newhope)); y un estudio europeo recomienda crear herramientas que simplifiquen el reporte de los operadores de tratamiento al sistema ([Ahlers et al., 2021](#ref-ahlers), p. VII; fue encargado por European Recycling Platform, un sistema colectivo). Las alternativas son que pague solo el operador o solo el sistema de gestión. Referencia externa: Rubicon cobra suscripción de software y opera con transportistas externos ([Rosengren, 2021](#ref-rubicon)). Ningún operador ni productor dijo que pagaría y los montos están por definir. <span class="chip c-sup">Validar con un operador</span>
+
+
+### Caso de compra: por qué alguien pagaría
+
+**Proyección, no validada.** Ningún productor, sistema de gestión ni operador fue consultado, y ningún software de cumplimiento REP chileno publica su precio. Lo que sigue es el razonamiento que sostendría la compra, no una evidencia de que ocurra.
+
+**Por qué ahora.** Las metas del DS 22/2025 son exigibles desde el 7 de mayo de 2028 y se cumplen mediante sistemas de gestión ([DS 22](#ref-ds22); [Oyarzún, 2026c](#ref-foro)). El colectivo que cumple por los productores debe ser una persona jurídica sin fines de lucro integrada solo por productores, por lo que e-cycle no puede ser sistema de gestión y se ofrece como herramienta para ellos. La brecha es medible: entre el 4,1 % y el 4,9 % de lo descartado se valoriza ([Oyarzún, 2026c](#ref-foro)), cifra que la nota no atribuye a un expositor.
+
+**Por qué el productor pagaría.** En Chile un software de cumplimiento ya se vende a los obligados por suscripción anual ([Llompart, 2023](#ref-rebits)), y BeLoop busca ampliar su plataforma de responsabilidad extendida textil a electrónicos ([Donoso, 2026](#ref-beloop)), lo que confirma el mercado y anuncia competencia. Fuera de Chile se repite el patrón: en Brasil las marcas pagan créditos de reciclaje respaldados por notas fiscales ([Brazil Journal, 2022](#ref-eureciclo)) y, en India, una plataforma de trazabilidad declara más de 650 marcas ([Recykal, s. f.](#ref-recykal)).
+
+<figure><div class="scrollx"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Inter,Helvetica,Arial,sans-serif" role="img" aria-label="Flujo de valor y de dinero hipotético de e-cycle" xmlns:c2pa="http://c2pa.org/manifest">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f6f4a"/></marker>
+<marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#555"/></marker>
+</defs>
+<rect width="900" height="470" fill="#fff"/>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#111">Quién paga y qué recibe (HIPÓTESIS, no validada)</text>
+<text x="20" y="48" font-size="11" fill="#555">Línea verde continua = dinero (hipótesis de pago). Línea gris = dato verificable/trazabilidad. Líneas punteadas = pago bajo o nulo.</text>
+<g font-size="12" text-anchor="middle">
+<rect x="20" y="80" width="190" height="70" rx="10" fill="#eef6f1" stroke="#1f6f4a"/><text x="115" y="108" font-weight="700">Productor / importador</text><text x="115" y="126" fill="#444">obligado por Ley REP (art. 20)</text><text x="115" y="141" fill="#444" font-size="10.5">metas exigibles desde 7-may-2028</text>
+<rect x="355" y="80" width="190" height="70" rx="10" fill="#eef6f1" stroke="#1f6f4a"/><text x="450" y="108" font-weight="700">Sistema de gestión</text><text x="450" y="126" fill="#444">p. ej. TRAEE (colectivo de</text><text x="450" y="141" fill="#444">productores, sin lucro)</text>
+<rect x="690" y="80" width="190" height="70" rx="10" fill="#f4f4f4" stroke="#777"/><text x="785" y="108" font-weight="700">Operador-piloto</text><text x="785" y="126" fill="#444">recolecta y valoriza</text><text x="785" y="141" fill="#444">(p. ej. Pañiwe; sin contacto)</text>
+<rect x="320" y="250" width="260" height="90" rx="12" fill="#1f6f4a"/><text x="450" y="282" fill="#fff" font-weight="700" font-size="14">e-cycle</text><text x="450" y="302" fill="#fff">software de gestión y trazabilidad</text><text x="450" y="320" fill="#fff" font-size="10.5">no es SG, no tiene flota, no recolecta</text>
+<rect x="20" y="390" width="190" height="60" rx="10" fill="#f4f4f4" stroke="#777"/><text x="115" y="416" font-weight="700">Ciudadano</text><text x="115" y="434" fill="#444">entrega gratis (DS 22)</text>
+<rect x="690" y="390" width="190" height="60" rx="10" fill="#f4f4f4" stroke="#777"/><text x="785" y="416" font-weight="700">Conductor</text><text x="785" y="434" fill="#444">app de ruta (diseño, proyección)</text>
+</g>
+<!-- money -->
+<path d="M210 115 L355 115" stroke="#1f6f4a" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="282" y="107" font-size="10.5" text-anchor="middle" fill="#1f6f4a">financia el sistema</text>
+<path d="M545 115 L690 115" stroke="#1f6f4a" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<text x="617" y="107" font-size="10.5" text-anchor="middle" fill="#1f6f4a">paga a operadores</text>
+<path d="M450 150 L450 250" stroke="#1f6f4a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+<text x="458" y="198" font-size="11" fill="#1f6f4a" font-weight="700">H1 · ancla: suscripción</text>
+<text x="458" y="213" font-size="10.5" fill="#1f6f4a">por trazabilidad verificable</text>
+<path d="M115 150 C115 230 300 270 320 285" stroke="#1f6f4a" stroke-width="1.8" fill="none" marker-end="url(#a)"/>
+<text x="150" y="238" font-size="10.5" fill="#1f6f4a">o paga directo (si no hay SG)</text>
+<path d="M690 150 C690 220 600 260 580 280" stroke="#1f6f4a" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#a)"/>
+<text x="700" y="238" font-size="10.5" fill="#1f6f4a">H2 · tarifa baja o nula</text>
+<!-- value -->
+<path d="M320 330 C260 360 230 380 210 405" stroke="#555" stroke-width="1.8" fill="none" marker-end="url(#b)"/>
+<text x="228" y="372" font-size="10.5" fill="#555" text-anchor="end">declarar, escanear,</text>
+<text x="228" y="386" font-size="10.5" fill="#555" text-anchor="end">dónde dejarlo</text>
+<path d="M580 330 L690 410" stroke="#555" stroke-width="1.8" fill="none" marker-end="url(#b)"/>
+<text x="650" y="372" font-size="10.5" fill="#555">rutas agrupadas</text>
+<path d="M150 390 L150 320" stroke="none"/>
+<text x="450" y="395" font-size="11" text-anchor="middle" fill="#333" font-weight="700">Lo que compra el pagador ancla</text>
+<text x="450" y="412" font-size="10.5" text-anchor="middle" fill="#333">un registro por aparato: de dónde salió, quién lo retiró,</text>
+<text x="450" y="426" font-size="10.5" text-anchor="middle" fill="#333">adónde llegó y qué se valorizó, para reportar sus metas</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1MTRhNjYxZi0zZWM1LTRhMjAtOTI0MS04ZTRkODkwZmQ4ZDAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaLp0wUBqrymIsy0gGvbFU8MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpjNDUyMTdjMi1jZDA4LTQ1ZGMtOWQxNy03OGQzZTBkNWEyYzFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNolt0m8fH8AYB/iQRidNTLEQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgglr0sZlR38otSP4ORIsMmJe85A6ptKlf7JGO6mkSSvEakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaE0vnzI8DO5oHYwG0CWNU0AAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBc2+oIR7kJZq4f83HsNI15401jCm+Rbc856L6aD05CfZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRIxZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjUxNGE2NjFmLTNlYzUtNGEyMC05MjQxLThlNGQ4OTBmZDhkMC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQ3M2I1NGYyLWE5NjEtNDNlNi04MWZiLTExYjI4NTczNGMwYXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCWvSxmVHfyi1I/g5EiwyYl7zkDqm0qV/skY7qaRJK8RqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg0eJNElrVCn1vYGO3QBSiJ/zrydpTWge3T5K8lYFvKuyiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg07+G1rdGDYA+UVFq39Pd6pryFV2Jnylyw2DoRUNnupR0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGk626A33JXDga+M+Yfd7rsCt7xaTJd3GH934VGsZ/xU6kRZaaZDIkPxSm5oQ0+fsK+QM78R1O5VEI+8HnH7QYk=</c2pa:manifest></metadata></svg>
+</div><figcaption class="cap">Figura 5.11 · Flujo hipotético de valor y dinero. H1 (ancla): el productor o el sistema de gestión paga una suscripción por trazabilidad verificable. H2: el operador usa Gestión y Conductor con una tarifa baja, no nula. Proyección no validada con ningún pagador.</figcaption></figure>
+
+**Las tres objeciones más duras.**
+
+1. *«No hablaron con ningún cliente.»* Es cierto y esta Memoria lo declara. Lo que existe es el mecanismo legal que crea al pagador, un precedente local de suscripción de cumplimiento y benchmarks externos. Lo primero que habría que hacer después de la defensa es validar la disposición a pagar.
+2. *«ReBits, BeLoop o los sistemas de gestión pueden hacerlo solos.»* Pueden. La apuesta de e-cycle es el tramo que esos productos no muestran: del aparato en la casa del ciudadano hasta el operador. Es una hipótesis y no hay evidencia de que el productor valore ese tramo.
+3. *«¿De dónde sale el volumen?»* No está demostrado. El retiro a domicilio es una propuesta sin operador que la ejecute y el canal ciudadano fue mínimo en 2017 (313 t no-B2B de 5.677 t), por eso H1 no depende solo del ciudadano.
+
+### Indicadores económicos (proyección con supuestos propios)
+
+Costo anual base de $5.009.388 (el total mensual de la tabla anterior por 12, con las horas del autor al ingreso mínimo), inversión inicial supuesta de $6.000.000 sin cotización, horizonte de cinco años y tasa de descuento supuesta de 12 %. H2 se supone en $155.000 al mes, tomando como techo de referencia el ruteo genérico de EE. UU. (US$125 a 200 al mes, [Routific, s. f.](#ref-routific); [Spoke, s. f.](#ref-spoke)); H1 es un supuesto por escenario porque ninguna competencia publica precio.
+
+| Escenario | Suscripción H1 al año | Clientes H1 (años 1 a 5) | VAN (12 %) | TIR | Payback |
+|---|---|---|---|---|---|
+| Conservador | $3.000.000 | 0, 1, 1, 2, 2 | $-10.559.129 | negativa | no recupera en 5 años |
+| Base | $6.000.000 | 0, 1, 2, 3, 4 | $19.639.764 | 52 % | 2,9 años |
+| Optimista | $12.000.000 | 0, 1, 3, 5, 7 | $110.580.085 | 132 % | 2,0 años |
+
+Con un operador pagando H2, un solo cliente H1 con suscripción de $6.000.000 al año ya cubre el costo base. Sin ningún H1, tres operadores a $155.000 al mes aportan $5,6 millones al año y no cubren la inversión. Como el costo incluye las horas del autor, el VAN mide costo de oportunidad y no caja real. Estas cifras son un análisis de sensibilidad, no un pronóstico: el precio real es lo primero que habría que validar.
 
 <!--BMC-->
 
@@ -356,24 +525,50 @@ El plan de implementación (Unidad 2) organizó seis actividades y cuatro hitos.
 ## Referencias {#s7}
 
 <ol class="refs">
-<li id="ref-ajzen">Ajzen, I. (1991). The theory of planned behavior. <em>Organizational Behavior and Human Decision Processes, 50</em>(2), 179–211. <a href="https://doi.org/10.1016/0749-5978(91)90020-T">doi.org/10.1016/0749-5978(91)90020-T</a></li>
-<li id="ref-coder">Coderhouse. (2026). <em>Sueldo de diseñador UX/UI en Chile</em>. <a href="https://www.coderhouse.com/cl/sueldos/sueldo-disenador-ux-ui-chile-2025">coderhouse.com</a></li>
-<li id="ref-chilenter">Fundación Chilenter. (2023). <em>En Chile aún no hay conciencia de que los residuos electrónicos son contaminantes</em>. <a href="https://www.hn.cl/blog/en-chile-no-hay-conciencia-de-que-los-residuos-electronicos-son-contaminantes/">hn.cl</a></li>
-<li id="ref-unab">Instituto de Políticas Públicas UNAB. (2024). <em>Sondeo sobre conocimiento ciudadano de la Ley REP</em>. Citado en Diario Sustentable. <a href="https://www.diariosustentable.com/2024/04/94-de-la-poblacion-reconoce-estar-poco-o-nada-informada-sobre-la-ley-rep-segun-sondeo-ipp-unab/">diariosustentable.com</a></li>
-<li id="ref-gem">International Telecommunication Union & United Nations Institute for Training and Research. (2024). <em>The Global E-waste Monitor 2024</em>. ITU/UNITAR.</li>
-<li id="ref-ley">Ley N.º 20.920. (2016). <em>Establece marco para la gestión de residuos, la responsabilidad extendida del productor y fomento al reciclaje</em>. Ministerio del Medio Ambiente.</li>
-<li id="ref-lindhqvist">Lindhqvist, T. (2000). <em>Extended producer responsibility in cleaner production: Policy principle to promote environmental improvements of product systems</em> [Tesis doctoral, IIIEE, Lund University]. <a href="https://lup.lub.lu.se/record/19692">lup.lub.lu.se</a></li>
-<li id="ref-mma1">Ministerio del Medio Ambiente, Fundación Chile & E2BIZ. (2019). <em>Informe N.º 1: Antecedentes para la elaboración de análisis económico de metas de recolección y valorización de RAEE</em>. <a href="https://rechile.mma.gob.cl/wp-content/uploads/2021/06/Informe-No1-RAEE-FINAL-2019-03-29.pdf">rechile.mma.gob.cl</a></li>
-<li id="ref-mma2">Ministerio del Medio Ambiente, Fundación Chile & E2BIZ. (2019). <em>Informe N.º 2: Análisis económico de metas de recolección y valorización de RAEE</em>. <a href="https://rechile.mma.gob.cl/wp-content/uploads/2021/06/INFORME-No2-FINAL-RAEE-2019-07-04.pdf">rechile.mma.gob.cl</a></li>
-<li id="ref-ds22">Ministerio del Medio Ambiente. (2026, 7 de mayo). Decreto Supremo N.º 22 de 2025. <em>Diario Oficial de la República de Chile</em>. <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf">diariooficial.interior.gob.cl</a></li>
-<li id="ref-mugerwa">Mugerwa, I., Chen, J., Kachule, E. P., & Nakanwagi, O. (2025). Incentivizing recycling in developing urban cities. <em>Journal of Material Cycles and Waste Management</em>. <a href="https://doi.org/10.1007/s10163-025-02239-y">doi.org/10.1007/s10163-025-02239-y</a></li>
-<li id="ref-muni">Municipalidad de La Florida. (s. f.). <em>Dirección de Medio Ambiente, Aseo, Ornato y Operaciones</em>. <a href="https://www.laflorida.cl/sitio/servicios/aseo-y-ornato/">laflorida.cl</a></li>
-<li id="ref-nist">National Institute of Standards and Technology. (2025). <em>NIST SP 800-88 Rev. 2: Guidelines for media sanitization</em>.</li>
-<li id="ref-potting">Potting, J., Hekkert, M., Worrell, E., & Hanemaaijer, A. (2017). <em>Circular economy: Measuring innovation in the product chain</em>. PBL Netherlands Environmental Assessment Agency. <a href="https://www.pbl.nl/en/publications/circular-economy-measuring-innovation-in-product-chains">pbl.nl</a></li>
-<li id="ref-puzzo1">Puzzo, G., & Prati, G. (2024). Psychological correlates of e-waste recycling intentions and behaviors: A meta-analysis. <em>Resources, Conservation and Recycling, 204</em>, 107462. <a href="https://doi.org/10.1016/j.resconrec.2024.107462">doi.org/10.1016/j.resconrec.2024.107462</a></li>
-<li id="ref-puzzo2">Puzzo, G., & Prati, G. (2025). Unraveling the influence of convenience situational factors on e-waste recycling behaviors: A goal-framing theory approach. <em>Sustainable Development, 33</em>(1), 1174–1191. <a href="https://ideas.repec.org/a/wly/sustdv/v33y2025i1p1174-1191.html">ideas.repec.org</a></li>
-<li id="ref-vercel">Vercel. (2026). <em>Pricing</em>. <a href="https://vercel.com/pricing">vercel.com/pricing</a></li>
-<li id="ref-wang">Wang, J., Wang, C., & Chen, Y. (2023). Promoting residents’ willingness to recycle electronic ICT waste in China: An empirical study using conjoint analysis. <em>Sustainability, 15</em>(16), 12258. <a href="https://doi.org/10.3390/su151612258">doi.org/10.3390/su151612258</a></li>
+<li id="ref-ahlers">Ahlers, J., Hemkhaus, M., Hibler, S., & Hannak, J. (2021). <em>Analysis of extended producer responsibility schemes: Assessing the performance of selected schemes in European and EU countries with a focus on WEEE, waste packaging and waste batteries</em>. adelphi consult GmbH. <a href="https://erp-recycling.org/wp-content/uploads/sites/43/2021/07/adelphi_study_Analysis_of_EPR_Schemes_July_2021.pdf">https://erp-recycling.org/wp-content/uploads/sites/43/2021/07/adelphi_study_Analysis_of_EPR_Schemes_July_2021.pdf</a></li>
+<li id="ref-ajzen">Ajzen, I. (1991). The theory of planned behavior. <em>Organizational Behavior and Human Decision Processes, 50</em>(2), 179–211. <a href="https://doi.org/10.1016/0749-5978(91)90020-T">https://doi.org/10.1016/0749-5978(91)90020-T</a></li>
+<li id="ref-claude">Anthropic. (s. f.). <em>Claude pricing</em>. Recuperado el 2 de diciembre de 2026 de <a href="https://claude.com/es/pricing">https://claude.com/es/pricing</a></li>
+<li id="ref-nist">Chandramouli, R., & Hibbard, E. (2025). <em>Guidelines for media sanitization</em> (NIST Special Publication 800-88, Rev. 2). National Institute of Standards and Technology. <a href="https://doi.org/10.6028/NIST.SP.800-88r2">https://doi.org/10.6028/NIST.SP.800-88r2</a></li>
+<li id="ref-chilenter">Contenidos HN. (2018, 14 de junio). <em>En Chile aún no hay conciencia de que los residuos electrónicos son contaminantes</em> [Entrevista a Gonzalo Lagos, director ejecutivo de Fundación Chilenter]. HN Datacenter. <a href="https://www.hn.cl/blog/en-chile-no-hay-conciencia-de-que-los-residuos-electronicos-son-contaminantes/">https://www.hn.cl/blog/en-chile-no-hay-conciencia-de-que-los-residuos-electronicos-son-contaminantes/</a></li>
+<li id="ref-conadecus">Corporación Nacional de Consumidores y Usuarios. (2024). <em>Diagnóstico de índice de reparación de pequeños electrodomésticos en Chile</em>. CONADECUS; Fondo Concursable SERNAC. <a href="https://www.conadecus.cl/content/uploads/2024/12/DIAGNOSTICO_DE_INDICE_DE_REPARACION_DE_PEQUE%C3%91OS_ELECTRODOMESTICOS_EN_CHILE-2024_FINAL.pdf">https://www.conadecus.cl/content/uploads/2024/12/DIAGNOSTICO_DE_INDICE_DE_REPARACION_DE_PEQUE%C3%91OS_ELECTRODOMESTICOS_EN_CHILE-2024_FINAL.pdf</a></li>
+<li id="ref-chocale">Ducret, F. (2025, 7 de enero). <em>Reset 1.0: Reciclapp presentó campaña para reciclar aparatos electrónicos</em>. Chocale. <a href="https://chocale.cl/2025/01/reset-1-0-reciclapp-presento-campana-para-reciclar-aparatos-electronicos/">https://chocale.cl/2025/01/reset-1-0-reciclapp-presento-campana-para-reciclar-aparatos-electronicos/</a></li>
+<li id="ref-latercera">Fajardo Cabello, D. (2023, 22 de julio). Isidro Pereda, de ReSimple: “Vamos a vivir una revolución del reciclaje en Chile”. <em>La Tercera</em>. <a href="https://www.latercera.com/pulso-pm/noticia/isidro-pereda-de-resimple-vamos-a-vivir-una-revolucion-del-reciclaje-en-chile/HBUO7JG57JDEXFYYJ7L4EEGH2M/">https://www.latercera.com/pulso-pm/noticia/isidro-pereda-de-resimple-vamos-a-vivir-una-revolucion-del-reciclaje-en-chile/HBUO7JG57JDEXFYYJ7L4EEGH2M/</a></li>
+<li id="ref-figma">Figma. (s. f.). <em>Pricing</em>. Recuperado el 2 de diciembre de 2026 de <a href="https://www.figma.com/pricing/">https://www.figma.com/pricing/</a></li>
+<li id="ref-fch">Fundación Chile & Ministerio del Medio Ambiente. (2019). <em>Manual REP y RAEE</em> [Guía informativa]. <a href="https://fch.cl/content/uploads/2026/05/manual-rep-y-raee_digital.pdf">https://fch.cl/content/uploads/2026/05/manual-rep-y-raee_digital.pdf</a></li>
+<li id="ref-pauta">Galarce Mascaró, M. (2026, 27 de abril). Entra en vigencia jornada laboral de 42 horas: Qué cambia y a quiénes afecta. <em>Pauta</em>. <a href="https://www.pauta.cl/dato-en-pauta/2026/04/27/entra-en-vigencia-jornada-laboral-de-42-horas-que-cambia-y-a-quienes-afecta.html">https://www.pauta.cl/dato-en-pauta/2026/04/27/entra-en-vigencia-jornada-laboral-de-42-horas-que-cambia-y-a-quienes-afecta.html</a></li>
+<li id="ref-unab">Instituto de Políticas Públicas, Universidad Andrés Bello. (2024). <em>Sondeo percepción de conocimiento de la Ley REP y reciclaje de aparatos eléctricos y electrónicos</em> [Informe de resultados]. Universidad Andrés Bello. <a href="https://noticias.unab.cl/assets/uploads/2024/04/20240109-IPP-UNAB-Resultados-encuesta-Ley-REP.pdf">https://noticias.unab.cl/assets/uploads/2024/04/20240109-IPP-UNAB-Resultados-encuesta-Ley-REP.pdf</a></li>
+<li id="ref-gem">International Telecommunication Union & United Nations Institute for Training and Research. (2024). <em>The Global E-waste Monitor 2024</em> (2.ª ed.). ITU y UNITAR. <a href="https://www.itu.int/en/ITU-D/Environment/Documents/Publications/2025/d-gen-e_waste.01-2024-pdf-e.pdf">https://www.itu.int/en/ITU-D/Environment/Documents/Publications/2025/d-gen-e_waste.01-2024-pdf-e.pdf</a></li>
+<li id="ref-khetriwal">Khetriwal, D. S., Kraeuchi, P., & Widmer, R. (2009). Producer responsibility for e-waste management: Key issues for consideration – Learning from the Swiss experience. <em>Journal of Environmental Management, 90</em>(1), 153–165. <a href="https://doi.org/10.1016/j.jenvman.2007.08.019">https://doi.org/10.1016/j.jenvman.2007.08.019</a></li>
+<li id="ref-lindhqvist">Lindhqvist, T. (2000). <em>Extended producer responsibility in cleaner production: Policy principle to promote environmental improvements of product systems</em> [Tesis doctoral, Lund University]. International Institute for Industrial Environmental Economics (IIIEE). <a href="https://lup.lub.lu.se/record/19692">https://lup.lub.lu.se/record/19692</a></li>
+<li id="ref-rebits">Llompart, V. (2023, 11 de mayo). ReBits, la startup que desarrolló un software para que las empresas cumplan con la Ley REP. <em>DF LAB</em>. <a href="https://www.df.cl/df-lab/sostenibilidad/rebits-la-startup-que-desarrollo-un-software-para-que-las-empresas">https://www.df.cl/df-lab/sostenibilidad/rebits-la-startup-que-desarrollo-un-software-para-que-las-empresas</a></li>
+<li id="ref-ley">Ministerio del Medio Ambiente. (2016, 1 de junio). <em>Ley 20.920: Establece marco para la gestión de residuos, la responsabilidad extendida del productor y fomento al reciclaje</em>. Diario Oficial de la República de Chile. <a href="https://www.bcn.cl/leychile/navegar?idNorma=1090894">https://www.bcn.cl/leychile/navegar?idNorma=1090894</a></li>
+<li id="ref-fpr">Ministerio del Medio Ambiente. (2025). <em>Bases Fondo para el Reciclaje 2026</em>. <a href="https://fondos.mma.gob.cl/wp-content/uploads/2025/09/Bases_Fondo_para_el_Reciclaje_2026.pdf">https://fondos.mma.gob.cl/wp-content/uploads/2025/09/Bases_Fondo_para_el_Reciclaje_2026.pdf</a></li>
+<li id="ref-mma-rb">Ministerio del Medio Ambiente. (2026a, 21 de octubre). <em>56 recicladores de base certifican sus competencias laborales</em>. <a href="https://mma.gob.cl/56-recicladores-de-base-certifican-sus-competencias-laborales/">https://mma.gob.cl/56-recicladores-de-base-certifican-sus-competencias-laborales/</a></li>
+<li id="ref-ds22">Ministerio del Medio Ambiente. (2026b, 7 de mayo). Decreto Supremo N.º 22 de 2025. <em>Diario Oficial de la República de Chile</em> (N.º 44.443). <a href="https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf">https://www.diariooficial.interior.gob.cl/publicaciones/2026/05/07/44443/01/2805526.pdf</a></li>
+<li id="ref-mma1">Ministerio del Medio Ambiente, Fundación Chile & E2BIZ. (2019). <em>Informe N.º 1 final: Antecedentes para la elaboración de análisis económicos de metas de recolección y valorización para el producto prioritario "Aparatos Eléctricos y Electrónicos" contenidos en la ley 20.920</em>. <a href="https://rechile.mma.gob.cl/wp-content/uploads/2021/06/Informe-No1-RAEE-FINAL-2019-03-29.pdf">https://rechile.mma.gob.cl/wp-content/uploads/2021/06/Informe-No1-RAEE-FINAL-2019-03-29.pdf</a></li>
+<li id="ref-mma2">Ministerio del Medio Ambiente, Fundación Chile & E2BIZ. (2019). <em>Informe N.º 2: Análisis económico de metas de recolección y valorización de RAEE</em>. <a href="https://rechile.mma.gob.cl/wp-content/uploads/2021/06/INFORME-No2-FINAL-RAEE-2019-07-04.pdf">https://rechile.mma.gob.cl/wp-content/uploads/2021/06/INFORME-No2-FINAL-RAEE-2019-07-04.pdf</a></li>
+<li id="ref-mintrab">Ministerio del Trabajo y Previsión Social. (2025, 30 de junio). <em>Ya es una realidad: Diario Oficial publica Ley 21.751 que reajusta el monto del Ingreso Mínimo Mensual</em>. <a href="https://www.mintrab.gob.cl/ya-es-una-realidad-diario-oficial-publica-ley-21-751-que-reajusta-el-monto-del-ingreso-minimo-mensual/">https://www.mintrab.gob.cl/ya-es-una-realidad-diario-oficial-publica-ley-21-751-que-reajusta-el-monto-del-ingreso-minimo-mensual/</a></li>
+<li id="ref-mugerwa">Mugerwa, I., Chen, J., Kachule, E. P., & Nakanwagi, O. (2025). Incentivizing recycling in developing urban cities: Design and implementation of a mobile reward app for enhanced participation and sustainability. <em>Journal of Material Cycles and Waste Management</em>. <a href="https://doi.org/10.1007/s10163-025-02239-y">https://doi.org/10.1007/s10163-025-02239-y</a></li>
+<li id="ref-newhope">New Hope Ecotech. (s. f.). <em>Servicios</em>. Recuperado el 2 de diciembre de 2026 de <a href="https://newhope.cl/servicios">https://newhope.cl/servicios</a></li>
+<li id="ref-nowakowski">Nowakowski, P. (2019). Investigating the reasons for storage of WEEE by residents – A potential for removal from households. <em>Waste Management, 87</em>, 192–203. <a href="https://doi.org/10.1016/j.wasman.2019.02.008">https://doi.org/10.1016/j.wasman.2019.02.008</a></li>
+<li id="ref-desc-traee">Oyarzún, P. (2026a, 30 de julio). Avanza el reciclaje electrónico: Nuevas empresas se suman a TRAEE y hay 700 puntos de recepción de aparatos. <em>El Desconcierto</em>. <a href="https://eldesconcierto.cl/hoja-ruta/avanza-el-reciclaje-electronico-nuevas-empresas-se-suman-traee-y-hay-700-puntos-recepcion-aparatos-n5460934">https://eldesconcierto.cl/hoja-ruta/avanza-el-reciclaje-electronico-nuevas-empresas-se-suman-traee-y-hay-700-puntos-recepcion-aparatos-n5460934</a></li>
+<li id="ref-desc-midas">Oyarzún, P. (2026b, 5 de agosto). Minería urbana en Chile: La empresa que desde 2019 funciona 100% con energía solar de su propia planta. <em>El Desconcierto</em>. <a href="https://eldesconcierto.cl/hoja-ruta/mineria-urbana-chile-la-empresa-que-2019-funciona-100-energia-solar-su-propia-planta-n5461089">https://eldesconcierto.cl/hoja-ruta/mineria-urbana-chile-la-empresa-que-2019-funciona-100-energia-solar-su-propia-planta-n5461089</a></li>
+<li id="ref-foro">Oyarzún, P. (2026c, 23 de octubre). Foro REP 2026 expone brecha del reciclaje electrónico a la espera del decreto 22 que obligará a valorizar residuos desde 2028. <em>El Desconcierto</em>. <a href="https://eldesconcierto.cl/hoja-ruta/foro-rep-2026-expone-brecha-reciclaje-electronico-la-espera-del-decreto-22-que-obligara-valorizar-residuos-2028-n5463436">https://eldesconcierto.cl/hoja-ruta/foro-rep-2026-expone-brecha-reciclaje-electronico-la-espera-del-decreto-22-que-obligara-valorizar-residuos-2028-n5463436</a></li>
+<li id="ref-beloop">Donoso, N. (2026, 27 de agosto). Residuos textiles: La plataforma chilena que automatiza el cumplimiento ambiental de la Ley REP. <em>El Desconcierto</em>. <a href="https://eldesconcierto.cl/hoja-ruta/residuos-textiles-la-plataforma-chilena-que-automatiza-el-cumplimiento-ambiental-la-ley-rep-n5461739">https://eldesconcierto.cl/hoja-ruta/residuos-textiles-la-plataforma-chilena-que-automatiza-el-cumplimiento-ambiental-la-ley-rep-n5461739</a></li>
+<li id="ref-eureciclo">Brazil Journal. (2022, 13 de octubre). Eureciclo, a cleantech que está revolucionando a cadeia de reciclagem. <a href="https://braziljournal.com/brands/eureciclo-a-cleantech-que-esta-revolucionando-a-cadeia-de-reciclagem">https://braziljournal.com/brands/eureciclo-a-cleantech-que-esta-revolucionando-a-cadeia-de-reciclagem</a></li>
+<li id="ref-recykal">Recykal. (s. f.). Extended producer responsibility (EPR). <a href="https://www.recykal.com/epr">https://www.recykal.com/epr</a></li>
+<li id="ref-routific">Routific. (s. f.). Pricing. <a href="https://routific.com/pricing">https://routific.com/pricing</a></li>
+<li id="ref-spoke">Spoke. (s. f.). Dispatch pricing. <a href="https://spoke.com/dispatch/pricing">https://spoke.com/dispatch/pricing</a></li>
+<li id="ref-potting">Potting, J., Hekkert, M., Worrell, E., & Hanemaaijer, A. (2017). <em>Circular economy: Measuring innovation in the product chain</em>. PBL Netherlands Environmental Assessment Agency. <a href="https://www.pbl.nl/en/publications/circular-economy-measuring-innovation-in-product-chains">https://www.pbl.nl/en/publications/circular-economy-measuring-innovation-in-product-chains</a></li>
+<li id="ref-puzzo1">Puzzo, G., & Prati, G. (2024). Psychological correlates of e-waste recycling intentions and behaviors: A meta-analysis. <em>Resources, Conservation and Recycling, 204</em>, Artículo 107462. <a href="https://doi.org/10.1016/j.resconrec.2024.107462">https://doi.org/10.1016/j.resconrec.2024.107462</a></li>
+<li id="ref-puzzo2">Puzzo, G., & Prati, G. (2025). Unraveling the influence of convenience situational factors on e-waste recycling behaviors: A goal-framing theory approach. <em>Sustainable Development, 33</em>(1), 1174–1191. <a href="https://doi.org/10.1002/sd.3164">https://doi.org/10.1002/sd.3164</a></li>
+<li id="ref-rubicon">Rosengren, C. (2021, 16 de diciembre). Rubicon going public in $1.7B SPAC deal as 'digital challenger' to waste industry's 'status quo'. <em>Waste Dive</em>. <a href="https://www.wastedive.com/news/rubicon-founder-spac-public-digital-waste-recycling/611637/">https://www.wastedive.com/news/rubicon-founder-spac-public-digital-waste-recycling/611637/</a></li>
+<li id="ref-shevchenko">Shevchenko, T., Laitala, K., & Danko, Y. (2019). Understanding consumer e-waste recycling behavior: Introducing a new economic incentive to increase the collection rates. <em>Sustainability, 11</em>(9), Artículo 2656. <a href="https://www.mdpi.com/2071-1050/11/9/2656">https://www.mdpi.com/2071-1050/11/9/2656</a></li>
+<li id="ref-sec">Superintendencia de Electricidad y Combustibles. (s. f.). <em>Sello SEC: Consulte por su producto</em>. <a href="https://www.sec.cl/sello-sec/">https://www.sec.cl/sello-sec/</a></li>
+<li id="ref-verma">Verma, S., Yadav, R., Andrade, H. D. S., & Yadav, S. K. (2025). Understanding household hesitancy: Analysis of e-waste recycling application adoption among Indian recyclers. <em>Cleaner Waste Systems, 11</em>, Artículo 100265. <a href="https://doi.org/10.1016/j.clwas.2025.100265">https://doi.org/10.1016/j.clwas.2025.100265</a></li>
+<li id="ref-vercel">Vercel. (s. f.). <em>Pricing</em>. Recuperado el 2 de diciembre de 2026 de <a href="https://vercel.com/pricing">https://vercel.com/pricing</a></li>
+<li id="ref-wang">Wang, J., Wang, C., & Chen, Y. (2023). Promoting residents’ willingness to recycle electronic ICT waste in China: An empirical study using conjoint analysis. <em>Sustainability, 15</em>(16), Artículo 12258. <a href="https://doi.org/10.3390/su151612258">https://doi.org/10.3390/su151612258</a></li>
+<li id="ref-wilson">Wilson, G. T., Smalley, G., Suckling, J. R., Lilley, D., Lee, J., & Mawle, R. (2017). The hibernating mobile phone: Dead storage as a barrier to efficient electronic waste recovery. <em>Waste Management, 60</em>, 521–533. <a href="https://doi.org/10.1016/j.wasman.2016.12.023">https://doi.org/10.1016/j.wasman.2016.12.023</a></li>
 </ol>
 
 

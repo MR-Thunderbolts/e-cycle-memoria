@@ -7,16 +7,16 @@ def cell(cls, icon, title, body, chip=None):
     return c + '</div>'
 
 D['BMC'] = '<figure class="bmc2 dark-fig"><div class="bg">' + \
- cell('k1', 'handshake', 'Socios clave', '<p>Pañiwe, alianza ancla por confirmar. Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje. TRAEE, posible financiador futuro.</p>', ('Supuesto', 'w')) + \
- cell('k2', 'construction', 'Actividades clave', '<p>Desarrollar el software de gestión y la web ciudadana. Mantener vigentes los datos de puntos.</p>') + \
+ cell('k1', 'handshake', 'Socios clave', '<p>Pañiwe, operador piloto objetivo (sin contacto aún). Municipalidad de La Florida, puente local. Comercios y servicios técnicos para el canje.</p>', ('Supuesto', 'w')) + \
+ cell('k2', 'construction', 'Actividades clave', '<p>Configurar el software para el operador piloto y desarrollar la web ciudadana. Mantener vigentes los datos de puntos.</p>') + \
  cell('k3', 'inventory_2', 'Recursos clave', '<p>MVP publicado, sistema de diseño y alianza técnica de backend y logística.</p>') + \
- cell('k4 hi', 'diamond', 'Propuesta de valor', '<div class="who"><span class="ib"><span class="ms">business</span></span><b>Operador</b></div><p>Gestión y trazabilidad por aparato y categoría, rutas por sector y reportes para la Ley REP, más volumen domiciliario.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Ciudadano</b></div><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p>') + \
+ cell('k4 hi', 'diamond', 'Propuesta de valor', '<div class="who"><span class="ib"><span class="ms">business</span></span><b>Operador</b></div><p>Trazabilidad por aparato y categoría, herramientas para organizar su logística de retiro (agrupar por sector, rutas) y reportes para la Ley REP. Sin flota de e-cycle.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Ciudadano</b></div><p>Saber dónde y qué entregar, pedir retiro y recibir un beneficio.</p>') + \
  cell('k5', 'support_agent', 'Relación', '<p>Piloto acompañado con el operador y soporte continuo.</p>') + \
- cell('k6', 'hub', 'Canales', '<p>Web app (PWA) para el ciudadano, sin tienda de apps. Venta directa al operador. Municipio como puente.</p>') + \
- cell('k7', 'groups', 'Segmentos', '<div class="who"><span class="ib"><span class="ms">payments</span></span><b>Paga</b></div><p>Operadores de gestión de RAEE con puntos y campañas.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Usa</b></div><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p>', ('Supuesto', 'w')) + \
- cell('k8', 'receipt_long', 'Estructura de costos', '<p>Desarrollo y hosting del software; incorporación de comercios para el canje. La logística del retiro la asume el operador. Montos por estimar.</p>', ('Por estimar', 'g')) + \
- cell('k9 hi', 'trending_up', 'Fuentes de ingreso', '<p>Licencia de software más un fee por tonelada certificada, como ReSimple. e-cycle no puede ser Sistema de Gestión (Ley REP, art. 10): es proveedor tecnológico.</p>', ('Supuesto · validar con Pañiwe', 'w')) + \
- '</div><figcaption class="cap">Fig. 5.9 · Modelo de negocio, primer borrador (I+E III, evaluación 3). El operador paga por gestión y trazabilidad; el ciudadano usa gratis.</figcaption></figure>'
+ cell('k6', 'hub', 'Canales', '<p>Web app (PWA) para el ciudadano, sin tienda de apps. Venta directa al operador piloto. Municipio como puente.</p>') + \
+ cell('k7', 'groups', 'Segmentos', '<div class="who"><span class="ib"><span class="ms">payments</span></span><b>Podría pagar</b></div><p>Sistema de gestión o productor (por el dato trazado), con el operador piloto como usuario del software. Hipótesis.</p><div class="who"><span class="ib"><span class="ms">person</span></span><b>Usa</b></div><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p>', ('Supuesto', 'w')) + \
+ cell('k8', 'receipt_long', 'Estructura de costos', '<p>Desarrollo y hosting del software; incorporación de comercios para el canje. La logística y la flota del retiro son del operador. Montos por estimar.</p>', ('Por estimar', 'g')) + \
+ cell('k9 hi', 'trending_up', 'Fuentes de ingreso', '<p>Hipótesis híbrida, no validada con operadores: el operador piloto usa el software (configuración y licencia) y el sistema de gestión o el productor pagaría por el dato trazado, con un cobro variable por aparato o tonelada trazada. e-cycle no es Sistema de Gestión (Ley 20.920, art. 20) ni opera flota propia.</p>', ('Hipótesis · validar con un operador', 'w')) + \
+ '</div><figcaption class="cap">Fig. 5.9 · Modelo de negocio, primer borrador (I+E III, evaluación 3). Quién paga es una hipótesis híbrida (el operador usa el software; el sistema de gestión o el productor pagaría por el dato trazado); el ciudadano usa gratis.</figcaption></figure>'
 
 # ---------- Mapa de navegación ----------
 tabs = [
@@ -71,3 +71,18 @@ for code,name,gi in R:
 D['NINER']=('<figure class="niner"><div class="nr-axis"><span>Más circular</span><i></i><span>Menos circular</span></div><ol>'+li+'</ol>'
  '<div class="nr-g">'+''.join(f'<span class="g{i}">{g}</span>' for i,g in enumerate(grp))+'</div>'
  '<figcaption class="cap">Fig. 3.1 · Escalera de estrategias de circularidad (9R), adaptada de <a href="#ref-potting">Potting et al. (2017)</a>. En menta, dónde actúa e-cycle.</figcaption></figure>')
+
+
+# ---------- 5.3.1 Recorrido de un aparato (SVG del borrador, con clases propias) ----------
+import os as _os, re as _re
+_svg = open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'diagrama-flujo-solucion.svg')).read()
+_svg = _re.sub(r'<style>.*?</style>', '', _svg, flags=_re.S)
+_svg = _re.sub(r'<metadata>.*?</metadata>', '', _svg, flags=_re.S)
+_svg = _re.sub(r'\sxmlns:c2pa="[^"]*"', '', _svg)
+_svg = _re.sub(r'class="([^"]+)"', lambda m: 'class="' + ' '.join('fs-' + c for c in m.group(1).split()) + '"', _svg)
+for _v in ('prs','exs','pjs','outs','line'): _svg = _svg.replace(f'var(--{_v})', f'var(--fs-{_v})')
+_svg = _svg.replace('aria-labelledby="t d"','aria-labelledby="fs-t fs-d"').replace('<title id="t">','<title id="fs-t">').replace('<desc id="d">','<desc id="fs-d">')
+_svg = _svg.replace('<svg ', '<svg class="fs-svg" ', 1)
+D['FLOW'] = ('<figure class="flowsol">' + _svg +
+  '<figcaption class="cap">Fig. 5.3 · Recorrido de un aparato en e-cycle. Verde: existe hoy. Ámbar punteado: propuesto, no implementado. '
+  'Violeta punteado: proyección o hipótesis sin validar. Gris: actor externo a e-cycle.</figcaption></figure>')

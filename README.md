@@ -8,7 +8,7 @@ Memoria del Proyecto de Título de Amaro Latoja (Diseño Digital Profesional, IN
 ## Generar
 
 ```bash
-pip install markdown
+pip install markdown segno
 python3 src/build.py   # escribe index.html
 ```
 
