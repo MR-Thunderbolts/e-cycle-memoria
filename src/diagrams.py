@@ -150,7 +150,7 @@ months=[(dt.date(2026,11,1),"Nov"),(dt.date(2026,12,1),"Dic")]
 hs='<figure class="hitos"><div class="ht-axis">'+''.join(f'<span style="left:{pos(d):.1f}%">{m}</span>' for d,m in months)+'<span style="left:0">Oct</span></div>'
 hs+='<div class="ht-row"><span class="ht-lab">Plan</span><div class="ht-track">'+''.join(f'<div class="ht-m p" style="left:{pos(d):.1f}%"><i></i><span>{t}<small>{d.day:02d}/{d.month:02d}</small></span></div>' for d,t in plan)+'</div></div>'
 hs+='<div class="ht-row"><span class="ht-lab">Real</span><div class="ht-track">'+''.join(f'<div class="ht-m r {c}" style="left:{pos(d):.1f}%"><i></i><span>{t}<small>{d.day:02d}/{d.month:02d}</small></span></div>' for d,t,c in real)+'</div></div>'
-hs+='<figcaption class="cap">Fig. 5.10 · Hitos del plan de implementación frente a lo ocurrido. El focus group (ciclo 1) se hizo en noviembre; su fecha exacta está por confirmar.</figcaption></figure>'
+hs+='<figcaption class="cap">Fig. 5.10 · Hitos del plan de implementación frente a lo ocurrido. El focus group (ciclo 1) se hizo el 12/11/2026.</figcaption></figure>'
 D['HITOS']=hs
 
 # ---------- Diagnóstico: FODA en cuadrantes ----------

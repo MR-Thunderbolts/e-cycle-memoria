@@ -164,7 +164,7 @@ for code, name, (p0, p1), real in rows:
             g += f'<span class="tbd" style="left:{x(p1):.2f}%"></span><span class="glab tb" style="left:calc({x(p1):.2f}% + 28px)">{lab}</span>'
     g += '</div></div>'
 g += f'<div class="today" data-d0="{d0.isoformat()}" data-d1="{d1.isoformat()}" hidden><span></span></div>'
-g += '</div><div class="legend lt"><span><i class="lg-pl"></i>Planificado</span><span><i class="lg-rb"></i>Realizado</span><span><i class="lg-w"></i>Sin respuesta</span><span><i class="lg-t"></i>Por confirmar</span><span><i class="lg-hoy"></i>Hoy</span></div>'
+g += '</div><div class="legend lt"><span><i class="lg-pl"></i>Planificado</span><span><i class="lg-rb"></i>Realizado</span><span><i class="lg-w"></i>Sin respuesta</span><span><i class="lg-t"></i>Pendiente</span><span><i class="lg-hoy"></i>Hoy</span></div>'
 g += '<figcaption class="cap">Fig. 5.10 · Carta Gantt del plan de implementación (Unidad 2) frente a lo ocurrido. La línea menta marca el día en que se lee.</figcaption></figure>'
 D['HITOS'] = g
 
