@@ -722,6 +722,18 @@ html.printing .swot .sw{clip-path:none!important}
   a{color:inherit;text-decoration:underline}
 }
 
+
+/* mejoras editoriales (solo estilo) */
+.prose>h2{padding-top:14px;border-top:3px solid var(--primary)}
+.pull{border-left:0;position:relative;padding:18px 0 6px;margin:34px 0}
+.pull::before{content:"\201C";position:absolute;top:-14px;left:-4px;font:800 70px/1 var(--font);color:var(--mint)}
+.pull p,.pull footer{padding-left:42px}
+.stat{border:0;border-top:3px solid var(--mint);border-radius:0;background:transparent;padding:14px 4px 6px}
+.prose figure>figcaption.cap{border-top:1px solid var(--line-l);padding-top:8px}
+.prose figure>figcaption.cap::first-line{font-weight:700;color:var(--ink)}
+.prose table tbody tr:nth-child(even){background:rgba(0,77,64,.045)}
+.prose table thead th{border-bottom:2px solid var(--primary)}
+.scrollx{overflow-x:auto}.scrollx svg{width:100%;height:auto;min-width:640px;display:block}
 </style>
 </head>
 <body>
