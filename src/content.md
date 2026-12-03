@@ -233,7 +233,7 @@ En una encuesta a 271 hogares de India que ya reciclan, la confianza y seguridad
 
 <aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
 
-Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Re-Use) se diseñaron pero no se aplicaron: el correo a Pañiwe del 29/09 y el contacto directo obtenido el 17/11 no tuvieron respuesta. Van en el [Anexo C](#anexos).
+Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) se diseñaron pero no se aplicaron: el correo a Pañiwe del 29/09 y el contacto directo obtenido el 17/11 no tuvieron respuesta. Van en el [Anexo C](#anexos).
 
 ## 4.2 Análisis de datos {#s4-2}
 
@@ -355,6 +355,8 @@ El software no transporta nada: ordena la información para que el operador deci
 **Escalabilidad.** El modelo escala por operador, no por usuario: cada operador que adopta el software (hoy, un operador piloto) suma sus puntos, campañas y comunas, y la capa ciudadana se replica sin costo marginal relevante. El horizonte es la recolección domiciliaria del Art. 32 hacia 2028. El piloto de 2026 de TRAEE, MSUR y Pañiwe en La Florida ([Oyarzún, 2026a](#ref-desc-traee)) indica que el sistema de gestión y el operador ya operan en la comuna del caso; una eventual entrada de e-cycle pasaría por ellos, sin contacto hasta hoy. <span class="chip c-pro">Proyección</span>
 
 **Propuesta futura · no aplicada ni evaluada.** La brecha de información que muestran los hallazgos (el vecino no sabe qué es un RAEE ni dónde dejarlo) podría atenderse con una campaña educativa para los vecinos de La Florida. No se diseñó en detalle, no se ejecutó ni se midió, y no forma parte de lo entregado ni de lo evaluado con usuarios; se incorporará solo cuando esté lista.
+
+**Línea futura · no propuesta ni evaluada.** El canje de puntos en servicios técnicos (formales o informales, con productos certificados por la SEC) queda como una línea futura de beneficios. No forma parte de la solución actual ni se probó con usuarios: hoy el canje funciona con comercios de ejemplo.
 
 <!--SIM-->
 
