@@ -17,10 +17,16 @@ for i in range(1, len(parts), 2):
     cid, num, title, lead = parts[i].split('|')
     md = parts[i+1]
     html = markdown.markdown(md, extensions=['tables', 'attr_list'])
+    h3n = [0]
+    def _h3(m):
+        h3n[0] += 1
+        return f'<h3 id="{cid}-h3-{h3n[0]}">{m.group(1)}</h3>'
+    html = re.sub(r'<h3>(.*?)</h3>', _h3, html)
+    toc = re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', html)
     for k, v in BLOCKS.items():
         html = html.replace(f'<!--{k}-->', v)
     subs = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
-    chapters.append(dict(id=cid, num=num, title=title, lead=lead, html=html, subs=subs))
+    chapters.append(dict(id=cid, num=num, title=title, lead=lead, html=html, subs=subs, toc=toc))
 
 nav = ''
 for c in chapters:
@@ -37,7 +43,18 @@ for c in chapters:
   <div class="prose">{c["html"]}</div>
 </section>'''
 
+tocs = ''
+for c in chapters:
+    tocs += f'<li class="t1"><a href="#{c["id"]}"><span>{c["num"]}</span>{c["title"]}</a>'
+    items = ''
+    for lvl, sid, t in c['toc']:
+        t = re.sub('<.*?>', '', t)
+        items += f'<li class="t{lvl}"><a href="#{sid}">{t}</a></li>'
+    if items: tocs += f'<ol>{items}</ol>'
+    tocs += '</li>'
+tocs = '<section class="toc" id="contenidos" aria-label="Contenidos"><h2>Contenidos</h2><ol>' + tocs + '</ol></section>'
+
 tpl = open(os.path.join(HERE,'template.html')).read()
-out = tpl.replace('{{NAV}}', nav).replace('{{BODY}}', body).replace('{{LOGOJS}}', logo_js)
+out = tpl.replace('{{NAV}}', nav).replace('{{TOC}}', tocs).replace('{{BODY}}', body).replace('{{LOGOJS}}', logo_js)
 open(os.path.join(HERE,'..','index.html'), 'w').write(out)
 print('ok', len(out), [c['id'] for c in chapters])

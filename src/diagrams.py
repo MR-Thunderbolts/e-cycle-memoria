@@ -202,7 +202,10 @@ D['PROTO'] = '''
     <span class="eyebrow">Pruébalo aquí</span>
     <h4>El producto, funcionando</h4>
     <p>El MVP en Vercel es la versión de mayor fidelidad, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o cambia a la pestaña de Figma para ver el prototipo que se testeó en Maze.</p>
-    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 12 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
 </div>
 '''
+from blocks import _qr, VERCEL, FIGMA
+D['PROTO'] = D['PROTO'].replace('QRVERCEL', _qr(VERCEL)).replace('QRFIGMA', _qr(FIGMA))

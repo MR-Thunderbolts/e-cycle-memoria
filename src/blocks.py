@@ -1,6 +1,16 @@
 # Bloques HTML que se insertan en los marcadores <!--X--> del contenido.
 BLOCKS = {}
 
+import io as _io
+def _qr(url):
+    import segno
+    buf = _io.BytesIO()
+    segno.make(url, error='m').save(buf, kind='svg', xmldecl=False, svgns=True, nl=False, scale=4, border=0, dark='#121212', light=None, omitsize=True, svgclass='qrsvg', lineclass=None)
+    return buf.getvalue().decode()
+VERCEL = 'https://e-cycle-tau.vercel.app'
+FIGMA = 'https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4'
+
+
 BLOCKS['FIGS'] = '''
 <div class="stats">
   <div class="stat"><b>5,5 %</b><span>del RAEE recolectado en 2017 llegó por entrega directa y puntos verdes (313 de 5.677 t): proxy, no mide solo hogares</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
@@ -40,10 +50,11 @@ BLOCKS['PROTO'] = '''
     <h4>El MVP, funcionando</h4>
     <p>Es la versión de mayor fidelidad del producto, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o ábrelo en tu celular.</p>
     <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/proto/jV6NVg7yiB1AiKIu9M7VG6" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
-    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 12 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
 </div>
-'''
+'''.replace('QRVERCEL', _qr(VERCEL)).replace('QRFIGMA', _qr(FIGMA))
 
 BLOCKS['CYCLES'] = '''
 <div class="cycles">
