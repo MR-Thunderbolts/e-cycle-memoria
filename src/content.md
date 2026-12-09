@@ -580,7 +580,7 @@ El plan de implementación (Unidad 2) organizó seis actividades y cuatro hitos.
 
 <!--ANNEX-->
 
-## Anexo L · Testeo y validación {#ax-test}
+## Anexo K · Testeo y validación {#ax-test}
 
 Registro de las instancias con personas reales que respaldan el capítulo 5. Los resultados cuantitativos del ciclo 2 están en [5.8](#s5-8).
 
