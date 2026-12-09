@@ -171,12 +171,12 @@ D['HITOS'] = g
 # ---------- 1.3 Cadena de porqués v2 ----------
 rungs = [
  ("P", "Problema", "Los RAEE de los hogares casi no llegan al circuito formal: solo el 5,5 % de lo recolectado en 2017 llegó por entrega directa y puntos verdes (proxy del canal no empresarial).", "ver", "MMA, FCh y E2BIZ, 2019"),
- ("1", "¿Por qué?", "Los hogares guardan los aparatos en vez de entregarlos: 7 de 12 los dejan en un cajón.", "ver", "Encuesta propia, n = 12"),
- ("2", "¿Por qué?", "No saben dónde llevarlos (62,5 %) y el esfuerzo es desproporcionado al objeto (50 % menciona distancia u horarios).", "ver", "Encuesta propia, n = 12"),
+ ("1", "¿Por qué?", "Los hogares guardan los aparatos en vez de entregarlos: 7 de 12 los dejan en un cajón.", "dec", "Encuesta propia 2025, n = 12"),
+ ("2", "¿Por qué?", "No saben dónde llevarlos (62,5 %) y el esfuerzo es desproporcionado al objeto (50 % menciona distancia u horarios).", "dec", "Encuesta propia 2025, n = 12"),
  ("3", "¿Por qué?", "La recolección formal está pensada para el canal empresa (94 % de lo recolectado); el hogar no tiene un canal propio.", "int", "Dato verificado · lectura del autor"),
  ("4", "¿Por qué?", "Para el sistema, el canal doméstico es caro y disperso, y no hay cómo trazar cada aparato para las metas del DS 22.", "sup", "Sin entrevista a un operador"),
 ]
-lab = {"ver": "Verificado", "int": "Interpretación", "sup": "Supuesto"}
+lab = {"ver": "Verificado", "int": "Interpretación", "sup": "Supuesto", "dec": "Declarado, sin registro"}
 lv = ''.join(f'<li class="lv {k}" style="--i:{i}"><span class="node">{n}</span><div class="card"><span class="lvl">{h}</span><p>{t}</p><footer><span class="chip c-{k}">{lab[k]}</span><small>{s}</small></footer></div></li>' for i,(n,h,t,k,s) in enumerate(rungs))
 D['LADDER'] = ('<figure class="why"><div class="why-strength"><span>Evidencia</span><i></i><span>Supuesto</span></div><ol>' + lv +
   '<li class="lv root" style="--i:5"><span class="node">R</span><div class="card"><span class="lvl">Causa raíz</span><p>Falta una capa que clasifique, trace y reporte el aparato doméstico de punta a punta, conectando al hogar con quien debe cumplir la meta.</p><footer><span class="chip c-sup">Supuesto</span><small>Conclusión de la cadena</small></footer></div>'

@@ -4,13 +4,13 @@ D = {}
 # ---------- 1.3 Cadena de porqués ----------
 rungs = [
  ("Problema","Los RAEE de los hogares casi no llegan al circuito formal: solo el 5,5 % de lo recolectado en 2017 llegó por entrega directa y puntos verdes (proxy del canal no empresarial).","ver","MMA, FCh y E2BIZ, 2019"),
- ("¿Por qué? 1","Los hogares guardan los aparatos en vez de entregarlos: 7 de 12 los dejan en un cajón.","ver","Encuesta propia, n = 12"),
- ("¿Por qué? 2","No saben dónde llevarlos (62,5 %) y el esfuerzo es desproporcionado al objeto (50 % menciona distancia u horarios).","ver","Encuesta propia, n = 12"),
+ ("¿Por qué? 1","Los hogares guardan los aparatos en vez de entregarlos: 7 de 12 los dejan en un cajón.","dec","Encuesta propia 2025, n = 12"),
+ ("¿Por qué? 2","No saben dónde llevarlos (62,5 %) y el esfuerzo es desproporcionado al objeto (50 % menciona distancia u horarios).","dec","Encuesta propia 2025, n = 12"),
  ("¿Por qué? 3","La recolección formal está pensada para el canal empresa (94 % de lo recolectado); el hogar no tiene un canal propio.","int","Dato verificado · lectura del autor"),
  ("¿Por qué? 4","Para el sistema, el canal doméstico es caro y disperso, y no hay cómo trazar cada aparato para las metas del DS 22.","sup","Sin entrevista a un operador"),
  ("Causa raíz","Falta una capa que clasifique, trace y reporte el aparato doméstico de punta a punta.","sup","Conclusión de la cadena"),
 ]
-lab = {"ver":"Verificado","int":"Interpretación","sup":"Supuesto"}
+lab = {"ver":"Verificado","int":"Interpretación","sup":"Supuesto","dec":"Declarado, sin registro"}
 D['LADDER'] = '<figure class="ladder">' + ''.join(
   f'<div class="rung {k}{" root" if i==len(rungs)-1 else ""}"><span class="lvl">{l}</span><p>{t}</p><span class="chip c-{k}">{lab[k]}</span><small>{s}</small></div>'
   for i,(l,t,k,s) in enumerate(rungs)) + '<figcaption class="cap">Fig. 1.1 · Cadena de los 5 porqués. Cada eslabón indica qué tan respaldado está.</figcaption></figure>'
