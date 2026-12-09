@@ -69,12 +69,15 @@ R=[("R0","Rechazar",0),("R1","Repensar",0),("R2","Reducir",0),("R3","Reutilizar"
 mark={"R3":"Chilenter, aguas abajo","R4":"Beneficios del canje","R8":"Recolección e-cycle"}
 grp=["Uso y fabricación más inteligentes","Alargar la vida del producto y sus partes","Aprovechar los materiales"]
 li=''
-for code,name,gi in R:
-    m=mark.get(code)
-    li+=f'<li class="g{gi}{" on" if m else ""}"><b>{code}</b><span>{name}</span>'+(f'<em>{m}</em>' if m else '')+'</li>'
-D['NINER']=('<figure class="niner"><div class="nr-axis"><span>Más circular</span><i></i><span>Menos circular</span></div><ol>'+li+'</ol>'
- '<div class="nr-g">'+''.join(f'<span class="g{i}">{g}</span>' for i,g in enumerate(grp))+'</div>'
- '<figcaption class="cap">Fig. 3.1 · Escalera de estrategias de circularidad (9R), adaptada de <a href="#ref-potting">Potting et al. (2017)</a>. En menta, dónde actúa e-cycle.</figcaption></figure>')
+for i,(code,name,gi) in enumerate(R):
+    if i==0 or R[i-1][2]!=gi:
+        li+=f'<li class="n9-g g{gi}"><span>{grp[gi]}</span></li>'
+    m=mark.get(code); k=1-i*0.068
+    li+=(f'<li class="n9-r g{gi}{" on" if m else ""}" style="--k:{k:.3f}"><b>{code}</b><div class="n9-c"><span class="n9-bar">{name}</span>'
+         +(f'<em>{m}</em>' if m else '')+'</div></li>')
+D['NINER']=('<figure class="niner"><div class="n9"><div class="n9-ax" aria-hidden="true"><span>Más circular</span><i></i><span>Menos circular</span></div>'
+ '<ol aria-label="Escalera 9R, de la estrategia más circular a la menos circular">'+li+'</ol></div>'
+ '<figcaption class="cap">Fig. 3.1 · Escalera de estrategias de circularidad (9R), adaptada de <a href="#ref-potting">Potting et al. (2017)</a>. Cada peldaño conserva menos valor que el anterior. En menta, dónde actúa e-cycle.</figcaption></figure>')
 
 
 # ---------- 5.3.1 Recorrido de un aparato (SVG del borrador, con clases propias) ----------
@@ -90,3 +93,76 @@ _svg = _svg.replace('<svg ', '<svg class="fs-svg" ', 1)
 D['FLOW'] = ('<figure class="flowsol">' + _svg +
   '<figcaption class="cap">Fig. 5.3 · Recorrido de un aparato en e-cycle. Verde: existe hoy. Ámbar punteado: propuesto, no implementado. '
   'Violeta punteado: proyección o hipótesis sin validar. Gris: actor externo a e-cycle.</figcaption></figure>')
+
+
+# ---------- 5.9 Quién paga y qué recibe (mismo lenguaje que Fig. 5.3) ----------
+def _box(x, y, w, h, cls, title, lines, tc='fs-t', sc='fs-s'):
+    cx = x + w / 2
+    o = f'<rect class="{cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="12"/>'
+    o += f'<text class="{tc}" x="{cx}" y="{y + 32}" text-anchor="middle">{title}</text>'
+    for i, l in enumerate(lines):
+        o += f'<text class="{sc}" x="{cx}" y="{y + 54 + i * 17}" text-anchor="middle">{l}</text>'
+    return o
+def _lab(x, y, lines, anchor='start', cls='pf-m', w=None):
+    """Rótulo de flecha sobre una placa blanca, para que la línea no lo pise."""
+    n = max(len(l) for l in lines); w = w or n * 6.6 + 14; h = len(lines) * 16 + 8
+    rx = x - 7 if anchor == 'start' else (x - w + 7 if anchor == 'end' else x - w / 2)
+    o = f'<rect class="pf-plate" x="{rx:.0f}" y="{y - 15}" width="{w:.0f}" height="{h}" rx="5"/>'
+    for i, l in enumerate(lines):
+        c = cls + (' pf-b' if i == 0 and cls.endswith('b0') else '')
+        o += f'<text class="{cls}" x="{x}" y="{y + i * 16}" text-anchor="{anchor}">{l}</text>'
+    return o
+Y = 24
+pf = ('<svg class="fs-svg pf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" aria-labelledby="pf-t pf-d">'
+      '<title id="pf-t">Quién paga y qué recibe en e-cycle (hipótesis no validada)</title>'
+      '<desc id="pf-d">El productor financia al sistema de gestión, que paga a los operadores. Hipótesis H1: el sistema de gestión, o el productor si no hay sistema, paga a e-cycle una suscripción por trazabilidad verificable. Hipótesis H2: el operador paga una tarifa baja, no nula. e-cycle entrega al ciudadano la declaración, el escaneo y dónde dejar el aparato, y al conductor rutas agrupadas. El pagador ancla compra un registro por aparato para reportar sus metas.</desc>'
+      '<defs><marker id="pf-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fs-exs)"/></marker>'
+      '<marker id="pf-ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fs-line)"/></marker></defs>'
+      '<rect class="fs-bg" width="1000" height="660"/>'
+      f'<text class="fs-lane" x="30" y="{Y + 6}">QUIÉN PAGA Y QUÉ RECIBE · HIPÓTESIS, NO VALIDADA CON NINGÚN PAGADOR</text>')
+T = Y + 28  # fila superior
+pf += _box(30, T, 220, 96, 'fs-out', 'Productor / importador', ['obligado por Ley REP (art. 20)', 'metas exigibles desde 7-may-2028'])
+pf += _box(390, T, 220, 96, 'fs-out', 'Sistema de gestión', ['p. ej. TRAEE: colectivo de', 'productores, sin fines de lucro'])
+pf += _box(750, T, 220, 96, 'fs-out', 'Operador piloto', ['recolecta y valoriza', 'p. ej. Pañiwe (sin contacto)'])
+my = T + 48
+pf += f'<path class="pf-money" d="M250 {my} H388" marker-end="url(#pf-am)"/><path class="pf-money" d="M610 {my} H748" marker-end="url(#pf-am)"/>'
+pf += _lab(320, my - 14, ['financia el sistema'], 'middle', 'pf-m') + _lab(680, my - 14, ['paga a operadores'], 'middle', 'pf-m')
+E = T + 216  # e-cycle
+pf += f'<rect class="pf-core" x="380" y="{E}" width="240" height="112" rx="14"/>'
+pf += f'<text class="pf-core-t" x="500" y="{E + 38}" text-anchor="middle">e-cycle</text>'
+pf += f'<text class="pf-core-s" x="500" y="{E + 62}" text-anchor="middle">software de gestión y trazabilidad</text>'
+pf += f'<text class="pf-core-n" x="500" y="{E + 84}" text-anchor="middle">no es SG · sin flota · no recolecta</text>'
+# H1: sistema de gestión -> e-cycle
+pf += f'<path class="pf-money pf-h1" d="M500 {T + 96} V{E - 2}" marker-end="url(#pf-am)"/>'
+pf += _lab(516, T + 146, ['H1 · ancla: suscripción', 'por trazabilidad verificable'], 'start', 'pf-m', 196)
+# productor directo
+pf += f'<path class="pf-money" d="M140 {T + 96} V{E + 34} H378" marker-end="url(#pf-am)"/>'
+pf += _lab(156, T + 152, ['o paga directo', '(si no hay SG)'], 'start', 'pf-m', 112)
+# H2: operador (punteada)
+pf += f'<path class="pf-money pf-low" d="M860 {T + 96} V{E + 34} H622" marker-end="url(#pf-am)"/>'
+pf += _lab(844, T + 152, ['H2 · tarifa', 'baja, no nula'], 'end', 'pf-m', 104)
+# valor hacia los usuarios
+B = E + 196  # fila inferior
+pf += f'<path class="pf-data" d="M378 {E + 80} H140 V{B - 2}" marker-end="url(#pf-ad)"/>'
+pf += _lab(156, E + 126, ['declarar, escanear', 'y dónde dejarlo'], 'start', 'pf-d', 128)
+pf += f'<path class="pf-data" d="M622 {E + 80} H860 V{B - 2}" marker-end="url(#pf-ad)"/>'
+pf += _lab(844, E + 126, ['rutas agrupadas'], 'end', 'pf-d', 112)
+pf += _box(30, B, 220, 78, 'fs-ex', 'Ciudadano', ['entrega gratis (DS 22)'])
+pf += _box(750, B, 220, 78, 'fs-pj', 'Conductor', ['app de ruta (diseño, proyección)'])
+# lo que compra el pagador
+pf += f'<path class="pf-data pf-dot" d="M500 {E + 112} V{B - 2}"/>'
+pf += f'<rect class="pf-note" x="345" y="{B}" width="310" height="96" rx="12"/>'
+pf += f'<text class="fs-n" x="365" y="{B + 26}">LO QUE COMPRA EL PAGADOR ANCLA</text>'
+for i, l in enumerate(['Un registro por aparato: de dónde salió,', 'quién lo retiró, adónde llegó y qué se', 'valorizó, para reportar sus metas.']):
+    pf += f'<text class="fs-s" x="365" y="{B + 48 + i * 17}">{l}</text>'
+L = B + 124  # leyenda
+lg = [('line', 'pf-money', 'Dinero (hipótesis de pago)'), ('line', 'pf-money pf-low', 'Pago bajo, no nulo'), ('line', 'pf-data', 'Dato o servicio'),
+      ('box', 'fs-out', 'Actor externo'), ('box', 'fs-ex', 'Capa ciudadana (existe hoy)'), ('box', 'fs-pj', 'Proyección')]
+for j, (kind, c, t) in enumerate(lg):
+    x, ly = 30 + (j % 3) * 250, L + (j // 3) * 26
+    if kind == 'line': pf += f'<path class="{c}" d="M{x} {ly} H{x + 26}"/>'
+    else: pf += f'<rect class="{c}" x="{x + 2}" y="{ly - 8}" width="22" height="16" rx="4"/>'
+    pf += f'<text class="fs-s" x="{x + 36}" y="{ly + 4}">{t}</text>'
+pf += '</svg>'
+D['PAYFLOW'] = ('<figure class="flowsol payflow"><div class="scrollx">' + pf + '</div>'
+  '<figcaption class="cap">Fig. 5.11 · Flujo hipotético de valor y dinero. H1 (ancla): el productor o el sistema de gestión paga una suscripción por trazabilidad verificable. H2: el operador usa Gestión y Conductor con una tarifa baja, no nula. Proyección no validada con ningún pagador.</figcaption></figure>')

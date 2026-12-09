@@ -127,7 +127,7 @@ fl += '</svg>'
 D['USERFLOW_SVG'] = fl
 
 # ---------- 5.10 Gantt plan vs real ----------
-d0, d1 = dt.date(2026, 10, 13), dt.date(2026, 12, 17)
+d0, d1 = dt.date(2026, 10, 13), dt.date(2026, 12, 21)
 span = (d1 - d0).days
 def x(d): return (d - d0).days / span * 100
 def D_(m, d): return dt.date(2026, m, d)
@@ -138,8 +138,8 @@ rows = [
  ("A3", "Difusión con QR", (D_(10,28), D_(11,7)), [("pt", D_(11,23), None, "QR del test compartido")]),
  ("A4.1", "Test ciclo 1: focus group", (D_(11,10), D_(11,17)), [("pt", D_(11,12), None, "~15 personas")]),
  ("A4.2", "Test ciclo 2: Maze", (D_(11,10), D_(11,17)), [("bar", D_(11,23), D_(11,24), "12 personas")]),
- ("A5", "Marcha blanca con vecinos", (D_(11,18), D_(11,25)), [("tbd", None, None, "Pendiente")]),
- ("A6", "Marcha blanca en INACAP", (D_(11,24), D_(12,4)), [("tbd", None, None, "Pendiente")]),
+ ("A5", "Marcha blanca con vecinos", (D_(11,18), D_(11,25)), [("nr", None, None, "No realizada")]),
+ ("A6", "Marcha blanca en INACAP", (D_(11,24), D_(12,4)), [("nr", None, None, "No realizada")]),
 ]
 miles = [(D_(11,2), "H1"), (D_(11,6), "H2"), (D_(11,17), "H3"), (D_(12,4), "H4"), (D_(12,15), "Defensa")]
 weeks = []
@@ -161,10 +161,10 @@ for code, name, (p0, p1), real in rows:
             g += f'<span class="rp {kind}" style="left:{x(a):.2f}%"></span>'
             g += f'<span class="glab {kind}" style="left:calc({x(a):.2f}% + 12px)">{lab}</span>'
         else:
-            g += f'<span class="tbd" style="left:{x(p1):.2f}%"></span><span class="glab tb" style="left:calc({x(p1):.2f}% + 28px)">{lab}</span>'
+            g += f'<span class="nrx" style="left:{x(p1):.2f}%" aria-hidden="true"></span><span class="glab nr" style="left:calc({x(p1):.2f}% + 28px)">{lab}</span>'
     g += '</div></div>'
 g += f'<div class="today" data-d0="{d0.isoformat()}" data-d1="{d1.isoformat()}" hidden><span></span></div>'
-g += '</div><div class="legend lt"><span><i class="lg-pl"></i>Planificado</span><span><i class="lg-rb"></i>Realizado</span><span><i class="lg-w"></i>Sin respuesta</span><span><i class="lg-t"></i>Pendiente</span><span><i class="lg-hoy"></i>Hoy</span></div>'
+g += '</div><div class="legend lt"><span><i class="lg-pl"></i>Planificado</span><span><i class="lg-rb"></i>Realizado</span><span><i class="lg-w"></i>Sin respuesta</span><span><i class="lg-nr"></i>No realizada</span><span><i class="lg-hoy"></i>Hoy</span></div>'
 g += '<figcaption class="cap">Fig. 5.10 · Carta Gantt del plan de implementación (Unidad 2) frente a lo ocurrido. La línea menta marca el día en que se lee.</figcaption></figure>'
 D['HITOS'] = g
 
