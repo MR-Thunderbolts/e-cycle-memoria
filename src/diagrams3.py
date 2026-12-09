@@ -140,7 +140,7 @@ pf += f'<path class="pf-money" d="M140 {T + 96} V{E + 34} H378" marker-end="url(
 pf += _lab(156, T + 152, ['o paga directo', '(si no hay SG)'], 'start', 'pf-m', 112)
 # H2: operador (punteada)
 pf += f'<path class="pf-money pf-low" d="M860 {T + 96} V{E + 34} H622" marker-end="url(#pf-am)"/>'
-pf += _lab(844, T + 152, ['H2 · tarifa', 'baja, no nula'], 'end', 'pf-m', 92)
+pf += _lab(844, T + 152, ['H2 · tarifa', 'baja, no nula'], 'end', 'pf-m', 104)
 # valor hacia los usuarios
 B = E + 196  # fila inferior
 pf += f'<path class="pf-data" d="M378 {E + 80} H140 V{B - 2}" marker-end="url(#pf-ad)"/>'
