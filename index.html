@@ -864,6 +864,48 @@ html.printing .swot .sw{clip-path:none!important}
   .sc-row.g{grid-template-columns:1fr 1fr}
   .ar-mods li,.ar-ext li,.trace7 li,.dmodel li{padding:8px}
 }
+
+/* 5.6 · Versión pre pivote y antes/después */
+.pp,.ad{margin:22px 0 30px}
+.pp-st{list-style:none;display:flex;flex-direction:column;gap:0;padding:0!important;margin:0!important;counter-reset:none}
+.pp-st>li{position:relative;margin:0!important;padding:0 0 26px 44px!important;border-left:2px solid var(--line-l);margin-left:15px!important}
+.pp-st>li:last-child{padding-bottom:6px!important;border-left-color:transparent}
+.pp-st header{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px -61px}
+.pp-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--cream);font:800 14px/32px var(--mono);text-align:center}
+.pp-s3 .pp-n{background:#8A958F}
+.pp-st header b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
+.pp-st header small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.pp-sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;max-width:520px}
+.pp-sk div{border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12);transform:rotate(-1deg)}
+.pp-sk div:nth-child(2){transform:rotate(.8deg)}
+.pp-sk img,.pp-f img,.ph img{display:block;width:100%;height:auto}
+.pp-wf{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;align-items:start}
+.pp-f{border:1px solid var(--line-l);border-radius:10px;overflow:hidden;background:#fff}
+.pp-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:560px}
+.ph{border:5px solid #2A2A2A;border-radius:22px;overflow:hidden;background:#121212}
+.ph.on{border-color:var(--primary)}
+.ad ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0!important;margin:0!important}
+.ad li{margin:0!important;border:1px solid var(--line-l);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff;min-width:0}
+.ad li header{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ad li header b{font-size:14px;color:var(--ink)}
+.ad-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px}
+.ad-pair figure{margin:0!important;display:flex;flex-direction:column;gap:4px}
+.ad-pair figcaption{font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.ad-pair .ph{border-width:3px;border-radius:12px}
+.ad-pair{max-width:300px;width:100%;margin:0 auto}
+.ad-ar{color:var(--mint);font-weight:800}
+.ad li p{font-size:12px!important;line-height:1.45!important;color:var(--ink-2);margin:0!important}
+@media screen and (max-width:1100px){.ad ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:700px){.pp-sk div{transform:none!important}.ad ul{grid-template-columns:minmax(0,1fr)}.ad-pair{max-width:340px;margin:0 auto}.pp-wf{grid-template-columns:minmax(0,1fr)}.pp-st>li{padding-left:28px!important}.pp-st header{margin-left:-45px}.pp-ph{gap:8px}.ph{border-width:3px;border-radius:14px}}
+@media print{
+  .pp-st>li,.ad li{break-inside:avoid}
+  .ad ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ad-pair{max-width:230px;margin:0 auto}
+  .pp-sk{max-width:380px}
+  .ad li{padding:8px}
+  .pp-ph{max-width:420px}
+  .pp-st>li{padding-bottom:16px!important}
+}
 </style>
 </head>
 <body>
@@ -1623,9 +1665,43 @@ html.printing .swot .sw{clip-path:none!important}
 <figcaption class="cap">Fig. 5.6 · Mapa de navegación de la capa ciudadana, según el MVP publicado (repositorio e-cycle).</figcaption></figure>
 
 <h2 id="s5-6">5.6 Desarrollo formal</h2>
-<p><strong>Versión previa (septiembre de 2026, descartada).</strong> Apostaba por la gamificación: niveles, multiplicadores, misiones e insignias. En la evaluación 2 de Diseño de Experiencia la recompensa del escaneo no se entendía; se simplificó a un beneficio directo y un dato educativo. En Maze, 1 de 12 pidió misiones y ligas: no se aplica, con fundamento.</p>
+<p><strong>Antes del pivote (2025).</strong> La primera versión de e-cycle nació en un ramo de 2025, junto con la encuesta exploratoria (21/09/2025), como una app ciudadana para encontrar dónde reciclar y ganar recompensas. Se trabajó en el orden clásico: bocetos a mano, wireframes en gris en Figma y, después, un prototipo en código. Estos registros se conservan y se muestran tal cual.</p>
+<figure class="pp">
+<ol class="pp-st">
+ <li class="pp-s1">
+  <header><span class="pp-n">1</span><div><span class="eyebrow">27/09/2025</span><b>Bocetos a mano</b><small>Cuaderno del autor: card del punto, canje y perfil.</small></div></header>
+  <div class="pp-sk">
+   <div><img src="img/prepivote/boceto-card.jpg" alt="Boceto a mano de la ficha de un punto: horario, dirección, materiales aceptados en círculos y dos botones; abajo, la card de vista previa con imagen" width="480" height="557" loading="lazy" decoding="async"></div>
+   <div><img src="img/prepivote/boceto-canje.jpg" alt="Boceto a mano titulado Wire canje / mis puntos: flecha atrás, barra de progreso, imagen de nivel y tarjetas de premios con botón" width="470" height="750" loading="lazy" decoding="async"></div>
+   <div><img src="img/prepivote/boceto-perfil.jpg" alt="Boceto a mano titulado Wire perfil usuario: cerrar, avatar, botón y lista de opciones" width="470" height="460" loading="lazy" decoding="async"></div>
+  </div>
+ </li>
+ <li class="pp-s2">
+  <header><span class="pp-n">2</span><div><span class="eyebrow">Septiembre de 2025</span><b>Wireframes en Figma</b><small>Escala de grises. El brief ya ponía el problema en lo «poco gratificante».</small></div></header>
+  <div class="pp-wf">
+   <div class="pp-f"><img src="img/prepivote/wf-1.jpg" alt="Cuatro wireframes en gris: brief del proyecto, home con mapa y puntos A, B y C, proceso de reciclaje con contadores menos y más, y detalle del punto verde" width="1600" height="679" loading="lazy" decoding="async"></div>
+   <div class="pp-f"><img src="img/prepivote/wf-2.jpg" alt="Tres wireframes en gris del 27 de septiembre: card del punto verde sobre el mapa, puntos y canjes con barra de progreso, y perfil ciudadano" width="1200" height="768" loading="lazy" decoding="async"></div>
+  </div>
+ </li>
+ <li class="pp-s3">
+  <header><span class="pp-n">3</span><div><span class="eyebrow">Dic. 2025 – oct. 2026</span><b>Prototipo con gamificación</b><small>Código en el repositorio e-cycle: niveles, multiplicadores, misiones y perks.</small></div></header>
+  <div class="pp-ph">
+   <div class="ph"><img src="img/prepivote/old-explorar.jpg" alt="Prototipo previo, Explorar: mapa con banner Obtén 2000 puntos por reciclar con Copec" width="390" height="844" loading="lazy" decoding="async"></div>
+   <div class="ph"><img src="img/prepivote/old-depositar.jpg" alt="Prototipo previo, Depositar ítems: contadores por material con multiplicador 1.5x activo" width="390" height="844" loading="lazy" decoding="async"></div>
+   <div class="ph"><img src="img/prepivote/old-beneficios.jpg" alt="Prototipo previo, Beneficios: nivel Ensamblador, misiones y multiplicadores de puntos" width="390" height="844" loading="lazy" decoding="async"></div>
+  </div>
+ </li>
+</ol>
+<figcaption class="cap">Fig. 5.6b · La versión pre pivote, del boceto al prototipo. Bocetos y wireframes: Figma «E-cycle» (carpeta Archivo), página «Wire frames»; archivo creado el 10/09/2025. Prototipo: capturas del autor del código previo al 13/10/2026, cuando se eliminó la gamificación. «Copec» era un comercio de ejemplo, sin acuerdo.</figcaption>
+</figure>
+
+<p><strong>Versión previa (descartada con el pivote de septiembre de 2026).</strong> Apostaba por la gamificación: niveles, multiplicadores, misiones e insignias. El código se reemplazó el 13/10/2026. En la evaluación 2 de Diseño de Experiencia la recompensa del escaneo no se entendía; se simplificó a un beneficio directo y un dato educativo. En Maze, 1 de 12 pidió misiones y ligas: no se aplica, con fundamento.</p>
 <p><strong>Sistema visual compartido.</strong> Un paso, una decisión: cada pantalla pide una sola decisión con su dato clave a la vista. Plus Jakarta Sans e íconos Material Symbols Rounded; modos claro, oscuro y alto contraste; áreas táctiles de 44 × 44.</p>
-<div class="gapbox"><span class="eyebrow">Hueco señalado</span><p>Aquí van los pares antes/después de las pantallas (versión previa con gamificación frente a la versión vigente). Las capturas están en el computador del autor y aún no se incorporan.</p></div>
+<p><strong>Antes y después.</strong> Cinco pantallas de la capa ciudadana, de la versión con gamificación a la publicada hoy. El flujo base (mapa, declarar, cerrar, canjear) sobrevivió al pivote; lo que cambió es qué se premia y qué se explica.</p>
+<figure class="ad">
+<ul><li><header><b>Explorar</b></header><div class="ad-pair"><figure><div class="ph"><img src="img/prepivote/old-explorar.jpg" alt="Explorar antes: mapa con banner de puntos" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Antes</figcaption></figure><span class="ad-ar" aria-hidden="true">→</span><figure><div class="ph on"><img src="img/prepivote/new-explorar.jpg" alt="Explorar hoy: mapa con filtros por aparato y punto con beneficios" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Hoy</figcaption></figure></div><p>Antes, un banner de puntos de un comercio tapaba el mapa. Hoy, filtros por tipo de aparato y puntos reales.</p></li><li><header><b>Declarar</b></header><div class="ad-pair"><figure><div class="ph"><img src="img/prepivote/old-depositar.jpg" alt="Depositar antes: contadores y multiplicador activo" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Antes</figcaption></figure><span class="ad-ar" aria-hidden="true">→</span><figure><div class="ph on"><img src="img/prepivote/new-declarar.jpg" alt="Declarar hoy: contadores por aparato en el punto elegido y total de puntos" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Hoy</figcaption></figure></div><p>El conteo por aparato se mantiene; se fue el multiplicador 1.5× y el punto dice qué recibe.</p></li><li><header><b>Cierre</b></header><div class="ad-pair"><figure><div class="ph"><img src="img/prepivote/old-exito.jpg" alt="Cierre antes: felicitaciones y puntos ganados" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Antes</figcaption></figure><span class="ad-ar" aria-hidden="true">→</span><figure><div class="ph on"><img src="img/prepivote/new-gracias.jpg" alt="Cierre hoy: puntos, dato educativo y botón crear cuenta" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Hoy</figcaption></figure></div><p>De «¡Felicitaciones!» a puntos más un dato educativo y la opción de crear cuenta.</p></li><li><header><b>Beneficios</b></header><div class="ad-pair"><figure><div class="ph"><img src="img/prepivote/old-beneficios.jpg" alt="Beneficios antes: nivel, misiones y multiplicadores" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Antes</figcaption></figure><span class="ad-ar" aria-hidden="true">→</span><figure><div class="ph on"><img src="img/prepivote/new-beneficios.jpg" alt="Beneficios hoy: saldo, canje con progreso e historial" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Hoy</figcaption></figure></div><p>Niveles, misiones y perks salen; quedan saldo, canje e historial.</p></li><li><header><b>Retiro</b><em class="chip c-sup">Propuesta</em></header><div class="ad-pair"><figure><div class="ph"><img src="img/prepivote/old-retiro.jpg" alt="Retiro antes: botón próximamente deshabilitado" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Antes</figcaption></figure><span class="ad-ar" aria-hidden="true">→</span><figure><div class="ph on"><img src="img/prepivote/new-retiro.jpg" alt="Retiro hoy: paso 1 de 4, qué quieres reciclar y peso estimado" width="390" height="844" loading="lazy" decoding="async"></div><figcaption>Hoy</figcaption></figure></div><p>De «Próximamente» a un flujo de 4 pasos con peso estimado. Es una propuesta: no hay operador que lo ejecute.</p></li></ul>
+<figcaption class="cap">Fig. 5.6c · Pares antes/después de la capa ciudadana. Antes: prototipo con gamificación (capturas del autor). Hoy: versión publicada en Vercel (rama main del repositorio e-cycle, 26/11/2026), en modo oscuro. Puntos, comercios y saldos son de ejemplo.</figcaption>
+</figure>
 
 <h2 id="s5-7">5.7 Prototipo y ficha técnica</h2>
 
