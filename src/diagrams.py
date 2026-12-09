@@ -195,8 +195,8 @@ D['PROTO'] = '''
       <button role="tab" aria-selected="false" data-src="https://embed.figma.com/proto/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=1-748&amp;starting-point-node-id=1-748&amp;scaling=contain&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share" type="button">Prototipo Figma</button>
     </div>
     <div class="phone"><div class="scr"><iframe id="pvFrame" src="https://e-cycle-tau.vercel.app" title="e-cycle" loading="lazy" allow="geolocation"></iframe></div></div>
-    <p class="print-only cap">Prototipo en línea · MVP: <a href="https://e-cycle-tau.vercel.app">e-cycle-tau.vercel.app</a> · Figma: <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4">figma.com/design/JZAtWuWnesyXYAVKl7o0G4</a></p>
-    <p class="cap" style="text-align:center">¿No carga? <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir el MVP ↗</a> · <a href="https://www.figma.com/proto/JZAtWuWnesyXYAVKl7o0G4?node-id=1-748&amp;starting-point-node-id=1-748" target="_blank" rel="noopener">Abrir en Figma ↗</a></p>
+    <p class="print-only cap">Prototipo en línea · MVP: <a href="https://e-cycle-tau.vercel.app">e-cycle-tau.vercel.app</a> · Figma: <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1">figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto</a></p>
+    <p class="cap" style="text-align:center">¿No carga? <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir el MVP ↗</a> · <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Abrir en Figma ↗</a></p>
   </div>
   <div class="proto-txt">
     <span class="eyebrow">Pruébalo aquí</span>

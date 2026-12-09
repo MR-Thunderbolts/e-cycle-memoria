@@ -8,7 +8,8 @@ def _qr(url):
     segno.make(url, error='m').save(buf, kind='svg', xmldecl=False, svgns=True, nl=False, scale=4, border=0, dark='#121212', light=None, omitsize=True, svgclass='qrsvg', lineclass=None)
     return buf.getvalue().decode()
 VERCEL = 'https://e-cycle-tau.vercel.app'
-FIGMA = 'https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4'
+FIGMA_BASE = 'https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto'
+FIGMA = FIGMA_BASE + '?node-id=0-1'
 
 
 BLOCKS['FIGS'] = '''
@@ -49,7 +50,7 @@ BLOCKS['PROTO'] = '''
     <span class="eyebrow">Pruébalo aquí</span>
     <h4>El MVP, funcionando</h4>
     <p>Es la versión de mayor fidelidad del producto, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o ábrelo en tu celular.</p>
-    <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/proto/JZAtWuWnesyXYAVKl7o0G4?node-id=1-748&starting-point-node-id=1-748" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
+    <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
     <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
     <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
@@ -148,8 +149,8 @@ BLOCKS['REFS'] = """
 <p class="cap">Patrones de referencia recreados de forma esquemática (sin marcas) junto a su versión en e-cycle, reconstruida a partir del MVP publicado.</p>
 """
 
-FIGMA_GESTION = FIGMA + '?node-id=1-31040'
-FIGMA_CONDUCTOR = FIGMA + '?node-id=1-30020'
+FIGMA_GESTION = FIGMA_BASE + '?node-id=1-31040'
+FIGMA_CONDUCTOR = FIGMA_BASE + '?node-id=1-30020'
 BLOCKS['B2B'] = f'''
 <aside class="b2b" aria-labelledby="b2b-t">
   <div class="b2b-txt">
