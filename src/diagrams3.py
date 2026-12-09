@@ -47,17 +47,21 @@ items = [
   "Siete bloques: dos tareas de prototipo (pedir retiro, encontrar dónde canjear), dos escalas, un ranking, una pregunta abierta y frecuencia de descarte.",
   ["Retiro: 91,7 % de éxito, 40,1 % de clics fallidos", "Canje: 75 % de éxito, 25 % de abandono", "10 de 12 descartan cada 2–3 años o casi nunca", "6 de 10 piden saber qué pasó con su aparato"], ("Ver reporte de Maze", "https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro")),
  ("engineering", "Sesión con Daniel Muñoz · consultor técnico", "Nov. 2026 · presencial",
-  "Navegó el MVP en persona. No se registró feedback escrito de esa sesión; su mirada técnica está en la entrevista del 15/09 (Taller, evaluación 1).",
+  "Navegó el MVP en persona. No se registró feedback escrito de esa sesión; su mirada técnica está en la entrevista del 15/09 (Taller, evaluación 1), que fue simulada a partir del feedback que ya había dado.",
   [], None),
  ("account_balance", "Reunión con la Municipalidad de La Florida", "17/11/2026 · Valeria Gutiérrez, Aseo y Ornato",
   "Cómo opera la recolección en la comuna y contacto directo de Pañiwe.",
   ["En los puntos fijos llegan otros desechos por falta de información", "Trabajan solo con Pañiwe; lo eligieron por confiabilidad logística", "Lo que Pañiwe no recibe (refrigeradores) queda sin derivación"], None),
 ]
+from registros import REG
+REGKEY = {"Ciclo 1 · Focus group": "focus", "Revisión experta · Diego Guajardo": "guajardo", "Ciclo 2 · Test no moderado en Maze": "maze",
+          "Sesión con Daniel Muñoz · consultor técnico": "daniel", "Reunión con la Municipalidad de La Florida": "muni"}
 cards = ''
 for ic, t, meta, desc, finds, link in items:
     f = ''.join(f'<li>{x}</li>' for x in finds)
     l = f'<a class="btn ghost sm" href="{link[1]}" target="_blank" rel="noopener">{link[0]} ↗</a>' if link else ''
-    cards += f'<article class="ax-card"><header><span class="ms">{ic}</span><div><b>{t}</b><small>{meta}</small></div></header><p>{desc}</p>' + (f'<ul>{f}</ul>' if f else '') + l + '</article>'
+    st = f'<p class="ax-reg">{REG[REGKEY[t]][1]}</p>' if t in REGKEY else ''
+    cards += f'<article class="ax-card"><header><span class="ms">{ic}</span><div><b>{t}</b><small>{meta}</small></div></header><p>{desc}</p>' + (f'<ul>{f}</ul>' if f else '') + st + l + '</article>'
 D['ANNEXTEST'] = f'<div class="ax-grid">{cards}</div>'
 
 # ---------- Escalera 9R ----------

@@ -49,7 +49,7 @@ BLOCKS['PROTO'] = '''
     <span class="eyebrow">Pruébalo aquí</span>
     <h4>El MVP, funcionando</h4>
     <p>Es la versión de mayor fidelidad del producto, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o ábrelo en tu celular.</p>
-    <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/proto/jV6NVg7yiB1AiKIu9M7VG6" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
+    <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/proto/JZAtWuWnesyXYAVKl7o0G4?node-id=1-748&starting-point-node-id=1-748" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
     <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
     <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
@@ -58,8 +58,8 @@ BLOCKS['PROTO'] = '''
 
 BLOCKS['CYCLES'] = '''
 <div class="cycles">
-  <div class="cycle"><span class="eyebrow">Ciclo 1</span><h4>Focus group presencial</h4><dl><dt>Formato</dt><dd>Moderado, en sala, con tareas guiadas</dd><dt>Participantes</dt><dd>Cerca de 15 estudiantes de INACAP · 12 de noviembre de 2026</dd><dt>Prototipo</dt><dd>MVP en Vercel</dd><dt>Tareas</dt><dd>Encontrar y filtrar un punto · declarar un aparato · canjear · pedir retiro</dd><dt>Registro</dt><dd>Audio transcrito; hallazgos cualitativos, sin conteos</dd></dl></div>
-  <div class="cycle"><span class="eyebrow">Ciclo 2</span><h4>Test no moderado en Maze</h4><dl><dt>Formato</dt><dd>Remoto, sin moderador</dd><dt>Participantes</dt><dd>12 personas · 23 y 24 de noviembre de 2026</dd><dt>Prototipo</dt><dd>Figma «E-Cycle V2.1», con los ajustes del ciclo 1</dd><dt>Tareas</dt><dd>Pedir un retiro · encontrar dónde canjear · escalas, ranking y pregunta abierta</dd><dt>Métricas</dt><dd>Éxito, abandono, clics fallidos y tiempo</dd></dl></div>
+  <div class="cycle"><span class="eyebrow">Ciclo 1</span><h4>Focus group presencial</h4><dl><dt>Formato</dt><dd>Moderado, en sala, con tareas guiadas</dd><dt>Participantes</dt><dd>Cerca de 15 estudiantes de INACAP · 12 de noviembre de 2026</dd><dt>Prototipo</dt><dd>MVP en Vercel</dd><dt>Tareas</dt><dd>Encontrar y filtrar un punto · declarar un aparato · canjear · pedir retiro</dd><dt>Registro</dt><dd>Audio transcrito; hallazgos cualitativos, sin conteos[^focus]</dd></dl></div>
+  <div class="cycle"><span class="eyebrow">Ciclo 2</span><h4>Test no moderado en Maze</h4><dl><dt>Formato</dt><dd>Remoto, sin moderador</dd><dt>Participantes</dt><dd>12 personas · 23 y 24 de noviembre de 2026</dd><dt>Prototipo</dt><dd>Figma «E-Cycle V2.1», con los ajustes del ciclo 1</dd><dt>Tareas</dt><dd>Pedir un retiro · encontrar dónde canjear · escalas, ranking y pregunta abierta</dd><dt>Métricas</dt><dd>Éxito, abandono, clics fallidos y tiempo[^maze]</dd></dl></div>
 </div>
 <p class="cap"><span class="chip c-sup">Límite</span> Muestras pequeñas y por conveniencia: orientan el diseño, no representan a la población.</p>
 '''
@@ -109,18 +109,17 @@ BLOCKS['BMC'] = '''
 
 A = [
  ("A","Benchmark de casos","Tabla de modelos de negocio revisados (sept. 2026); lo que no tiene fuente se retiró del texto","2.3","Por adjuntar",None,None),
- ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6",None,None,"B-diseno-experiencia-ev1.pdf"),
- ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1)","Mirada técnica del consultor del proyecto","4.1",None,None,"C-taller-ev1-entrevista-tecnica.pdf"),
- ("D","Memoria de Título, EV1","Primera versión de la memoria. Versión histórica: algunas cifras se corrigieron en el cap. 1","—",None,None,"D-memoria-ev1.pdf"),
- ("E","Pitch animado (I+E III, EV2)","Primera propuesta de valor","5.3","Ver presentación","https://claude.ai/artifact/VVRkmsgTZyh977rAF94Mku","E-ie3-ev2-pitch.pdf"),
- ("F","Tablero de control (Gestión de Diseño, EV2)","Madurez, Gantt, indicadores y roles al 15/10","5.10","Ver tablero","https://claude.ai/artifact/3fPXZMvm7egQkLwkGQkrsn","F-gestion-ev2-tablero.pdf"),
- ("G","Lámina de testeo (Taller)","Brecha entre el diseño declarado y el MVP, y ruta de testeo","5.7",None,None,"G-lamina-testeo-taller.pdf"),
- ("H","Rediseño de un punto de contacto (Diseño de Experiencia, EV2)","Salida de la gamificación y rediseño de la recompensa","5.6",None,None,"H-diseno-experiencia-ev2.pdf"),
- ("I","Plan de implementación (Proyecto de Título, U2)","Actividades, socios, Gantt e instrumentos","5.10",None,None,"I-proyecto-titulo-u2-plan.pdf"),
- ("J","Prototipo, testeo e iteración (I+E III, EV3)","Dos ciclos de testeo, matrices de ajuste y modelo de negocio","5.8","Ver en Figma","https://www.figma.com/deck/G5Z5WwihG99KlNSLITtRVX","J-ie3-ev3.pdf"),
- ("K","Del punto de contacto al sistema (Diseño de Experiencia, EV3)","Sistema de canales, sistema visual y diseño por componente","5.5","Ver en Figma","https://www.figma.com/deck/fdSYqRnw5QEQwNAmwIYFDX","K-diseno-experiencia-ev3.pdf"),
- ("L","Testeo y validación","Focus group, revisión experta, Maze, sesión técnica y reunión municipal","5.8","Ver abajo","#ax-test",None),
- ("M","Informe de planificación (Gestión de Diseño, EV1)","Planificación ABPro del proyecto al 10/09, antes del pivote","5.10",None,None,"M-gestion-ev1-planificacion.pdf"),
+ ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6",None,None,"diseno-experiencia-ev1.pdf"),
+ ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1) · simulada","Simulada a partir del feedback que el consultor ya había dado","4.1",None,None,"taller-ev1-entrevista-tecnica.pdf"),
+ ("D","Pitch animado (I+E III, EV2)","Primera propuesta de valor","5.3","Ver presentación","https://claude.ai/artifact/VVRkmsgTZyh977rAF94Mku","ie3-ev2-pitch.pdf"),
+ ("E","Tablero de control (Gestión de Diseño, EV2)","Madurez, Gantt, indicadores y roles al 15/10","5.10","Ver tablero","https://claude.ai/artifact/3fPXZMvm7egQkLwkGQkrsn","gestion-ev2-tablero.pdf"),
+ ("F","Lámina de testeo (Taller)","Brecha entre el diseño declarado y el MVP, y ruta de testeo","5.7",None,None,"lamina-testeo-taller.pdf"),
+ ("G","Rediseño de un punto de contacto (Diseño de Experiencia, EV2)","Salida de la gamificación y rediseño de la recompensa","5.6",None,None,"diseno-experiencia-ev2.pdf"),
+ ("H","Plan de implementación (Proyecto de Título, U2)","Actividades, socios, Gantt e instrumentos","5.10",None,None,"proyecto-titulo-u2-plan.pdf"),
+ ("I","Prototipo, testeo e iteración (I+E III, EV3)","Dos ciclos de testeo, matrices de ajuste y modelo de negocio","5.8","Ver en Figma","https://www.figma.com/deck/G5Z5WwihG99KlNSLITtRVX","ie3-ev3.pdf"),
+ ("J","Del punto de contacto al sistema (Diseño de Experiencia, EV3)","Sistema de canales, sistema visual y diseño por componente","5.5","Ver en Figma","https://www.figma.com/deck/fdSYqRnw5QEQwNAmwIYFDX","diseno-experiencia-ev3.pdf"),
+ ("K","Testeo y validación","Focus group, revisión experta, Maze, sesión técnica y reunión municipal","5.8","Ver abajo","#ax-test",None),
+ ("L","Informe de planificación (Gestión de Diseño, EV1)","Planificación ABPro del proyecto al 10/09, antes del pivote","5.10",None,None,"gestion-ev1-planificacion.pdf"),
 ]
 def _annex_links(l,u,pdf):
     out=[]
@@ -160,3 +159,17 @@ BLOCKS['REFS'] = """
 </div>
 <p class="cap">Patrones de referencia recreados de forma esquemática (sin marcas) junto a su versión en e-cycle, reconstruida a partir del MVP publicado.</p>
 """
+
+FIGMA_GESTION = FIGMA + '?node-id=1-31040'
+FIGMA_CONDUCTOR = FIGMA + '?node-id=1-30020'
+BLOCKS['B2B'] = f'''
+<aside class="b2b" aria-labelledby="b2b-t">
+  <div class="b2b-txt">
+    <span class="chip c-pro">Proyección · tesis B2B no validada</span>
+    <h4 id="b2b-t">Gestión y Conductor: diseñadas, no validadas</h4>
+    <p>Las dos capas del operador existen solo como pantallas en Figma, en el archivo 02 · Producto (páginas «Gestión · proyección» y «Conductor · proyección»). No tienen código ni se probaron con nadie: no hubo contacto con Pañiwe ni con otro operador, así que lo que muestran es cómo podría trabajar un operador, no cómo trabaja. La capa ciudadana es la única programada y se puede abrir en Vercel.</p>
+    <p class="btns"><a class="btn ghost" href="{FIGMA_GESTION}" target="_blank" rel="noopener">Gestión en Figma ↗</a><a class="btn ghost" href="{FIGMA_CONDUCTOR}" target="_blank" rel="noopener">Conductor en Figma ↗</a><a class="btn ghost" href="{VERCEL}" target="_blank" rel="noopener">Ciudadano en Vercel ↗</a></p>
+  </div>
+  <div class="qrs"><div class="qr">{_qr(FIGMA_GESTION)}<span>Gestión · Figma<br>proyección</span></div><div class="qr">{_qr(FIGMA_CONDUCTOR)}<span>Conductor · Figma<br>proyección</span></div><div class="qr">{_qr(VERCEL)}<span>Ciudadano · Vercel<br>MVP publicado</span></div></div>
+</aside>
+'''

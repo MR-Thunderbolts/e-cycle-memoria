@@ -91,7 +91,7 @@ for lab_,ri,ang,st in nodes:
 svg += '</svg>'
 D['ACTORS'] = f'''<figure class="actors dark-fig">{svg}
 <div class="legend"><span><i style="background:#1DE9B6"></i>Contacto aplicado</span><span><i style="background:#F29B38"></i>Contactado, sin respuesta</span><span><i style="background:#6C7270"></i>Referencia o proyección</span></div>
-<div class="allies"><span class="eyebrow">Aliados del proyecto</span><p><b>Daniel Muñoz</b> · backend y logística · entrevista técnica y sesión presencial</p><p><b>Diego Guajardo</b> · Senior Product Designer, LATAM Airlines · revisión experta</p></div>
+<div class="allies"><span class="eyebrow">Aliados del proyecto</span><p><b>Daniel Muñoz</b> · backend y logística · entrevista técnica (simulada) y sesión presencial</p><p><b>Diego Guajardo</b> · Senior Product Designer, LATAM Airlines · revisión experta</p></div>
 <figcaption class="cap">Fig. 2.2 · Actores por proximidad al aparato en desuso. e-cycle se ubica entre el hogar y el operador.</figcaption></figure>'''
 
 # ---------- 5.5 Flujo de usuario ----------
@@ -192,11 +192,11 @@ D['PROTO'] = '''
   <div class="pv">
     <div class="pv-tabs" role="tablist" aria-label="Versión a mostrar">
       <button role="tab" aria-selected="true" data-src="https://e-cycle-tau.vercel.app" type="button">MVP en vivo</button>
-      <button role="tab" aria-selected="false" data-src="https://embed.figma.com/proto/jV6NVg7yiB1AiKIu9M7VG6/E-Cycle-V2.1?node-id=4-8&amp;scaling=contain&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share" type="button">Prototipo Figma</button>
+      <button role="tab" aria-selected="false" data-src="https://embed.figma.com/proto/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=1-748&amp;starting-point-node-id=1-748&amp;scaling=contain&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share" type="button">Prototipo Figma</button>
     </div>
     <div class="phone"><div class="scr"><iframe id="pvFrame" src="https://e-cycle-tau.vercel.app" title="e-cycle" loading="lazy" allow="geolocation"></iframe></div></div>
-    <p class="print-only cap">Prototipo en línea · MVP: <a href="https://e-cycle-tau.vercel.app">e-cycle-tau.vercel.app</a> · Figma: <a href="https://www.figma.com/proto/jV6NVg7yiB1AiKIu9M7VG6">figma.com/proto/jV6NVg7yiB1AiKIu9M7VG6</a></p>
-    <p class="cap" style="text-align:center">¿No carga? <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir el MVP ↗</a> · <a href="https://www.figma.com/proto/jV6NVg7yiB1AiKIu9M7VG6" target="_blank" rel="noopener">Abrir en Figma ↗</a></p>
+    <p class="print-only cap">Prototipo en línea · MVP: <a href="https://e-cycle-tau.vercel.app">e-cycle-tau.vercel.app</a> · Figma: <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4">figma.com/design/JZAtWuWnesyXYAVKl7o0G4</a></p>
+    <p class="cap" style="text-align:center">¿No carga? <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir el MVP ↗</a> · <a href="https://www.figma.com/proto/JZAtWuWnesyXYAVKl7o0G4?node-id=1-748&amp;starting-point-node-id=1-748" target="_blank" rel="noopener">Abrir en Figma ↗</a></p>
   </div>
   <div class="proto-txt">
     <span class="eyebrow">Pruébalo aquí</span>

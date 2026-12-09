@@ -229,6 +229,24 @@ code{font:500 .9em var(--mono);background:#EEEFEA;padding:1px 5px;border-radius:
 .qrs{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
 .qr{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;width:130px}
 .qr svg{width:110px;height:110px;background:#fff;padding:6px;border-radius:8px;border:1px solid var(--line-l)}
+/* Pies de página: registros de la evidencia */
+sup.fn{font:700 10px/0 var(--mono);margin-left:2px;vertical-align:super}
+sup.fn a{color:var(--mint);text-decoration:none;padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+.fns{margin:22px 0 28px;padding:12px 0 0;border-top:1px solid var(--line-l);font-size:12.5px;line-height:1.5;color:var(--ink-2)}
+.fns .reg-l{font:700 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.fns ol{list-style:none;margin:6px 0 0!important;padding:0}
+.fns li{display:grid;grid-template-columns:22px 1fr;gap:4px;margin:0 0 6px!important;font-size:12.5px!important;line-height:1.5!important;scroll-margin-top:24px}
+.fns .fn-n{font:700 11px var(--mono);color:var(--mint);padding-top:2px}
+.fns .chip{font-size:9px;padding:4px 6px;margin-left:2px}
+.fns li:target{background:#EAF7F2;border-radius:6px}
+.ax-reg{margin-top:auto!important;display:flex;gap:6px;flex-wrap:wrap}
+.b2b{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;margin:20px 0 28px;padding:18px 20px;border:2px dashed var(--line);border-radius:14px;background:#F6F8F7}
+.b2b h4{font-size:17px;margin:10px 0 6px}
+.b2b p{font-size:14px!important;line-height:1.55!important;margin:0 0 10px!important}
+.b2b .qrs{margin-top:0;gap:12px}.b2b .qr{width:112px}.b2b .qr svg{width:96px;height:96px}
+@media (max-width:860px){.b2b{grid-template-columns:1fr}}
+@media print{.fns,.b2b{break-inside:avoid}.fns li:target{background:none}.b2b{grid-template-columns:1fr auto}}
 @media (max-width:760px){.arqs{grid-template-columns:1fr}}
 @media print{.toc{break-after:page}.arq,.pull,.reg,.gapbox,.qr{break-inside:avoid}}
 .refs{margin-left:0!important;list-style:none}
