@@ -29,5 +29,4 @@ REG = {
     'guajardo': ('Revisión experta de Diego Guajardo, noviembre de 2026. Fue verbal: no hay registro escrito.', _chip('c-int', 'Verbal, sin registro escrito')),
     'encuesta': ('Encuesta exploratoria a ciudadanos, 21/09/2025, 12 respuestas. Falta confirmar si se conservan '
                  'los resultados exportados.', CONFIRMAR),
-    'panwe': ('Correo exploratorio a Pañiwe, 29/09/2026, sin respuesta. No se conserva copia del correo.', NO_CONS),
 }
