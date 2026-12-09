@@ -8,6 +8,8 @@ BLOCKS['USERFLOW']=re.sub(r'<svg.*?</svg>', lambda m: D2['USERFLOW_SVG'], BLOCKS
 for k in ('DIAMOND','ACTORS','FODA','HITOS','LADDER'): BLOCKS[k]=D2[k]
 from diagrams3 import D as D3
 BLOCKS.update(D3)
+from diagrams4 import D as D4
+BLOCKS.update(D4)
 from registros import REG
 
 # Pies de página: numeración continua en todo el documento, notas al pie de cada sección (h2).
