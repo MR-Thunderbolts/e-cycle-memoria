@@ -231,7 +231,7 @@ En una encuesta a 271 hogares de India que ya reciclan, la confianza y seguridad
 | Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios | <span class="chip c-int">Verbal, sin registro escrito</span> |
 | Test no moderado en Maze (ciclo 2) | 23–24/11/2026 | 12 | Éxito, abandono y motivos de uso | [Reporte en Maze ↗](https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro){target=_blank} |
 
-<aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
+<aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
 
 Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) se diseñaron pero no se aplicaron: el contacto directo de Pañiwe obtenido el 17/11 no tuvo respuesta. Van en el [Anexo C](#anexos).
 
@@ -393,7 +393,7 @@ El software no transporta nada: ordena la información para que el operador deci
 | Cuenta | Opcional, con teléfono y código SMS; sin cuenta, los puntos se guardan 30 días en el navegador |
 | Datos | 11 puntos reales de recolección en La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo. Los comercios del canje siguen siendo de ejemplo |
 | Accesibilidad | Áreas táctiles de 44 × 44, respeta "reducir movimiento", textos en español de Chile |
-| Diseño | Figma «E-Cycle V2.1» · Design System v2 · [archivo de diseño en Figma](https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4) |
+| Diseño | Figma «E-Cycle V2.1» · Design System v2 · [archivo de diseño en Figma](https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1) |
 
 ## 5.8 Evaluación del proyecto {#s5-8}
 

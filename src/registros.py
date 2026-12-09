@@ -5,7 +5,7 @@
 # si no existe, se rotula «registro no conservado».
 
 MAZE = 'https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro'
-FIGMA_PRODUCTO = 'https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4'
+FIGMA_PRODUCTO = 'https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1'
 
 def _chip(cls, txt):
     return f'<span class="chip {cls}">{txt}</span>'
