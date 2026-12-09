@@ -962,8 +962,8 @@ html.printing .swot .sw{clip-path:none!important}
   }
   document.getElementById('skip').addEventListener('click', endIntro);
   addEventListener('keydown', function(e){ if(e.key==='Escape' && !intro.hidden) endIntro(); });
-  /* la intro corre una vez por sesión */
-  if(!reduce && !store.get('sessionStorage','ec-intro')) runIntro(); else { intro.hidden=true; cover.draw(TOTAL+1); if(!reduce) coverIn(); if(covMode==='sim') showCover(); }
+  /* la intro corre en cada carga (se salta con el botón o Esc) */
+  if(!reduce) runIntro(); else { intro.hidden=true; cover.draw(TOTAL+1); if(!reduce) coverIn(); if(covMode==='sim') showCover(); }
 
   /* --- grilla de píxeles: dibujada en canvas (las animaciones CSS sobre cientos de celdas SVG
          dejaban celdas cortadas en franjas finas en Chrome/Safari) --- */
