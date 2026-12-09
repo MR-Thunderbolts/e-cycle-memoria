@@ -115,7 +115,7 @@ def _lab(x, y, lines, anchor='start', cls='pf-m', w=None):
 Y = 24
 pf = ('<svg class="fs-svg pf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 660" role="img" aria-labelledby="pf-t pf-d">'
       '<title id="pf-t">Quién paga y qué recibe en e-cycle (hipótesis no validada)</title>'
-      '<desc id="pf-d">El productor financia al sistema de gestión, que paga a los operadores. Hipótesis H1: el sistema de gestión, o el productor si no hay sistema, paga a e-cycle una suscripción por trazabilidad verificable. Hipótesis H2: el operador paga una tarifa baja o nula. e-cycle entrega al ciudadano la declaración, el escaneo y dónde dejar el aparato, y al conductor rutas agrupadas. El pagador ancla compra un registro por aparato para reportar sus metas.</desc>'
+      '<desc id="pf-d">El productor financia al sistema de gestión, que paga a los operadores. Hipótesis H1: el sistema de gestión, o el productor si no hay sistema, paga a e-cycle una suscripción por trazabilidad verificable. Hipótesis H2: el operador paga una tarifa baja, no nula. e-cycle entrega al ciudadano la declaración, el escaneo y dónde dejar el aparato, y al conductor rutas agrupadas. El pagador ancla compra un registro por aparato para reportar sus metas.</desc>'
       '<defs><marker id="pf-am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fs-exs)"/></marker>'
       '<marker id="pf-ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--fs-line)"/></marker></defs>'
       '<rect class="fs-bg" width="1000" height="660"/>'
@@ -140,7 +140,7 @@ pf += f'<path class="pf-money" d="M140 {T + 96} V{E + 34} H378" marker-end="url(
 pf += _lab(156, T + 152, ['o paga directo', '(si no hay SG)'], 'start', 'pf-m', 112)
 # H2: operador (punteada)
 pf += f'<path class="pf-money pf-low" d="M860 {T + 96} V{E + 34} H622" marker-end="url(#pf-am)"/>'
-pf += _lab(844, T + 152, ['H2 · tarifa', 'baja o nula'], 'end', 'pf-m', 92)
+pf += _lab(844, T + 152, ['H2 · tarifa', 'baja, no nula'], 'end', 'pf-m', 92)
 # valor hacia los usuarios
 B = E + 196  # fila inferior
 pf += f'<path class="pf-data" d="M378 {E + 80} H140 V{B - 2}" marker-end="url(#pf-ad)"/>'
@@ -156,7 +156,7 @@ pf += f'<text class="fs-n" x="365" y="{B + 26}">LO QUE COMPRA EL PAGADOR ANCLA</
 for i, l in enumerate(['Un registro por aparato: de dónde salió,', 'quién lo retiró, adónde llegó y qué se', 'valorizó, para reportar sus metas.']):
     pf += f'<text class="fs-s" x="365" y="{B + 48 + i * 17}">{l}</text>'
 L = B + 124  # leyenda
-lg = [('line', 'pf-money', 'Dinero (hipótesis de pago)'), ('line', 'pf-money pf-low', 'Pago bajo o nulo'), ('line', 'pf-data', 'Dato o servicio'),
+lg = [('line', 'pf-money', 'Dinero (hipótesis de pago)'), ('line', 'pf-money pf-low', 'Pago bajo, no nulo'), ('line', 'pf-data', 'Dato o servicio'),
       ('box', 'fs-out', 'Actor externo'), ('box', 'fs-ex', 'Capa ciudadana (existe hoy)'), ('box', 'fs-pj', 'Proyección')]
 for j, (kind, c, t) in enumerate(lg):
     x, ly = 30 + (j % 3) * 250, L + (j // 3) * 26
