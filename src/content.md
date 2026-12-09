@@ -223,12 +223,12 @@ En una encuesta a 271 hogares de India que ya reciclan, la confianza y seguridad
 |---|---|---|---|---|
 | Encuesta exploratoria a ciudadanos | 21/09/2025 | 12 | Barreras y motivaciones del hogar | <span class="chip c-sup">Por confirmar</span> |
 | Investigación documental y benchmark | Ago–dic 2026 | Fuentes públicas | Antecedentes y estado del arte | [Referencias](#s7) |
-| Entrevista técnica a Daniel Muñoz | 15/09/2026 | Consultor técnico | Operación de retiro y trazabilidad | Anexo C (PDF entregado) |
+| Entrevista técnica a Daniel Muñoz <span class="chip c-sup">Simulada</span> | 15/09/2026 | Consultor técnico | Operación de retiro y trazabilidad. Simulada a partir del feedback que Daniel ya había dado al proyecto; no es una entrevista aplicada | Anexo C (PDF entregado) |
 | Visita a terreno en La Florida | 20/10/2026 | Vecinos y junta de vecinos | Puntos retirados y contenedores mal usados | <span class="chip c-int">Registro no conservado</span> |
 | Reunión con la Municipalidad de La Florida | 17/11/2026 | Valeria Gutiérrez | Cómo opera la recolección y contacto de Pañiwe | <span class="chip c-ver">Registro disponible (archivo del autor)</span> |
 | Sesión presencial de navegación con Daniel Muñoz | Nov. 2026 | Consultor técnico | Observación del uso del MVP | <span class="chip c-int">Registro no conservado</span> (sin registro escrito) |
 | Focus group sobre el MVP (ciclo 1) | 12/11/2026 | ~15 estudiantes INACAP | Fricciones del recorrido | <span class="chip c-ver">Registro disponible (archivo del autor)</span> |
-| Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios | <span class="chip c-sup">Por confirmar</span> |
+| Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios | <span class="chip c-int">Verbal, sin registro escrito</span> |
 | Test no moderado en Maze (ciclo 2) | 23–24/11/2026 | 12 | Éxito, abandono y motivos de uso | [Reporte en Maze ↗](https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro){target=_blank} |
 
 <aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>

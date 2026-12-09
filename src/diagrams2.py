@@ -82,7 +82,7 @@ for lab, ri, ang, st in nodes:
 s += '</svg>'
 D['ACTORS'] = f'''<figure class="actors dark-fig">{s}
 <div class="legend"><span><i style="background:#1DE9B6"></i>Contacto aplicado</span><span><i style="background:#F29B38"></i>Contactado, sin respuesta</span><span><i style="background:#8E9492"></i>Referencia</span><span><i class="dash-g"></i>Proyección</span></div>
-<div class="allies"><span class="eyebrow">Aliado y consultor</span><p><b>Diego Guajardo</b> · aliado del proyecto · Senior Product Designer, LATAM Airlines · revisión experta del prototipo</p><p><b>Daniel Muñoz</b> · consultor técnico · backend y logística · entrevista técnica y sesión presencial</p></div>
+<div class="allies"><span class="eyebrow">Aliado y consultor</span><p><b>Diego Guajardo</b> · aliado del proyecto · Senior Product Designer, LATAM Airlines · revisión experta del prototipo</p><p><b>Daniel Muñoz</b> · consultor técnico · backend y logística · entrevista técnica (simulada) y sesión presencial</p></div>
 <figcaption class="cap">Fig. 2.2 · Actores por proximidad al aparato en desuso (anillos) y por tipo de rol (sectores). e-cycle opera en el anillo directo, entre el hogar y el operador.</figcaption></figure>'''
 
 # ---------- FODA ----------

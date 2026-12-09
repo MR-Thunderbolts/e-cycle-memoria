@@ -47,7 +47,7 @@ items = [
   "Siete bloques: dos tareas de prototipo (pedir retiro, encontrar dónde canjear), dos escalas, un ranking, una pregunta abierta y frecuencia de descarte.",
   ["Retiro: 91,7 % de éxito, 40,1 % de clics fallidos", "Canje: 75 % de éxito, 25 % de abandono", "10 de 12 descartan cada 2–3 años o casi nunca", "6 de 10 piden saber qué pasó con su aparato"], ("Ver reporte de Maze", "https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro")),
  ("engineering", "Sesión con Daniel Muñoz · consultor técnico", "Nov. 2026 · presencial",
-  "Navegó el MVP en persona. No se registró feedback escrito de esa sesión; su mirada técnica está en la entrevista del 15/09 (Taller, evaluación 1).",
+  "Navegó el MVP en persona. No se registró feedback escrito de esa sesión; su mirada técnica está en la entrevista del 15/09 (Taller, evaluación 1), que fue simulada a partir del feedback que ya había dado.",
   [], None),
  ("account_balance", "Reunión con la Municipalidad de La Florida", "17/11/2026 · Valeria Gutiérrez, Aseo y Ornato",
   "Cómo opera la recolección en la comuna y contacto directo de Pañiwe.",

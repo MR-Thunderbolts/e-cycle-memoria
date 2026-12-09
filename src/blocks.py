@@ -110,7 +110,7 @@ BLOCKS['BMC'] = '''
 A = [
  ("A","Benchmark de casos","Tabla de modelos de negocio revisados (sept. 2026); lo que no tiene fuente se retiró del texto","2.3","Por adjuntar",None),
  ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6","PDF entregado",None),
- ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1)","Mirada técnica del consultor del proyecto","4.1","PDF entregado",None),
+ ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1) · simulada","Simulada a partir del feedback que el consultor ya había dado","4.1","PDF entregado",None),
  ("D","Memoria de Título, EV1","Primera versión de la memoria. Versión histórica: algunas cifras se corrigieron en el cap. 1","—","PDF entregado",None),
  ("E","Pitch animado (I+E III, EV2)","Primera propuesta de valor","5.3","Ver presentación","https://claude.ai/artifact/VVRkmsgTZyh977rAF94Mku"),
  ("F","Tablero de control (Gestión de Diseño, EV2)","Madurez, Gantt, indicadores y roles al 15/10","5.10","Ver tablero","https://claude.ai/artifact/3fPXZMvm7egQkLwkGQkrsn"),

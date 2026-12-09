@@ -26,8 +26,8 @@ REG = {
                 'Sin fotografías ni notas conservadas; se informa como relato.', NO_CONS),
     'daniel': ('Sesión presencial de navegación del MVP con Daniel Muñoz, consultor técnico, noviembre de 2026. '
                'No se tomó registro escrito.', NO_CONS),
-    'guajardo': ('Revisión experta de Diego Guajardo, noviembre de 2026. Falta confirmar dónde queda el registro.', CONFIRMAR),
-    'encuesta': ('Encuesta exploratoria a ciudadanos, 21/09/2025, 12 respuestas. Falta confirmar el enlace al formulario '
-                 'o la exportación de respuestas.', CONFIRMAR),
-    'panwe': ('Correo exploratorio a Pañiwe, 29/09/2026, sin respuesta. Falta adjuntar la captura del correo enviado.', CONFIRMAR),
+    'guajardo': ('Revisión experta de Diego Guajardo, noviembre de 2026. Fue verbal: no hay registro escrito.', _chip('c-int', 'Verbal, sin registro escrito')),
+    'encuesta': ('Encuesta exploratoria a ciudadanos, 21/09/2025, 12 respuestas. Falta confirmar si se conservan '
+                 'los resultados exportados.', CONFIRMAR),
+    'panwe': ('Correo exploratorio a Pañiwe, 29/09/2026, sin respuesta. No se conserva copia del correo.', NO_CONS),
 }

@@ -91,7 +91,7 @@ for lab_,ri,ang,st in nodes:
 svg += '</svg>'
 D['ACTORS'] = f'''<figure class="actors dark-fig">{svg}
 <div class="legend"><span><i style="background:#1DE9B6"></i>Contacto aplicado</span><span><i style="background:#F29B38"></i>Contactado, sin respuesta</span><span><i style="background:#6C7270"></i>Referencia o proyección</span></div>
-<div class="allies"><span class="eyebrow">Aliados del proyecto</span><p><b>Daniel Muñoz</b> · backend y logística · entrevista técnica y sesión presencial</p><p><b>Diego Guajardo</b> · Senior Product Designer, LATAM Airlines · revisión experta</p></div>
+<div class="allies"><span class="eyebrow">Aliados del proyecto</span><p><b>Daniel Muñoz</b> · backend y logística · entrevista técnica (simulada) y sesión presencial</p><p><b>Diego Guajardo</b> · Senior Product Designer, LATAM Airlines · revisión experta</p></div>
 <figcaption class="cap">Fig. 2.2 · Actores por proximidad al aparato en desuso. e-cycle se ubica entre el hogar y el operador.</figcaption></figure>'''
 
 # ---------- 5.5 Flujo de usuario ----------
