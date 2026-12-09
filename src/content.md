@@ -302,9 +302,9 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 **Capa Ciudadano.** <span class="chip c-ver">Existe hoy</span> Es una web app progresiva, sin backend: todo corre en el navegador. Tiene cuatro destinos. *Explorar* muestra un mapa y una lista de puntos de recolección, con buscador por comuna o dirección; los puntos corresponden a lugares reales de La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo, mientras las distancias, las posiciones en el mapa y los comercios del canje son datos de ejemplo. *Retiro* guía en cuatro pasos (qué, dónde, cuándo y revisión) una solicitud de retiro a domicilio, muestra el peso estimado y el avance hacia los 5 kg que lo hacen gratuito, y señala cuánta carga lleva el sector. La solicitud no se envía a ningún sistema: la carga del sector es un valor fijo de ejemplo y no hay operador que reciba el pedido. *Escanear*, solo en celular, simula la lectura del QR de un punto (el QR no se interpreta y el prototipo usa siempre el mismo punto), pide declarar cuántos aparatos de cada categoría se entregan (celulares, baterías, notebooks, cables), simula una verificación y suma puntos, con un dato educativo sobre el material de mayor puntaje. *Beneficios* muestra el saldo, los premios canjeables, un código de canje generado en el propio navegador y un historial; los comercios son ejemplos. La cuenta es opcional, se crea con teléfono y código SMS (en el prototipo el código es fijo y existe una cuenta demostrativa) y, sin cuenta, los puntos se guardan 30 días en el navegador.
 
-**Capa Gestión.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es el panel que usaría el operador piloto. Existe como diseño en Figma, sin código ni prueba con un operador, y se propone que cubra cinco funciones: recibir los avisos de entrega y las solicitudes de retiro; registrar en recepción el peso y una segunda clasificación del aparato; agrupar lo recibido en lotes; seguir cada lote hasta el valorizador; y emitir reportes con la información que el sistema de gestión necesita para cumplir las metas del [DS 22](#ref-ds22). La segunda clasificación en recepción es la que podría corregir la que el ciudadano declaró.
+**Capa Gestión.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es el panel que usaría el operador piloto, en escritorio y en una tablet del centro de acopio. Existe como diseño en Figma, sin código ni prueba con un operador: recibe los avisos de entrega y las solicitudes de retiro, registra en recepción el peso y una segunda clasificación (la que podría corregir lo que el ciudadano declaró), agrupa lo recibido en lotes, sigue cada lote hasta el valorizador y emite el reporte que el sistema de gestión necesita para las metas del [DS 22](#ref-ds22). Sus pantallas están en [5.3.2](#s5-3-2).
 
-**Capa Conductor.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es la vista de quien conduce el camión del operador. También existe solo como diseño: lista de retiros del día ordenados por sector, ruta propuesta y confirmación de cada retiro con evidencia de entrega (el tipo de evidencia está por definir). Es la fuente del dato de retiro que alimentaría a Gestión.
+**Capa Conductor.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es la app de quien conduce el camión del operador. También existe solo como diseño: ruta del día por sector, confirmación de cada retiro con peso y foto, y motivos tipificados cuando no se pudo retirar. Es la fuente del dato de retiro que alimentaría a Gestión ([5.3.2](#s5-3-2)).
 
 <!--B2B-->
 
@@ -320,30 +320,49 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 6. **Valorizador.** El lote pasa a una planta de valorización, como las que operan aguas abajo en el ecosistema (por ejemplo, [Midas Chile](#ref-desc-midas)). Es otro actor y está fuera del software; e-cycle solo registra la entrega.
 7. **Reporte REP.** Con los registros de lotes se arma la información que el sistema de gestión o el productor presentaría para acreditar el cumplimiento. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
 
-### Datos que se generan y quién los usa
+## 5.3.2 El sistema completo: e-cycle como paquete {#s5-3-2}
 
-| Dato | Se genera en | Quién lo usaría | Estado |
-|---|---|---|---|
-| Categoría y cantidad declaradas | Declaración del ciudadano | El operador, para anticipar qué llega; el ciudadano, para su saldo de puntos | Existe hoy, solo en el navegador |
-| Solicitud de retiro: aparatos, peso estimado, sector, días y franjas | Paso a paso de Retiro | El operador, para agrupar retiros por sector | Interfaz existe; sin envío ni receptor |
-| Peso real y segunda clasificación | Recepción del operador | El operador y el sistema de gestión | Proyección |
-| Lote, destino y fecha de entrega al valorizador | Panel de Gestión | Sistema de gestión y productor | Proyección |
-| Evidencia de retiro | App del conductor | El operador | Proyección |
+e-cycle no es solo la app del ciudadano: es un paquete de tres capas que comparten un mismo registro por aparato. La capa ciudadana existe y se probó con usuarios; las capas del operador están diseñadas en Figma; el backend que las uniría no existe. Esta sección muestra cómo funcionaría el sistema completo para que el alcance de la propuesta se vea entero, sin presentarlo como construido ni validado. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
+
+### Gestión y Conductor, pantalla por pantalla
+
+Las dos capas del operador tienen 13 pantallas en Figma (6 de Gestión y 7 de Conductor), hechas con el mismo sistema de diseño que la capa ciudadana. Responden a dos contextos distintos: Gestión es trabajo de escritorio y de bodega, con tablas, metas y una tablet junto a la báscula; Conductor es trabajo en la calle, con una mano, a pleno sol y a veces sin señal, por eso tiene modo de alto contraste, botones grandes, confirmación manteniendo presionado y una cola de envíos pendientes.
+
+<!--SCREENS-->
+
+### Arquitectura propuesta
+
+Los tres clientes hablarían con una sola API. Cada vez que algo le pasa a un aparato o a un lote (se declara, se retira, se pesa, se agrupa, se entrega) la API escribe un evento, y de esos eventos salen la trazabilidad, el saldo de puntos del ciudadano y el reporte REP. Por eso el registro de eventos es la pieza central: no se edita, solo se agrega, y así cada cifra del reporte puede rastrearse hasta su origen. <span class="chip c-sup">Propuesto · no implementado</span>
+
+<!--SYSARQ-->
+
+**Stack sugerido.** <span class="chip c-sup">Propuesto · no implementado</span> Mantener TypeScript en todo el sistema, que es el lenguaje de la capa ciudadana; una base de datos relacional (PostgreSQL) con una tabla de eventos; almacenamiento de archivos para fotos y certificados; y un proveedor de SMS para el código de acceso. Gestión y Conductor reutilizarían el sistema de diseño de la capa ciudadana. Es una opción razonable para un equipo pequeño, no una decisión técnica validada.
+
+### Qué queda registrado en cada paso
+
+<!--TRACE-->
 
 El valor del dato trazado es la hipótesis central del modelo. La Ley 20.920 pone en el productor la obligación de organizar y financiar la gestión, y el sistema de gestión colectivo contrata a los operadores ([Fajardo, 2023](#ref-latercera)); ese sistema necesita información para reportar metas, y ya existen ofertas de software de cumplimiento para las empresas obligadas ([Llompart, 2023](#ref-rebits); [New Hope Ecotech, s. f.](#ref-newhope)). Un registro por aparato desde el hogar hasta el valorizador podría ser un insumo de ese reporte, pero no se ha comprobado que un sistema de gestión o un productor lo necesite ni que lo pague. <span class="chip c-int">Interpretación del autor</span>
 
-### Qué hace el software para que el operador organice su logística
+### Modelo de datos básico
+
+<!--DMODEL-->
+
+La Persona es opcional: el recorrido funciona sin cuenta y la trazabilidad se apoya en la declaración, la recepción y el lote, no en la identidad de quien entregó. Qué datos personales se guardan, por cuánto tiempo y con qué consentimiento queda por definir.
+
+### Cómo ayudaría al operador a organizar su logística
 
 El software no transporta nada: ordena la información para que el operador decida. Se propone que reúna las solicitudes de retiro por sector, muestre cuántos kilos acumula cada sector frente a la capacidad del camión (hoy el prototipo ya muestra esa barra al ciudadano, con un valor de ejemplo), sugiera rutas para el día, entregue a cada conductor su lista y registre la confirmación. Con ello, el operador controla cuándo sale el camión, con qué carga y por qué ruta, y e-cycle no necesita camiones, conductores ni autorización de transporte propia. El patrón de un software que coordina transportistas externos sin tener activos propios existe en otros mercados ([Rubicon, en Rosengren, 2021](#ref-rubicon)). <span class="chip c-sup">Propuesto · no implementado</span> Que esta ayuda ahorre trabajo al operador es un supuesto: no se conoce cómo agrupa hoy sus pedidos ni cuánto le cuesta hacerlo.
 
 ### Límites y qué falta validar
 
-- **Alcance del prototipo.** No hay backend, ni base de datos, ni conexión con un operador. El código SMS, la cuenta, los premios, los comercios y la carga del sector son de ejemplo, y el QR del punto es simulado. Lo evaluado con usuarios fue la capa ciudadana, en dos ciclos ([5.8](#s5-8)).
+- **Alcance del prototipo.** No hay backend, ni base de datos, ni conexión con un operador; la arquitectura y el modelo de datos de esta sección son una propuesta de diseño, no algo construido. El código SMS, la cuenta, los premios, los comercios y la carga del sector son de ejemplo, y el QR del punto es simulado. Lo evaluado con usuarios fue la capa ciudadana, en dos ciclos ([5.8](#s5-8)).
 - **Clasificación.** Solo existe la categoría declarada por la persona, que puede equivocarse. La clasificación asistida con IA es una hipótesis: faltaría definir qué modelo, con qué datos, con qué exactitud y qué ocurre cuando el modelo duda.
 - **Operador.** No hubo conversación con Pañiwe ni con otro operador; el contacto obtenido por la Municipalidad el 17/11[^muni] no tuvo respuesta. Falta saber cómo agrupa hoy sus retiros, qué registra, si querría cambiar su forma de operar y si pagaría.
 - **Pagador.** El modelo híbrido (operador que usa y sistema de gestión o productor que pagaría) no se ha probado con ninguno de los dos. Los precios y la forma de cobro son hipótesis sin cifra.
 - **Trazabilidad real.** El seguimiento hasta el valorizador y el reporte REP dependen de que el operador registre, y de acuerdos con el valorizador y el sistema de gestión que hoy no existen.
 - **Datos personales.** Un registro por aparato asociado a una persona exige definir qué se guarda, por cuánto tiempo y con qué consentimiento; no está resuelto en el prototipo.
+- **Backend.** El stack sugerido no se ha contrastado con un desarrollador de backend ni con la operación real; el volumen de datos, el costo de operación y quién lo mantendría están por estimar.
 
 ## 5.4 Escalabilidad y sostenibilidad {#s5-4}
 
