@@ -109,7 +109,7 @@ BLOCKS['BMC'] = '''
 '''
 
 A = [
- ("A","Benchmark de casos","Tabla de modelos de negocio revisados (sept. 2026); lo que no tiene fuente se retiró del texto","2.3","Por adjuntar",None,None),
+ ("A","Benchmark de actores y casos","Cadena de valor, matriz de posicionamiento y lecciones, con cada afirmación rotulada como verificada, inferida o no verificada (FigJam, 09/12/2026)","2.3","Ver en FigJam","https://www.figma.com/board/QwsHanoMSoJU3F9khEBA9x/04-%C2%B7-Pizarra-UX?node-id=2318-999",None),
  ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6",None,None,"diseno-experiencia-ev1.pdf"),
  ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1) · simulada","Simulada a partir del feedback que el consultor ya había dado","4.1",None,None,"taller-ev1-entrevista-tecnica.pdf"),
  ("D","Pitch animado (I+E III, EV2)","Primera propuesta de valor","5.3","Ver presentación","https://claude.ai/artifact/VVRkmsgTZyh977rAF94Mku","ie3-ev2-pitch.pdf"),
