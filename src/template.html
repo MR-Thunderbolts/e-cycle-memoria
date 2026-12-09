@@ -244,6 +244,8 @@ code{font:500 .9em var(--mono);background:#EEEFEA;padding:1px 5px;border-radius:
 .annex .sec{font:600 12px var(--mono);color:var(--ink-2)}
 .annex a{font:700 12px var(--font);color:var(--primary);text-decoration:none;white-space:nowrap}
 .annex .pdf{font:600 12px var(--font);color:var(--ink-2);white-space:nowrap}
+.annex .lk2{display:inline-flex;align-items:center;gap:12px;white-space:nowrap}
+.annex a.dl{display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid var(--line-l);border-radius:999px;color:var(--primary)}.annex a.dl .ms{font-size:16px}
 footer.end{background:var(--bg);color:#8E9492;padding:40px clamp(24px,6vw,88px);font:500 12px/1.6 var(--mono)}
 .pxgrid canvas{display:block}
 .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease var(--rd,0s),transform .9s cubic-bezier(.16,.84,.24,1) var(--rd,0s)}
@@ -560,7 +562,7 @@ figure{margin:22px 0 30px}
   .proto{grid-template-columns:1fr;justify-items:center}
   .sim-body{grid-template-columns:1fr}
   .bmc{grid-template-columns:1fr 1fr}.bmc>div{grid-column:auto!important;grid-row:auto!important}
-  .annex li{grid-template-columns:30px 1fr;}.annex .sec{display:none}.annex a,.annex .pdf{grid-column:2}
+  .annex li{grid-template-columns:30px 1fr;}.annex .sec{display:none}.annex a,.annex .pdf,.annex .lk2{grid-column:2}
 }
 /* ---- Canvas como en el deck ---- */
 .bmc2{margin:18px 0 8px}

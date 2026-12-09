@@ -108,21 +108,33 @@ BLOCKS['BMC'] = '''
 '''
 
 A = [
- ("A","Benchmark de casos","Tabla de modelos de negocio revisados (sept. 2026); lo que no tiene fuente se retiró del texto","2.3","Por adjuntar",None),
- ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6","PDF entregado",None),
- ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1)","Mirada técnica del consultor del proyecto","4.1","PDF entregado",None),
- ("D","Memoria de Título, EV1","Primera versión de la memoria. Versión histórica: algunas cifras se corrigieron en el cap. 1","—","PDF entregado",None),
- ("E","Pitch animado (I+E III, EV2)","Primera propuesta de valor","5.3","Ver presentación","https://claude.ai/artifact/VVRkmsgTZyh977rAF94Mku"),
- ("F","Tablero de control (Gestión de Diseño, EV2)","Madurez, Gantt, indicadores y roles al 15/10","5.10","Ver tablero","https://claude.ai/artifact/3fPXZMvm7egQkLwkGQkrsn"),
- ("G","Lámina de testeo (Taller)","Brecha entre el diseño declarado y el MVP, y ruta de testeo","5.7","PDF entregado",None),
- ("H","Rediseño de un punto de contacto (Diseño de Experiencia, EV2)","Salida de la gamificación y rediseño de la recompensa","5.6","PDF entregado",None),
- ("I","Plan de implementación (Proyecto de Título, U2)","Actividades, socios, Gantt e instrumentos","5.10","PDF entregado",None),
- ("J","Prototipo, testeo e iteración (I+E III, EV3)","Dos ciclos de testeo, matrices de ajuste y modelo de negocio","5.8","Ver en Figma","https://www.figma.com/deck/G5Z5WwihG99KlNSLITtRVX"),
- ("K","Del punto de contacto al sistema (Diseño de Experiencia, EV3)","Sistema de canales, sistema visual y diseño por componente","5.5","Ver en Figma","https://www.figma.com/deck/fdSYqRnw5QEQwNAmwIYFDX"),
- ("L","Testeo y validación","Focus group, revisión experta, Maze, sesión técnica y reunión municipal","5.8","Ver abajo","#ax-test"),
+ ("A","Benchmark de casos","Tabla de modelos de negocio revisados (sept. 2026); lo que no tiene fuente se retiró del texto","2.3","Por adjuntar",None,None),
+ ("B","Estudio de 6 dimensiones (Diseño de Experiencia, EV1)","Análisis de la experiencia de depósito, antes del pivote","5.6",None,None,"B-diseno-experiencia-ev1.pdf"),
+ ("C","Entrevista técnica a Daniel Muñoz (Taller, EV1)","Mirada técnica del consultor del proyecto","4.1",None,None,"C-taller-ev1-entrevista-tecnica.pdf"),
+ ("D","Memoria de Título, EV1","Primera versión de la memoria. Versión histórica: algunas cifras se corrigieron en el cap. 1","—",None,None,"D-memoria-ev1.pdf"),
+ ("E","Pitch animado (I+E III, EV2)","Primera propuesta de valor","5.3","Ver presentación","https://claude.ai/artifact/VVRkmsgTZyh977rAF94Mku","E-ie3-ev2-pitch.pdf"),
+ ("F","Tablero de control (Gestión de Diseño, EV2)","Madurez, Gantt, indicadores y roles al 15/10","5.10","Ver tablero","https://claude.ai/artifact/3fPXZMvm7egQkLwkGQkrsn","F-gestion-ev2-tablero.pdf"),
+ ("G","Lámina de testeo (Taller)","Brecha entre el diseño declarado y el MVP, y ruta de testeo","5.7",None,None,"G-lamina-testeo-taller.pdf"),
+ ("H","Rediseño de un punto de contacto (Diseño de Experiencia, EV2)","Salida de la gamificación y rediseño de la recompensa","5.6",None,None,"H-diseno-experiencia-ev2.pdf"),
+ ("I","Plan de implementación (Proyecto de Título, U2)","Actividades, socios, Gantt e instrumentos","5.10",None,None,"I-proyecto-titulo-u2-plan.pdf"),
+ ("J","Prototipo, testeo e iteración (I+E III, EV3)","Dos ciclos de testeo, matrices de ajuste y modelo de negocio","5.8","Ver en Figma","https://www.figma.com/deck/G5Z5WwihG99KlNSLITtRVX","J-ie3-ev3.pdf"),
+ ("K","Del punto de contacto al sistema (Diseño de Experiencia, EV3)","Sistema de canales, sistema visual y diseño por componente","5.5","Ver en Figma","https://www.figma.com/deck/fdSYqRnw5QEQwNAmwIYFDX","K-diseno-experiencia-ev3.pdf"),
+ ("L","Testeo y validación","Focus group, revisión experta, Maze, sesión técnica y reunión municipal","5.8","Ver abajo","#ax-test",None),
+ ("M","Informe de planificación (Gestión de Diseño, EV1)","Planificación ABPro del proyecto al 10/09, antes del pivote","5.10",None,None,"M-gestion-ev1-planificacion.pdf"),
 ]
-rows=''.join(f'<li><span class="al">{a}</span><div><b>{t}</b><span>{d}</span></div><span class="sec">{s}</span>'+(f'<a href="{u}"'+('' if u.startswith('#') else ' target="_blank" rel="noopener"')+f'>{l} '+('↓' if u.startswith('#') else '↗')+'</a>' if u else f'<span class="pdf">{l}</span>')+'</li>' for a,t,d,s,l,u in A)
-BLOCKS['ANNEX'] = f'<ol class="annex">{rows}</ol><p class="cap">Los anexos en PDF se adjuntan a la versión impresa. Faltan Gestión de Diseño EV1 y las entregas finales de Taller y Proyecto de Título.</p>'
+def _annex_links(l,u,pdf):
+    out=[]
+    if u:
+        ext=not u.startswith('#')
+        out.append(f'<a href="{u}"'+(' target="_blank" rel="noopener"' if ext else '')+f'>{l} '+('↗' if ext else '↓')+'</a>')
+    if pdf:
+        out.append(f'<a href="entregas/{pdf}" target="_blank" rel="noopener">{"PDF" if u else "Ver PDF"} ↗</a>')
+        out.append(f'<a class="dl" href="entregas/{pdf}" download aria-label="Descargar PDF del anexo"><span class="ms">download</span></a>')
+    if not out:
+        out.append(f'<span class="pdf">{l}</span>')
+    return '<span class="lk2">'+''.join(out)+'</span>'
+rows=''.join(f'<li><span class="al">{a}</span><div><b>{t}</b><span>{d}</span></div><span class="sec">{s}</span>'+_annex_links(l,u,pdf)+'</li>' for a,t,d,s,l,u,pdf in A)
+BLOCKS['ANNEX'] = f'<ol class="annex">{rows}</ol><p class="cap">Los PDF son las entregas originales de cada ramo: se abren en el navegador o se descargan. Las entregas finales de Taller y Proyecto de Título son esta misma memoria.</p>'
 
 BLOCKS['REFS'] = """
 <div class="refpairs">
