@@ -8,6 +8,28 @@ BLOCKS['USERFLOW']=re.sub(r'<svg.*?</svg>', lambda m: D2['USERFLOW_SVG'], BLOCKS
 for k in ('DIAMOND','ACTORS','FODA','HITOS','LADDER'): BLOCKS[k]=D2[k]
 from diagrams3 import D as D3
 BLOCKS.update(D3)
+from registros import REG
+
+# Pies de página: numeración continua en todo el documento, notas al pie de cada sección (h2).
+fn_n = [0]
+def footnotes(html):
+    segs = re.split(r'(?=<h2 id=)', html)
+    out = ''
+    for seg in segs:
+        notes, seen = [], {}
+        def mark(m):
+            k = m.group(1)
+            if k not in REG: raise SystemExit(f'Registro desconocido: {k}')
+            if k not in seen:
+                fn_n[0] += 1; seen[k] = fn_n[0]; notes.append((fn_n[0], k))
+            n = seen[k]
+            return f'<sup class="fn"><a href="#fn-{n}" aria-label="Nota {n}: registro">{n}</a></sup>'
+        seg = re.sub(r'\[\^([a-z]+)\]', mark, seg)
+        if notes:
+            li = ''.join(f'<li id="fn-{n}"><span class="fn-n">{n}</span><span>{REG[k][0]} {REG[k][1]}</span></li>' for n, k in notes)
+            seg += f'<aside class="fns" aria-label="Registros de esta sección"><span class="reg-l">Registros</span><ol>{li}</ol></aside>'
+        out += seg
+    return out
 
 src = open(os.path.join(HERE,'content.md')).read()
 logo_js = open(os.path.join(HERE,'logo-anim.js')).read()
@@ -25,6 +47,7 @@ for i in range(1, len(parts), 2):
     toc = re.findall(r'<h([23]) id="([^"]+)">(.*?)</h\1>', html)
     for k, v in BLOCKS.items():
         html = html.replace(f'<!--{k}-->', v)
+    html = footnotes(html)
     subs = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', html)
     chapters.append(dict(id=cid, num=num, title=title, lead=lead, html=html, subs=subs, toc=toc))
 

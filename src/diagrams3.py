@@ -53,11 +53,15 @@ items = [
   "Cómo opera la recolección en la comuna y contacto directo de Pañiwe.",
   ["En los puntos fijos llegan otros desechos por falta de información", "Trabajan solo con Pañiwe; lo eligieron por confiabilidad logística", "Lo que Pañiwe no recibe (refrigeradores) queda sin derivación"], None),
 ]
+from registros import REG
+REGKEY = {"Ciclo 1 · Focus group": "focus", "Revisión experta · Diego Guajardo": "guajardo", "Ciclo 2 · Test no moderado en Maze": "maze",
+          "Sesión con Daniel Muñoz · consultor técnico": "daniel", "Reunión con la Municipalidad de La Florida": "muni"}
 cards = ''
 for ic, t, meta, desc, finds, link in items:
     f = ''.join(f'<li>{x}</li>' for x in finds)
     l = f'<a class="btn ghost sm" href="{link[1]}" target="_blank" rel="noopener">{link[0]} ↗</a>' if link else ''
-    cards += f'<article class="ax-card"><header><span class="ms">{ic}</span><div><b>{t}</b><small>{meta}</small></div></header><p>{desc}</p>' + (f'<ul>{f}</ul>' if f else '') + l + '</article>'
+    st = f'<p class="ax-reg">{REG[REGKEY[t]][1]}</p>' if t in REGKEY else ''
+    cards += f'<article class="ax-card"><header><span class="ms">{ic}</span><div><b>{t}</b><small>{meta}</small></div></header><p>{desc}</p>' + (f'<ul>{f}</ul>' if f else '') + st + l + '</article>'
 D['ANNEXTEST'] = f'<div class="ax-grid">{cards}</div>'
 
 # ---------- Escalera 9R ----------
