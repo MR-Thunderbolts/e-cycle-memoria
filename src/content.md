@@ -174,12 +174,12 @@ La REP nace como un principio de política ambiental: extender la responsabilida
 La teoría del comportamiento planificado explica la intención de actuar a partir de tres factores: la actitud hacia la conducta, la presión social percibida y el control que la persona cree tener para realizarla ([Ajzen, 1991](#ref-ajzen)). Un metaanálisis de 37 muestras (18.410 personas) sobre reciclaje de RAEE encontró que la comodidad (ρ = 0,49) y las actitudes (ρ = 0,42) son los correlatos más fuertes de la intención de reciclar, y que la intención se asocia con la conducta (ρ = 0,42); son correlaciones con la intención, no mediciones de conducta ([Puzzo y Prati, 2024](#ref-puzzo1)). Un estudio posterior de los mismos autores analizó el efecto de los factores situacionales de comodidad en la conducta de reciclaje de RAEE ([Puzzo y Prati, 2025](#ref-puzzo2)).
 
 <div class="stats">
-  <div class="stat"><b>7 de 12</b><span>guardan su último aparato en un cajón</span><small>Encuesta exploratoria, 2025, no representativa[^encuesta]</small></div>
-  <div class="stat"><b>62,5 %</b><span>de quienes no reciclaron no supo dónde llevarlo (5 de 8)</span><small>Encuesta exploratoria, 2025, no representativa</small></div>
+  <div class="stat"><b>7 de 12</b><span>guardan su último aparato en un cajón</span><small>Encuesta exploratoria, 2025, no representativa; declarado, sin registro[^encuesta]</small></div>
+  <div class="stat"><b>62,5 %</b><span>de quienes no reciclaron no supo dónde llevarlo (5 de 8)</span><small>Encuesta exploratoria, 2025, no representativa; declarado, sin registro</small></div>
   <div class="stat"><b>10 de 12</b><span>dejan de usar un aparato cada 2 o 3 años o casi nunca</span><small>Maze, nov. 2026, n = 12[^maze]</small></div>
 </div>
 
-La evidencia propia apunta en la misma dirección: el competidor real de e-cycle no es otro punto de reciclaje, sino la inercia de acumular. El 58,3 % guarda el aparato en un cajón y el 62,5 % de quienes no reciclaron no supo dónde llevarlo (encuesta exploratoria, n = 12, 2025). En Maze, 10 de 12 personas dejan de usar un aparato cada 2 o 3 años o casi nunca.
+La evidencia propia apunta en la misma dirección: el competidor real de e-cycle no es otro punto de reciclaje, sino la inercia de acumular. El 58,3 % guarda el aparato en un cajón y el 62,5 % de quienes no reciclaron no supo dónde llevarlo (encuesta exploratoria, n = 12, 2025; cifras declaradas por el autor, cuyo registro no se conservó). En Maze, 10 de 12 personas dejan de usar un aparato cada 2 o 3 años o casi nunca.
 
 Fuera de Chile se observa lo mismo. En una encuesta a 181 jóvenes británicos, solo el 33,7 % de los teléfonos que tuvieron volvió al sistema y los que se guardan pasan más tiempo guardados (3 años) que en uso (1 año y 11 meses) ([Wilson et al., 2017](#ref-wilson)). En Polonia, la razón más frecuente para acumular es un posible uso futuro ([Nowakowski, 2019](#ref-nowakowski)). Son muestras de otros contextos: respaldan la barrera, no su magnitud en Chile.
 
@@ -221,7 +221,7 @@ En una encuesta a 271 hogares de India que ya reciclan, la confianza y seguridad
 
 | Instrumento | Fecha | Participantes | Qué aportó | Registro |
 |---|---|---|---|---|
-| Encuesta exploratoria a ciudadanos | 21/09/2025 | 12 | Barreras y motivaciones del hogar | <span class="chip c-sup">Por confirmar</span> |
+| Encuesta exploratoria a ciudadanos | 21/09/2025 | 12 | Barreras y motivaciones del hogar | <span class="chip c-int">Registro no conservado</span> |
 | Investigación documental y benchmark | Ago–dic 2026 | Fuentes públicas | Antecedentes y estado del arte | [Referencias](#s7) |
 | Entrevista técnica a Daniel Muñoz <span class="chip c-sup">Simulada</span> | 15/09/2026 | Consultor técnico | Operación de retiro y trazabilidad. Simulada a partir del feedback que Daniel ya había dado al proyecto; no es una entrevista aplicada | Anexo C (PDF entregado) |
 | Visita a terreno en La Florida | 20/10/2026 | Vecinos y junta de vecinos | Puntos retirados y contenedores mal usados | <span class="chip c-int">Registro no conservado</span> |
@@ -231,13 +231,13 @@ En una encuesta a 271 hogares de India que ya reciclan, la confianza y seguridad
 | Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios | <span class="chip c-int">Verbal, sin registro escrito</span> |
 | Test no moderado en Maze (ciclo 2) | 23–24/11/2026 | 12 | Éxito, abandono y motivos de uso | [Reporte en Maze ↗](https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro){target=_blank} |
 
-<aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
+<aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
 
 Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) se diseñaron pero no se aplicaron: el contacto directo de Pañiwe obtenido el 17/11 no tuvo respuesta. Van en el [Anexo C](#anexos).
 
 ## 4.2 Análisis de datos {#s4-2}
 
-**Encuesta exploratoria (2025, n = 12).** 7 de 12 guardan su último aparato en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.[^encuesta]
+**Encuesta exploratoria (2025, n = 12).** 7 de 12 guardan su último aparato en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios. Son cifras declaradas por el autor: el registro de la encuesta no se conservó.[^encuesta]
 
 **Terreno y Municipalidad.** El problema del ciudadano es de acceso e información, y los puntos cambian sin aviso. La Municipalidad lo confirma: la difusión funciona en los eventos ("Recicla en tu sede", ferias), pero no en los puntos fijos, donde llegan otros desechos.[^terreno][^muni] Lo que Pañiwe no recibe, como los refrigeradores, queda sin derivación. Valeria no pidió ni sugirió una capa tecnológica: su criterio para elegir operador es la confiabilidad logística. <span class="chip c-int">Lectura del autor</span>
 
@@ -250,7 +250,7 @@ Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) 
 Cuatro perfiles de trabajo armados solo con datos que ya están en esta Memoria. No son personas validadas ni tienen nombre, edad ni ocupación inventados: describen un comportamiento. <span class="chip c-int">Protoarquetipo, no persona validada</span>
 
 <div class="arqs">
-<article class="arq"><h4>El del cajón</h4><dl><dt>Hace hoy</dt><dd>Guarda el aparato y no sabe dónde llevarlo.</dd><dt>Evidencia</dt><dd>Encuesta exploratoria (n = 12)[^encuesta]: 7 de 12 lo guardan en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.</dd><dt>e-cycle responde</dt><dd>Explorar: mapa y lista de puntos con la ficha de cada punto.</dd></dl></article>
+<article class="arq"><h4>El del cajón</h4><dl><dt>Hace hoy</dt><dd>Guarda el aparato y no sabe dónde llevarlo.</dd><dt>Evidencia</dt><dd>Encuesta exploratoria (n = 12, declarada, sin registro)[^encuesta]: 7 de 12 lo guardan en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.</dd><dt>e-cycle responde</dt><dd>Explorar: mapa y lista de puntos con la ficha de cada punto.</dd></dl></article>
 <article class="arq"><h4>El que espera que se lo retiren</h4><dl><dt>Hace hoy</dt><dd>Deja de usar un aparato cada 2 o 3 años o casi nunca y quiere un esfuerzo proporcional.</dd><dt>Evidencia</dt><dd>Maze (n = 12)[^maze]: 10 de 12 descartan cada 2 o 3 años o casi nunca; «que lo retiren en mi casa» lidera el ranking (2,0); 6 de 10 respuestas abiertas piden saber qué pasó con el aparato.</dd><dt>e-cycle responde</dt><dd>Retiro desde 5 kg (91,7 % completó la tarea); el seguimiento posterior es solo diseño.</dd></dl></article>
 <article class="arq"><h4>El vecino del punto fijo</h4><dl><dt>Hace hoy</dt><dd>Ve un contenedor y cree que es para basura; los puntos cambian sin aviso.</dd><dt>Evidencia</dt><dd>Visita a terreno del 20/10[^terreno] y reunión con la Municipalidad del 17/11[^muni]: llegan otros desechos a los puntos fijos y la difusión funciona en eventos, no en puntos fijos.</dd><dt>e-cycle responde</dt><dd>Pre-clasificación por categoría.</dd></dl></article>
 <article class="arq hyp"><h4>El operador que prioriza la confiabilidad logística</h4><dl><dt>Hace hoy</dt><dd>Elige por confiabilidad logística, según el criterio que declaró la Municipalidad.</dd><dt>Evidencia</dt><dd>Una sola fuente indirecta. No hubo entrevista con ningún operador.</dd><dt>e-cycle responde</dt><dd>Capa Gestión, solo en Figma.</dd></dl><span class="chip c-sup">Hipótesis B2B · sin validar</span></article>

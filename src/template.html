@@ -23,7 +23,7 @@ a{color:inherit}
 .eyebrow{font:700 11px/1.3 var(--font);letter-spacing:.16em;text-transform:uppercase;color:var(--mint)}
 .chip{display:inline-flex;align-items:center;gap:6px;font:700 10px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:4px;white-space:nowrap;vertical-align:2px;font-style:normal}
 .chip::before{content:"";width:6px;height:6px;border-radius:1px;background:currentColor}
-.c-ver{color:#00695C;background:#DDF6EF}.c-sup{color:var(--warn-ink);background:#FDEBD3}.c-pro{color:#4A5452;background:#E9EAE6}.c-int{color:#004D40;border:1px solid #8FD9C6}
+.c-ver{color:#00695C;background:#DDF6EF}.c-dec{color:var(--warn-ink);background:#FDEBD3}.c-sup{color:var(--warn-ink);background:#FDEBD3}.c-pro{color:#4A5452;background:#E9EAE6}.c-int{color:#004D40;border:1px solid #8FD9C6}
 .dark .c-ver,.dark-block .c-ver{color:var(--accent);background:rgba(29,233,182,.12)}.dark-block .c-sup{color:var(--warn);background:rgba(242,155,56,.14)}
 
 /* logo (módulo de Amaro) */
@@ -304,7 +304,7 @@ figure{margin:22px 0 30px}
 .rung small{grid-column:2/4;font-size:12px;color:var(--ink-2)}
 .rung.sup{border-style:dashed;border-color:#E7C79D}
 .rung.root{background:var(--bg);border-color:var(--bg);color:#F4F4F2}.rung.root .lvl{color:var(--accent)}.rung.root small{color:#8E9492}.rung.root .chip{color:var(--warn);background:rgba(242,155,56,.14)}
-.c-ver,.c-int,.c-sup,.c-pro{font-style:normal}
+.c-ver,.c-int,.c-sup,.c-pro,.c-dec{font-style:normal}
 .gapbar .gb-bar{display:flex;height:54px;border-radius:10px;overflow:hidden;margin:12px 0 10px}
 .gb-e{width:0;transition:width 1.3s cubic-bezier(.2,.8,.2,1);overflow:hidden;white-space:nowrap;background:#DADCD7;display:flex;align-items:center;padding:0 16px;font-size:13px;font-weight:600;color:var(--ink-2)}
 .gb-h{width:0;background:var(--accent);transition:width .6s cubic-bezier(.3,1.6,.5,1) 1.3s}
@@ -452,14 +452,14 @@ figure{margin:22px 0 30px}
 .why.in ol::before{transform:none}
 .lv{position:relative;padding-left:calc(64px + var(--i)*26px);margin-bottom:26px}
 .lv .node{position:absolute;left:2px;top:12px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--mint);font:700 13px var(--mono);color:var(--primary);z-index:1}
-.lv.int .node{border-color:#9AA19F;color:var(--ink-2)}.lv.sup .node{border:2px dashed var(--warn);color:var(--warn-ink)}
+.lv.int .node{border-color:#9AA19F;color:var(--ink-2)}.lv.dec .node{border:2px dashed var(--warn);color:var(--warn-ink)}.lv.sup .node{border:2px dashed var(--warn);color:var(--warn-ink)}
 .lv.root .node{background:var(--bg);border:2px solid var(--bg);color:var(--accent);box-shadow:0 0 0 5px rgba(0,77,64,.28)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,77,64,.45)}70%{box-shadow:0 0 0 12px rgba(0,77,64,0)}100%{box-shadow:0 0 0 0 rgba(0,77,64,0)}}
 .why.in .lv.root .node{animation:pulse 2.2s ease-out 1.6s infinite}
 .lv::before{content:"";position:absolute;left:42px;top:31px;width:calc(22px + var(--i)*26px);height:2px;background:var(--line-l)}
 .lv:not(.root)::after{content:"¿por qué?";position:absolute;left:30px;bottom:-21px;font:600 10px var(--mono);color:var(--ink-2)}
 .lv .card{background:#fff;border:1px solid var(--line-l);border-radius:14px;padding:14px 18px;box-shadow:0 1px 0 rgba(0,0,0,.02)}
-.lv.sup .card{border-style:dashed;border-color:#E7C79D}
+.lv.sup .card,.lv.dec .card{border-style:dashed;border-color:#E7C79D}
 .lv .lvl{font:700 10.5px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
 .lv.sup .lvl{color:var(--warn-ink)}
 .lv p{margin:8px 0 10px!important;font-size:15px!important;line-height:1.5!important}
@@ -673,6 +673,7 @@ figure{margin:22px 0 30px}
 .nr-g span{font:700 10px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);border-top:2px solid #C9CCC6;padding-top:6px}
 .nr-g .g0{border-color:var(--primary)}.nr-g .g1{border-color:var(--mint)}
 @media screen and (max-width:1000px){.niner ol{grid-template-columns:repeat(5,1fr)}.nr-g{display:none}}
+@media screen and (max-width:560px){.niner ol{grid-template-columns:repeat(5,minmax(0,1fr))}.niner li{padding:8px 6px 10px;font-size:11px!important;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}.niner li em{hyphens:manual;-webkit-hyphens:manual;overflow-wrap:normal;font-size:8.5px;letter-spacing:.02em}}
 
 .mk.ml{background:#EDEDED;border:1px solid #DDD;color:#333;padding:0 0 12px}
 .mk.ml .ml-top{background:#FFE600;padding:9px 12px;font:700 12px var(--font);color:#333}

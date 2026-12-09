@@ -27,6 +27,6 @@ REG = {
     'daniel': ('Sesión presencial de navegación del MVP con Daniel Muñoz, consultor técnico, noviembre de 2026. '
                'No se tomó registro escrito.', NO_CONS),
     'guajardo': ('Revisión experta de Diego Guajardo, noviembre de 2026. Fue verbal: no hay registro escrito.', _chip('c-int', 'Verbal, sin registro escrito')),
-    'encuesta': ('Encuesta exploratoria a ciudadanos, 21/09/2025, 12 respuestas. Falta confirmar si se conservan '
-                 'los resultados exportados.', CONFIRMAR),
+    'encuesta': ('Encuesta exploratoria a ciudadanos, 21/09/2025, 12 respuestas (ramo anterior). Los resultados '
+                 'exportados no se conservan: sus cifras se informan como declaradas por el autor, sin registro.', NO_CONS),
 }
