@@ -11,7 +11,7 @@ Hoy existe un MVP de la capa ciudadana publicado en Vercel: es solo frontend, mu
 <div class="stats">
   <div class="stat"><b>5,5 %</b><span>de lo recolectado en 2017 llegó por entrega directa y puntos verdes (proxy, no solo hogares)</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
   <div class="stat"><b>94 %</b><span>se declara poco o nada informado sobre la Ley REP</span><small><a href="#ref-unab">IPP UNAB, 2024</a></small></div>
-  <div class="stat"><b>91,7 %</b><span>completó la tarea de pedir un retiro en el test de Maze (11 de 12)</span><small>Evidencia propia, n = 12</small></div>
+  <div class="stat"><b>91,7 %</b><span>completó la tarea de pedir un retiro en el test de Maze (11 de 12)</span><small>Evidencia propia, n = 12[^maze]</small></div>
 </div>
 
 <p class="todo">Pendiente: reescribir el resumen con la voz del autor al cerrar el capítulo 6.</p>
@@ -42,9 +42,9 @@ La solución es una plataforma web de clasificación, trazabilidad y educación,
 
 **Caso (11/10/2026):** Pañiwe, un operador que recolecta y valoriza RAEE, en comunas del sur de Santiago. **Acotación (21/10/2026):** el caso se acota a **La Florida**, más la comunidad de **INACAP** como segundo grupo de usuarios, porque el autor no tenía contactos suficientes para trabajar en tres comunas.
 
-**Por qué La Florida.** En la visita a terreno del 20/10/2026 se constató que el punto limpio cercano al domicilio del autor ya no estaba; según los vecinos, lo retiraron unas dos semanas antes y sin aviso. En la junta de vecinos se informó que los contenedores de RAEE reciben cualquier tipo de residuo. <span class="chip c-int">Relato de vecinos</span>
+**Por qué La Florida.** En la visita a terreno del 20/10/2026 se constató que el punto limpio cercano al domicilio del autor ya no estaba; según los vecinos, lo retiraron unas dos semanas antes y sin aviso. En la junta de vecinos se informó que los contenedores de RAEE reciben cualquier tipo de residuo.[^terreno] <span class="chip c-int">Relato de vecinos</span>
 
-El 17/11/2026, Valeria Gutiérrez, de la Dirección de Medio Ambiente, Aseo, Ornato y Operaciones de la Municipalidad, confirmó ese problema: en los puntos fijos llegan otros desechos porque los vecinos ven un contenedor y creen que es para basura. La Municipalidad trabaja solo con Pañiwe para retirar RAEE. <span class="chip c-ver">Entrevista aplicada</span>
+El 17/11/2026, Valeria Gutiérrez, de la Dirección de Medio Ambiente, Aseo, Ornato y Operaciones de la Municipalidad, confirmó ese problema: en los puntos fijos llegan otros desechos porque los vecinos ven un contenedor y creen que es para basura. La Municipalidad trabaja solo con Pañiwe para retirar RAEE.[^muni] <span class="chip c-ver">Entrevista aplicada</span>
 
 ## 1.3 Problema de investigación {#s1-3}
 
@@ -75,9 +75,9 @@ Diseñar una plataforma web de clasificación y trazabilidad de aparatos eléctr
 2. **Diseñar** el sistema en tres interfaces (ciudadano, conductor y panel del operador), con sus flujos de clasificación, retiro y trazabilidad por aparato.
 3. **Evaluar** los prototipos con usuarios y con expertos, para verificar que el recorrido ciudadano se completa sin ayuda.
 
-**Resultado del corte del 2 de noviembre (H1).** Hasta esa fecha no hubo conversación con un operador: el correo exploratorio a Pañiwe (29/09) no tuvo respuesta. Según el criterio fijado de antemano, la tesis B2B se declara **no validada**. Como este es un proyecto académico, el alcance no cambia: la capa ciudadana es la que se construye y evalúa, y Gestión y Conductor se mantienen como **proyección diseñada** en Figma. <span class="chip c-pro">Proyección</span>
+**Resultado del corte del 2 de noviembre (H1).** Hasta esa fecha no hubo conversación con un operador. Según el criterio fijado de antemano, la tesis B2B se declara **no validada**. Como este es un proyecto académico, el alcance no cambia: la capa ciudadana es la que se construye y evalúa, y Gestión y Conductor se mantienen como **proyección diseñada** en Figma. <span class="chip c-pro">Proyección</span>
 
-**Actualización al 17 de noviembre.** El contacto directo obtenido por la Municipalidad el 17/11 tampoco tuvo respuesta. No hubo conversación con ningún operador y no se hará más contacto con Pañiwe, MSUR ni TRAEE para esta entrega: la información disponible es la definitiva y la tesis B2B queda **no validada**.
+**Actualización al 17 de noviembre.** El contacto directo de Pañiwe obtenido por la Municipalidad el 17/11 no tuvo respuesta.[^muni] No hubo conversación con ningún operador y no se hará más contacto con Pañiwe, MSUR ni TRAEE para esta entrega: la información disponible es la definitiva y la tesis B2B queda **no validada**.
 
 ## 1.7 Metodología de diseño {#s1-7}
 
@@ -98,7 +98,7 @@ La [Ley 20.920](#ref-ley) obliga a los productores de productos prioritarios, en
 - **Art. 32 (DS 22).** Recolección domiciliaria por los GRANSIC, al menos dos veces al año: el horizonte hacia 2028.
 - **Art. 36 (DS 22).** Los gestores deben inscribirse en la Ventanilla Única del RETC.
 
-**Posición del proyecto.** e-cycle es un "sistema operativo de operadores": software de gestión y trazabilidad, configurado para un operador piloto, que además le facilita organizar su logística de retiro (la flota es del operador). La ventana 2026–2028 permite madurar el producto antes de que el cumplimiento del canal doméstico sea exigible. Según la Municipalidad de La Florida, Pañiwe participa en la mesa de trabajo del decreto y el orden entre actores llegará con el DS 22, porque hoy "no hay incentivo". <span class="chip c-int">Según la entrevistada</span>
+**Posición del proyecto.** e-cycle es un "sistema operativo de operadores": software de gestión y trazabilidad, configurado para un operador piloto, que además le facilita organizar su logística de retiro (la flota es del operador). La ventana 2026–2028 permite madurar el producto antes de que el cumplimiento del canal doméstico sea exigible. Según la Municipalidad de La Florida, Pañiwe participa en la mesa de trabajo del decreto y el orden entre actores llegará con el DS 22, porque hoy "no hay incentivo".[^muni] <span class="chip c-int">Según la entrevistada</span>
 
 <p class="todo">Pendiente: tabla de metas por categoría desde el texto oficial del DS 22.</p>
 
@@ -106,7 +106,7 @@ La [Ley 20.920](#ref-ley) obliga a los productores de productos prioritarios, en
 
 <!--ACTORS-->
 
-Pañiwe es el único operador con que trabaja la Municipalidad de La Florida y el operador objetivo del proyecto. Entre febrero y julio de 2026 participó, junto a TRAEE y la asociación de municipios MSUR, en un piloto de recolección de RAEE y pilas en Santiago, La Florida y San Bernardo ([Oyarzún, 2026a](#ref-desc-traee)). Ese piloto es público; e-cycle no participó en él y no tuvo contacto con Pañiwe, que no respondió el correo del 29/09 ni el contacto por la Municipalidad del 17/11: no hay alianza y no se hará más contacto para esta entrega. Midas Chile, valorizador de RAEE certificado bajo la norma R2 desde 2016 ([Oyarzún, 2026b](#ref-desc-midas)), y Chilenter, fundación vinculada al reciclaje electrónico ([Contenidos HN, 2018](#ref-chilenter)), están aguas abajo. TRAEE opera el primer sistema de gestión colectivo (GRANSIC) de RAEE y pilas, impulsado por la Cámara de Comercio de Santiago y la ASCC ([Oyarzún, 2026a](#ref-desc-traee)). Reciclapp ofrece retiros a domicilio en campañas puntuales ([Ducret, 2025](#ref-chocale)) y es referencia en el espacio ciudadano; ReSimple, sistema de gestión de envases, licita la recolección a terceros ([Fajardo, 2023](#ref-latercera)) y sirve de referencia de cómo fluye el financiamiento de la REP. Los recicladores de base son actores del sistema: la Ley 20.920 los define como quienes se dedican en forma directa y habitual a la recolección selectiva de residuos domiciliarios o asimilables e incluye su integración en la gestión ([Ley 20.920](#ref-ley)); el DS 22 exige que el plan de gestión incluya un plan de formalización de recicladores de base (art. 11 q) ([DS 22](#ref-ds22)), y para participar de la REP deben estar en el Registro Nacional de Recicladores de Base y certificar sus competencias con ChileValora ([MMA, 2026a](#ref-mma-rb)). e-cycle los considera parte del sistema y no competencia; derivarles aparatos sería una propuesta no validada con ellos.
+Pañiwe es el único operador con que trabaja la Municipalidad de La Florida y el operador objetivo del proyecto. Entre febrero y julio de 2026 participó, junto a TRAEE y la asociación de municipios MSUR, en un piloto de recolección de RAEE y pilas en Santiago, La Florida y San Bernardo ([Oyarzún, 2026a](#ref-desc-traee)). Ese piloto es público; e-cycle no participó en él y no tuvo contacto con Pañiwe, que no respondió al contacto obtenido por la Municipalidad el 17/11: no hay alianza y no se hará más contacto para esta entrega. Midas Chile, valorizador de RAEE certificado bajo la norma R2 desde 2016 ([Oyarzún, 2026b](#ref-desc-midas)), y Chilenter, fundación vinculada al reciclaje electrónico ([Contenidos HN, 2018](#ref-chilenter)), están aguas abajo. TRAEE opera el primer sistema de gestión colectivo (GRANSIC) de RAEE y pilas, impulsado por la Cámara de Comercio de Santiago y la ASCC ([Oyarzún, 2026a](#ref-desc-traee)). Reciclapp ofrece retiros a domicilio en campañas puntuales ([Ducret, 2025](#ref-chocale)) y es referencia en el espacio ciudadano; ReSimple, sistema de gestión de envases, licita la recolección a terceros ([Fajardo, 2023](#ref-latercera)) y sirve de referencia de cómo fluye el financiamiento de la REP. Los recicladores de base son actores del sistema: la Ley 20.920 los define como quienes se dedican en forma directa y habitual a la recolección selectiva de residuos domiciliarios o asimilables e incluye su integración en la gestión ([Ley 20.920](#ref-ley)); el DS 22 exige que el plan de gestión incluya un plan de formalización de recicladores de base (art. 11 q) ([DS 22](#ref-ds22)), y para participar de la REP deben estar en el Registro Nacional de Recicladores de Base y certificar sus competencias con ChileValora ([MMA, 2026a](#ref-mma-rb)). e-cycle los considera parte del sistema y no competencia; derivarles aparatos sería una propuesta no validada con ellos.
 
 
 <blockquote class="pull"><p>«¿Pero dónde llegan? ¿Qué se hace?»</p><footer>Maricel Oñate, Electrónica Circular, sobre la trazabilidad de los puntos de recepción · <a href="#ref-desc-traee">Oyarzún, 2026a</a></footer></blockquote>
@@ -174,9 +174,9 @@ La REP nace como un principio de política ambiental: extender la responsabilida
 La teoría del comportamiento planificado explica la intención de actuar a partir de tres factores: la actitud hacia la conducta, la presión social percibida y el control que la persona cree tener para realizarla ([Ajzen, 1991](#ref-ajzen)). Un metaanálisis de 37 muestras (18.410 personas) sobre reciclaje de RAEE encontró que la comodidad (ρ = 0,49) y las actitudes (ρ = 0,42) son los correlatos más fuertes de la intención de reciclar, y que la intención se asocia con la conducta (ρ = 0,42); son correlaciones con la intención, no mediciones de conducta ([Puzzo y Prati, 2024](#ref-puzzo1)). Un estudio posterior de los mismos autores analizó el efecto de los factores situacionales de comodidad en la conducta de reciclaje de RAEE ([Puzzo y Prati, 2025](#ref-puzzo2)).
 
 <div class="stats">
-  <div class="stat"><b>7 de 12</b><span>guardan su último aparato en un cajón</span><small>Encuesta exploratoria, 2025, no representativa</small></div>
+  <div class="stat"><b>7 de 12</b><span>guardan su último aparato en un cajón</span><small>Encuesta exploratoria, 2025, no representativa[^encuesta]</small></div>
   <div class="stat"><b>62,5 %</b><span>de quienes no reciclaron no supo dónde llevarlo (5 de 8)</span><small>Encuesta exploratoria, 2025, no representativa</small></div>
-  <div class="stat"><b>10 de 12</b><span>dejan de usar un aparato cada 2 o 3 años o casi nunca</span><small>Maze, nov. 2026, n = 12</small></div>
+  <div class="stat"><b>10 de 12</b><span>dejan de usar un aparato cada 2 o 3 años o casi nunca</span><small>Maze, nov. 2026, n = 12[^maze]</small></div>
 </div>
 
 La evidencia propia apunta en la misma dirección: el competidor real de e-cycle no es otro punto de reciclaje, sino la inercia de acumular. El 58,3 % guarda el aparato en un cajón y el 62,5 % de quienes no reciclaron no supo dónde llevarlo (encuesta exploratoria, n = 12, 2025). En Maze, 10 de 12 personas dejan de usar un aparato cada 2 o 3 años o casi nunca.
@@ -223,23 +223,23 @@ En una encuesta a 271 hogares de India que ya reciclan, la confianza y seguridad
 |---|---|---|---|---|
 | Encuesta exploratoria a ciudadanos | 21/09/2025 | 12 | Barreras y motivaciones del hogar | <span class="chip c-sup">Por confirmar</span> |
 | Investigación documental y benchmark | Ago–dic 2026 | Fuentes públicas | Antecedentes y estado del arte | [Referencias](#s7) |
-| Entrevista técnica a Daniel Muñoz | 15/09/2026 | Consultor técnico | Operación de retiro y trazabilidad | Anexo C (PDF entregado) |
+| Entrevista técnica a Daniel Muñoz <span class="chip c-sup">Simulada</span> | 15/09/2026 | Consultor técnico | Operación de retiro y trazabilidad. Simulada a partir del feedback que Daniel ya había dado al proyecto; no es una entrevista aplicada | Anexo C (PDF entregado) |
 | Visita a terreno en La Florida | 20/10/2026 | Vecinos y junta de vecinos | Puntos retirados y contenedores mal usados | <span class="chip c-int">Registro no conservado</span> |
 | Reunión con la Municipalidad de La Florida | 17/11/2026 | Valeria Gutiérrez | Cómo opera la recolección y contacto de Pañiwe | <span class="chip c-ver">Registro disponible (archivo del autor)</span> |
 | Sesión presencial de navegación con Daniel Muñoz | Nov. 2026 | Consultor técnico | Observación del uso del MVP | <span class="chip c-int">Registro no conservado</span> (sin registro escrito) |
 | Focus group sobre el MVP (ciclo 1) | 12/11/2026 | ~15 estudiantes INACAP | Fricciones del recorrido | <span class="chip c-ver">Registro disponible (archivo del autor)</span> |
-| Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios | <span class="chip c-sup">Por confirmar</span> |
+| Revisión experta (Diego Guajardo) | Nov. 2026 | Aliado del proyecto | Ajustes de retiro y beneficios | <span class="chip c-int">Verbal, sin registro escrito</span> |
 | Test no moderado en Maze (ciclo 2) | 23–24/11/2026 | 12 | Éxito, abandono y motivos de uso | [Reporte en Maze ↗](https://app.maze.co/report/e-cycle-Retiro-y-beneficios/xX_q6E2r_UXWw9OS7qy0dwz89ydK1-zR/intro){target=_blank} |
 
-<aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
+<aside class="reg"><span class="reg-l">Registros</span> «Registro disponible (archivo del autor)» indica que el autor conserva el registro; «Por confirmar» indica que aún no se verificó dónde está; «registro no conservado» indica que no existe. El reporte de Maze está en el enlace de la tabla. Prototipo en Vercel: <a href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">e-cycle-tau.vercel.app</a>. Diseño en <a href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Figma</a>. Las instancias presenciales no tienen registro fotográfico.</aside>
 
-Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) se diseñaron pero no se aplicaron: el correo a Pañiwe del 29/09 y el contacto directo obtenido el 17/11 no tuvieron respuesta. Van en el [Anexo C](#anexos).
+Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) se diseñaron pero no se aplicaron: el contacto directo de Pañiwe obtenido el 17/11 no tuvo respuesta. Van en el [Anexo C](#anexos).
 
 ## 4.2 Análisis de datos {#s4-2}
 
-**Encuesta exploratoria (2025, n = 12).** 7 de 12 guardan su último aparato en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.
+**Encuesta exploratoria (2025, n = 12).** 7 de 12 guardan su último aparato en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.[^encuesta]
 
-**Terreno y Municipalidad.** El problema del ciudadano es de acceso e información, y los puntos cambian sin aviso. La Municipalidad lo confirma: la difusión funciona en los eventos ("Recicla en tu sede", ferias), pero no en los puntos fijos, donde llegan otros desechos. Lo que Pañiwe no recibe, como los refrigeradores, queda sin derivación. Valeria no pidió ni sugirió una capa tecnológica: su criterio para elegir operador es la confiabilidad logística. <span class="chip c-int">Lectura del autor</span>
+**Terreno y Municipalidad.** El problema del ciudadano es de acceso e información, y los puntos cambian sin aviso. La Municipalidad lo confirma: la difusión funciona en los eventos ("Recicla en tu sede", ferias), pero no en los puntos fijos, donde llegan otros desechos.[^terreno][^muni] Lo que Pañiwe no recibe, como los refrigeradores, queda sin derivación. Valeria no pidió ni sugirió una capa tecnológica: su criterio para elegir operador es la confiabilidad logística. <span class="chip c-int">Lectura del autor</span>
 
 **Ciclos de testeo.** Ver resultados en [5.8](#s5-8).
 
@@ -250,9 +250,9 @@ Los guiones de entrevista para operadores (Pañiwe, Midas, TRAEE y Reuse Chile) 
 Cuatro perfiles de trabajo armados solo con datos que ya están en esta Memoria. No son personas validadas ni tienen nombre, edad ni ocupación inventados: describen un comportamiento. <span class="chip c-int">Protoarquetipo, no persona validada</span>
 
 <div class="arqs">
-<article class="arq"><h4>El del cajón</h4><dl><dt>Hace hoy</dt><dd>Guarda el aparato y no sabe dónde llevarlo.</dd><dt>Evidencia</dt><dd>Encuesta exploratoria (n = 12): 7 de 12 lo guardan en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.</dd><dt>e-cycle responde</dt><dd>Explorar: mapa y lista de puntos con la ficha de cada punto.</dd></dl></article>
-<article class="arq"><h4>El que espera que se lo retiren</h4><dl><dt>Hace hoy</dt><dd>Deja de usar un aparato cada 2 o 3 años o casi nunca y quiere un esfuerzo proporcional.</dd><dt>Evidencia</dt><dd>Maze (n = 12): 10 de 12 descartan cada 2 o 3 años o casi nunca; «que lo retiren en mi casa» lidera el ranking (2,0); 6 de 10 respuestas abiertas piden saber qué pasó con el aparato.</dd><dt>e-cycle responde</dt><dd>Retiro desde 5 kg (91,7 % completó la tarea); el seguimiento posterior es solo diseño.</dd></dl></article>
-<article class="arq"><h4>El vecino del punto fijo</h4><dl><dt>Hace hoy</dt><dd>Ve un contenedor y cree que es para basura; los puntos cambian sin aviso.</dd><dt>Evidencia</dt><dd>Visita a terreno del 20/10 y reunión con la Municipalidad del 17/11: llegan otros desechos a los puntos fijos y la difusión funciona en eventos, no en puntos fijos.</dd><dt>e-cycle responde</dt><dd>Pre-clasificación por categoría.</dd></dl></article>
+<article class="arq"><h4>El del cajón</h4><dl><dt>Hace hoy</dt><dd>Guarda el aparato y no sabe dónde llevarlo.</dd><dt>Evidencia</dt><dd>Encuesta exploratoria (n = 12)[^encuesta]: 7 de 12 lo guardan en un cajón; 5 de 8 que no reciclaron no supieron dónde llevarlo; 4 de 8 mencionan distancia u horarios.</dd><dt>e-cycle responde</dt><dd>Explorar: mapa y lista de puntos con la ficha de cada punto.</dd></dl></article>
+<article class="arq"><h4>El que espera que se lo retiren</h4><dl><dt>Hace hoy</dt><dd>Deja de usar un aparato cada 2 o 3 años o casi nunca y quiere un esfuerzo proporcional.</dd><dt>Evidencia</dt><dd>Maze (n = 12)[^maze]: 10 de 12 descartan cada 2 o 3 años o casi nunca; «que lo retiren en mi casa» lidera el ranking (2,0); 6 de 10 respuestas abiertas piden saber qué pasó con el aparato.</dd><dt>e-cycle responde</dt><dd>Retiro desde 5 kg (91,7 % completó la tarea); el seguimiento posterior es solo diseño.</dd></dl></article>
+<article class="arq"><h4>El vecino del punto fijo</h4><dl><dt>Hace hoy</dt><dd>Ve un contenedor y cree que es para basura; los puntos cambian sin aviso.</dd><dt>Evidencia</dt><dd>Visita a terreno del 20/10[^terreno] y reunión con la Municipalidad del 17/11[^muni]: llegan otros desechos a los puntos fijos y la difusión funciona en eventos, no en puntos fijos.</dd><dt>e-cycle responde</dt><dd>Pre-clasificación por categoría.</dd></dl></article>
 <article class="arq hyp"><h4>El operador que prioriza la confiabilidad logística</h4><dl><dt>Hace hoy</dt><dd>Elige por confiabilidad logística, según el criterio que declaró la Municipalidad.</dd><dt>Evidencia</dt><dd>Una sola fuente indirecta. No hubo entrevista con ningún operador.</dd><dt>e-cycle responde</dt><dd>Capa Gestión, solo en Figma.</dd></dl><span class="chip c-sup">Hipótesis B2B · sin validar</span></article>
 </div>
 
@@ -306,6 +306,8 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 **Capa Conductor.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es la vista de quien conduce el camión del operador. También existe solo como diseño: lista de retiros del día ordenados por sector, ruta propuesta y confirmación de cada retiro con evidencia de entrega (el tipo de evidencia está por definir). Es la fuente del dato de retiro que alimentaría a Gestión.
 
+<!--B2B-->
+
 ### Recorrido de un aparato, de punta a punta
 
 <!--FLOW-->
@@ -338,7 +340,7 @@ El software no transporta nada: ordena la información para que el operador deci
 
 - **Alcance del prototipo.** No hay backend, ni base de datos, ni conexión con un operador. El código SMS, la cuenta, los premios, los comercios y la carga del sector son de ejemplo, y el QR del punto es simulado. Lo evaluado con usuarios fue la capa ciudadana, en dos ciclos ([5.8](#s5-8)).
 - **Clasificación.** Solo existe la categoría declarada por la persona, que puede equivocarse. La clasificación asistida con IA es una hipótesis: faltaría definir qué modelo, con qué datos, con qué exactitud y qué ocurre cuando el modelo duda.
-- **Operador.** No hubo conversación con Pañiwe ni con otro operador; el correo del 29/09 y el contacto por la Municipalidad del 17/11 no tuvieron respuesta. Falta saber cómo agrupa hoy sus retiros, qué registra, si querría cambiar su forma de operar y si pagaría.
+- **Operador.** No hubo conversación con Pañiwe ni con otro operador; el contacto obtenido por la Municipalidad el 17/11[^muni] no tuvo respuesta. Falta saber cómo agrupa hoy sus retiros, qué registra, si querría cambiar su forma de operar y si pagaría.
 - **Pagador.** El modelo híbrido (operador que usa y sistema de gestión o productor que pagaría) no se ha probado con ninguno de los dos. Los precios y la forma de cobro son hipótesis sin cifra.
 - **Trazabilidad real.** El seguimiento hasta el valorizador y el reporte REP dependen de que el operador registre, y de acuerdos con el valorizador y el sistema de gestión que hoy no existen.
 - **Datos personales.** Un registro por aparato asociado a una persona exige definir qué se guarda, por cuánto tiempo y con qué consentimiento; no está resuelto en el prototipo.
@@ -391,7 +393,7 @@ El software no transporta nada: ordena la información para que el operador deci
 | Cuenta | Opcional, con teléfono y código SMS; sin cuenta, los puntos se guardan 30 días en el navegador |
 | Datos | 11 puntos reales de recolección en La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo. Los comercios del canje siguen siendo de ejemplo |
 | Accesibilidad | Áreas táctiles de 44 × 44, respeta "reducir movimiento", textos en español de Chile |
-| Diseño | Figma «E-Cycle V2.1» · Design System v2 · [archivo de diseño en Figma](https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4) |
+| Diseño | Figma «E-Cycle V2.1» · Design System v2 · [archivo de diseño en Figma](https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1) |
 
 ## 5.8 Evaluación del proyecto {#s5-8}
 
@@ -399,7 +401,7 @@ La capa ciudadana se evaluó en dos ciclos con método y muestra distintos, con 
 
 <!--CYCLES-->
 
-**Revisión experta.** Diego Guajardo (Senior Product Designer, LATAM Airlines; líder de Friends of Figma Chile) sugirió mostrar el peso estimado siempre, los beneficios desde el inicio, guardar la dirección y sopesar el impacto frente a la baja frecuencia de uso. Tres de sus cuatro sugerencias se aplicaron y se midieron en el ciclo 2.
+**Revisión experta.** Diego Guajardo (Senior Product Designer, LATAM Airlines; líder de Friends of Figma Chile) sugirió mostrar el peso estimado siempre, los beneficios desde el inicio, guardar la dirección y sopesar el impacto frente a la baja frecuencia de uso. Tres de sus cuatro sugerencias se aplicaron y se midieron en el ciclo 2.[^guajardo]
 
 <!--RESULTS-->
 
@@ -578,7 +580,7 @@ El plan de implementación (Unidad 2) organizó seis actividades y cuatro hitos.
 
 <!--ANNEX-->
 
-## Anexo L · Testeo y validación {#ax-test}
+## Anexo K · Testeo y validación {#ax-test}
 
 Registro de las instancias con personas reales que respaldan el capítulo 5. Los resultados cuantitativos del ciclo 2 están en [5.8](#s5-8).
 
