@@ -393,11 +393,17 @@ El software no transporta nada: ordena la información para que el operador deci
 
 ## 5.6 Desarrollo formal {#s5-6}
 
-**Versión previa (septiembre de 2026, descartada).** Apostaba por la gamificación: niveles, multiplicadores, misiones e insignias. En la evaluación 2 de Diseño de Experiencia la recompensa del escaneo no se entendía; se simplificó a un beneficio directo y un dato educativo. En Maze, 1 de 12 pidió misiones y ligas: no se aplica, con fundamento.
+**Antes del pivote (2025).** La primera versión de e-cycle nació en un ramo de 2025, junto con la encuesta exploratoria (21/09/2025), como una app ciudadana para encontrar dónde reciclar y ganar recompensas. Se trabajó en el orden clásico: bocetos a mano, wireframes en gris en Figma y, después, un prototipo en código. Estos registros se conservan y se muestran tal cual.
+
+<!--PREPIVOT-->
+
+**Versión previa (descartada con el pivote de septiembre de 2026).** Apostaba por la gamificación: niveles, multiplicadores, misiones e insignias. El código se reemplazó el 13/10/2026. Para entonces ya existía parte del sistema de diseño, y eso hizo fácil seguir iterando directamente en código y en Figma. En la evaluación 2 de Diseño de Experiencia la recompensa del escaneo no se entendía; se simplificó a un beneficio directo y un dato educativo. En Maze, 1 de 12 pidió misiones y ligas: no se aplica, con fundamento.
 
 **Sistema visual compartido.** Un paso, una decisión: cada pantalla pide una sola decisión con su dato clave a la vista. Plus Jakarta Sans e íconos Material Symbols Rounded; modos claro, oscuro y alto contraste; áreas táctiles de 44 × 44.
 
-<div class="gapbox"><span class="eyebrow">Hueco señalado</span><p>Aquí van los pares antes/después de las pantallas (versión previa con gamificación frente a la versión vigente). Las capturas están en el computador del autor y aún no se incorporan.</p></div>
+**Antes y después.** Cinco pantallas de la capa ciudadana, de la versión con gamificación a la publicada hoy. El flujo base (mapa, declarar, cerrar, canjear) sobrevivió al pivote; lo que cambió es qué se premia y qué se explica.
+
+<!--ANTESDESPUES-->
 
 ## 5.7 Prototipo y ficha técnica {#s5-7}
 

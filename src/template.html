@@ -865,6 +865,47 @@ html.printing .swot .sw{clip-path:none!important}
   .ar-mods li,.ar-ext li,.trace7 li,.dmodel li{padding:8px}
 }
 
+/* 5.6 · Versión pre pivote y antes/después */
+.pp,.ad{margin:22px 0 30px}
+.pp-st{list-style:none;display:flex;flex-direction:column;gap:0;padding:0!important;margin:0!important;counter-reset:none}
+.pp-st>li{position:relative;margin:0!important;padding:0 0 26px 44px!important;border-left:2px solid var(--line-l);margin-left:15px!important}
+.pp-st>li:last-child{padding-bottom:6px!important;border-left-color:transparent}
+.pp-st header{display:flex;gap:12px;align-items:flex-start;margin:0 0 12px -61px}
+.pp-n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--primary);color:var(--cream);font:800 14px/32px var(--mono);text-align:center}
+.pp-s3 .pp-n{background:#8A958F}
+.pp-st header b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
+.pp-st header small{display:block;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.pp-sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start;max-width:520px}
+.pp-sk div{border-radius:8px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12);transform:rotate(-1deg)}
+.pp-sk div:nth-child(2){transform:rotate(.8deg)}
+.pp-sk img,.pp-f img,.pph img{display:block;width:100%;height:auto}
+.pp-wf{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;align-items:start}
+.pp-f{border:1px solid var(--line-l);border-radius:10px;overflow:hidden;background:#fff}
+.pp-ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:560px}
+.pph{border:5px solid #2A2A2A;border-radius:22px;overflow:hidden;background:#121212}
+.pph.on{border-color:var(--primary)}
+.ad ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0!important;margin:0!important}
+.ad li{margin:0!important;border:1px solid var(--line-l);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;background:#fff;min-width:0}
+.ad li header{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ad li header b{font-size:14px;color:var(--ink)}
+.ad-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px}
+.ad-pair figure{margin:0!important;display:flex;flex-direction:column;gap:4px}
+.ad-pair figcaption{font:700 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);text-align:center}
+.ad-pair .pph{border-width:3px;border-radius:12px}
+.ad-pair{max-width:300px;width:100%;margin:0 auto}
+.ad-ar{color:var(--mint);font-weight:800}
+.ad li p{font-size:12px!important;line-height:1.45!important;color:var(--ink-2);margin:0!important}
+@media screen and (max-width:1100px){.ad ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media screen and (max-width:700px){.pp-sk div{transform:none!important}.ad ul{grid-template-columns:minmax(0,1fr)}.ad-pair{max-width:340px;margin:0 auto}.pp-wf{grid-template-columns:minmax(0,1fr)}.pp-st>li{padding-left:28px!important}.pp-st header{margin-left:-45px}.pp-ph{gap:8px}.pph{border-width:3px;border-radius:14px}}
+@media print{
+  .pp-st>li,.ad li{break-inside:avoid}
+  .ad ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .ad-pair{max-width:230px;margin:0 auto}
+  .pp-sk{max-width:380px}
+  .ad li{padding:8px}
+  .pp-ph{max-width:420px}
+  .pp-st>li{padding-bottom:16px!important}
+}
 /* 5.8 Iteración entre ciclos · híbrida A + B (web interactiva; PDF con línea vertical) */
 .ix-web{background:#fff;border:1px solid var(--line-l);border-radius:16px;padding:24px 26px 20px}
 .ix-tl{display:grid;grid-template-columns:1fr 1fr .6fr;gap:0}

@@ -10,6 +10,8 @@ from diagrams3 import D as D3
 BLOCKS.update(D3)
 from diagrams4 import D as D4
 BLOCKS.update(D4)
+from diagrams5 import D as D5
+BLOCKS.update(D5)
 from registros import REG
 
 # Pies de página: numeración continua en todo el documento, notas al pie de cada sección (h2).
