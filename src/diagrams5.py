@@ -31,9 +31,9 @@ D['PREPIVOT'] = f'''<figure class="pp">
  <li class="pp-s3">
   <header><span class="pp-n">3</span><div><span class="eyebrow">Dic. 2025 – oct. 2026</span><b>Prototipo con gamificación</b><small>Código en el repositorio e-cycle: niveles, multiplicadores, misiones y perks.</small></div></header>
   <div class="pp-ph">
-   <div class="ph">{img('old-explorar.jpg', 'Prototipo previo, Explorar: mapa con banner Obtén 2000 puntos por reciclar con Copec', 390, 844)}</div>
-   <div class="ph">{img('old-depositar.jpg', 'Prototipo previo, Depositar ítems: contadores por material con multiplicador 1.5x activo', 390, 844)}</div>
-   <div class="ph">{img('old-beneficios.jpg', 'Prototipo previo, Beneficios: nivel Ensamblador, misiones y multiplicadores de puntos', 390, 844)}</div>
+   <div class="pph">{img('old-explorar.jpg', 'Prototipo previo, Explorar: mapa con banner Obtén 2000 puntos por reciclar con Copec', 390, 844)}</div>
+   <div class="pph">{img('old-depositar.jpg', 'Prototipo previo, Depositar ítems: contadores por material con multiplicador 1.5x activo', 390, 844)}</div>
+   <div class="pph">{img('old-beneficios.jpg', 'Prototipo previo, Beneficios: nivel Ensamblador, misiones y multiplicadores de puntos', 390, 844)}</div>
   </div>
  </li>
 </ol>
@@ -60,9 +60,9 @@ pairs = [
 cards = ''
 for t, a, b, d, alta, altb, chip in pairs:
     cards += (f'<li><header><b>{t}</b>{chip}</header><div class="ad-pair">'
-              f'<figure><div class="ph">{img(a, alta, 390, 844)}</div><figcaption>Antes</figcaption></figure>'
+              f'<figure><div class="pph">{img(a, alta, 390, 844)}</div><figcaption>Antes</figcaption></figure>'
               f'<span class="ad-ar" aria-hidden="true">→</span>'
-              f'<figure><div class="ph on">{img(b, altb, 390, 844)}</div><figcaption>Hoy</figcaption></figure>'
+              f'<figure><div class="pph on">{img(b, altb, 390, 844)}</div><figcaption>Hoy</figcaption></figure>'
               f'</div><p>{d}</p></li>')
 
 D['ANTESDESPUES'] = f'''<figure class="ad">

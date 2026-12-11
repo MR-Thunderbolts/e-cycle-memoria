@@ -124,21 +124,47 @@ D['USERFLOW'] = f'''<figure class="uflow dark-fig">{fl}
 </figure>'''
 
 # ---------- 5.8 Iteración entre ciclos ----------
-def it_row(h,src,ch,res,st,stc,weak=False):
-    return f'<li><div class="it-h"><span class="eyebrow">Hallazgo</span><p>{h}</p><small>{src}</small></div><div class="it-c"><span class="eyebrow">Cambio</span><p>{ch}</p></div><div class="it-r{" weak" if weak else ""}"><span class="eyebrow">Resultado</span><p>{res}</p><span class="chip {stc}">{st}</span></div></li>'
-D['ITER'] = '<figure class="iter"><div class="it-stage"><div class="st"><b>01</b><span>Focus group<small>~15 personas · MVP en Vercel</small></span></div><i></i><div class="st"><b>02</b><span>Test en Maze<small>12 personas · Figma V2.1</small></span></div></div><ol>' + \
- it_row("No se sabía cuándo el retiro estaba listo","Focus group + experto","Peso siempre visible, kilos que faltan y botón activo solo al llegar a 5 kg","<b>91,7 %</b> completó el retiro · claridad 4,2 / 5","Aplicado","c-ver") + \
- it_row("No se encontraba dónde canjear","Focus group + experto","Filtro «Con beneficios» y botón «Ver dónde canjear en el mapa»","<b>75 %</b> · 3,5 / 5: sigue siendo débil","Aplicado","c-ver",True) + \
- it_row("Reescribir la dirección en cada retiro","Experto","Direcciones guardadas en la cuenta","Sin medición propia","Aplicado","c-ver") + \
- it_row("No se percibía qué recibe cada punto","Focus group","Sin cambio: la ficha y la lista ya existían","No medido","Ciclo 3","c-pro") + \
- '</ol><div class="it-stage"><div class="st"><b>02</b><span>Test en Maze<small>12 personas · Figma V2.1</small></span></div><i></i><div class="st ghost"><b>03</b><span>Entrega final<small>ajustes de diciembre</small></span></div></div><ol>' + \
- it_row("El retiro se completa con fricción","Maze · 40,1 % de clics fallidos","Ubicar los toques fallidos en los mapas de calor y corregir ese control","Para la entrega final","Pendiente","c-pro") + \
- it_row("El canje sigue siendo débil","Maze · 25 % de abandono","Acortar el camino al canje desde el inicio","Para la entrega final","Pendiente","c-pro") + \
- it_row("Se espera saber qué pasó con el aparato","Maze · 6 de 10 respuestas","Pantalla de estado del aparato (solo diseño)","Para la entrega final","Pendiente","c-pro") + \
- it_row("El cajón de la lista tapa el mapa y esconde los filtros","Referente Google Maps · decisión del autor (25/11)","Filtros bajo el buscador; sin cajón: los puntos cercanos se ven al abrir el buscador y el detalle al tocar un punto","Aplicado en Figma, sin medir","Aplicado","c-ver") + \
- it_row("Uso poco frecuente","Maze · 10 de 12","Se mantiene la web app sin tienda de apps","Decisión confirmada","Confirmado","c-ver") + \
- it_row("Piden misiones y ligas","Maze · 1 de 12","No se aplica: la gamificación se eliminó a propósito","Descartado con fundamento","Descartado","c-int") + \
- '</ol><figcaption class="cap">Fig. 5.4 · Cada cambio responde a un hallazgo concreto, y cada hallazgo indica su fuente.</figcaption></figure>'
+# Híbrida A + B (aprobada por Amaro el 11-12-2026; diseño en Figma 05 · Láminas, página «Memoria · Iteración entre ciclos»).
+# Web: la línea de tiempo con pastillas selecciona y los tres pasos grandes explican; ← → recorren los 10 hallazgos.
+# PDF: la misma información en una línea de tiempo vertical, todo abierto.
+IT = [
+ (1,'Retiro sin aviso','No se sabía cuándo el retiro estaba listo','Focus group + experto','Peso siempre visible, kilos que faltan y botón activo solo al llegar a 5 kg','91,7 %','completó el retiro · claridad 4,2 / 5','Aplicado','c-ver'),
+ (1,'Dónde canjear','No se encontraba dónde canjear','Focus group + experto','Filtro «Con beneficios» y botón «Ver dónde canjear en el mapa»','75 %','claridad 3,5 / 5: sigue siendo débil','Aplicado','c-sup'),
+ (1,'Dirección','Reescribir la dirección en cada retiro','Experto','Direcciones guardadas en la cuenta','','Sin medición propia','Aplicado','c-ver'),
+ (1,'Qué recibe cada punto','No se percibía qué recibe cada punto','Focus group','Sin cambio: la ficha y la lista ya existían','','No medido','Ciclo 3','c-pro'),
+ (2,'Fricción en el retiro','El retiro se completa con fricción','Maze · 40,1 % de clics fallidos','Ubicar los toques fallidos en los mapas de calor y corregir ese control','','Para la entrega final','Pendiente','c-pro'),
+ (2,'Canje débil','El canje sigue siendo débil','Maze · 25 % de abandono','Acortar el camino al canje desde el inicio','','Para la entrega final','Pendiente','c-pro'),
+ (2,'Estado del aparato','Se espera saber qué pasó con el aparato','Maze · 6 de 10 respuestas','Pantalla de estado del aparato (solo diseño)','','Para la entrega final','Pendiente','c-pro'),
+ (2,'Cajón tapa el mapa','El cajón de la lista tapa el mapa y esconde los filtros','Referente Google Maps · decisión del autor (25/11)','Filtros bajo el buscador; sin cajón: los puntos cercanos se ven al abrir el buscador y el detalle al tocar un punto','','Aplicado en Figma, sin medir','Aplicado','c-ver'),
+ (2,'Uso poco frecuente','Uso poco frecuente','Maze · 10 de 12','Se mantiene la web app sin tienda de apps','','Decisión confirmada','Confirmado','c-ver'),
+ (2,'Misiones y ligas','Piden misiones y ligas','Maze · 1 de 12','No se aplica: la gamificación se eliminó a propósito','','Descartado con fundamento','Descartado','c-int'),
+]
+IT_DOT={'c-ver':'#19B99A','c-sup':'#F29B38','c-pro':'#9AA3A0','c-int':'#004D40'}
+IT_CY={1:('01 → 02','Focus group → Test en Maze · ~15 personas, MVP en Vercel → 12 personas, Figma V2.1'),2:('02 → 03','Test en Maze → Entrega final · 12 personas, Figma V2.1 → ajustes de diciembre')}
+def _res(big,res): return (f'<b class="ix-big">{big}</b><small>{res}</small>' if big else f'<p>{res}</p>')
+def _pills(c): return ''.join(f'<button type="button" class="ix-pill" data-i="{k}" aria-pressed="{"true" if k==0 else "false"}"><i style="background:{IT_DOT[t[8]]}"></i>{t[1]}</button>' for k,t in enumerate(IT) if t[0]==c)
+_web = ('<div class="ix-web" aria-label="Hallazgos por ciclo; usa las flechas izquierda y derecha para recorrerlos">'
+ '<div class="ix-tl">'
+ f'<div class="ix-seg"><b>01 · Focus group</b><small>12-11 · ~15 personas · MVP en Vercel</small><span class="ix-rail on"></span><div class="ix-pills">{_pills(1)}</div></div>'
+ f'<div class="ix-seg"><b>02 · Test en Maze</b><small>12 personas · Figma V2.1</small><span class="ix-rail"></span><div class="ix-pills">{_pills(2)}</div></div>'
+ '<div class="ix-seg ghost"><b>03 · Entrega final</b><small>ajustes de diciembre</small><span class="ix-rail"></span><p class="ix-note">Proyección: sin datos todavía.</p></div>'
+ '</div>'
+ f'<div class="ix-stage"><b class="ix-cy">{IT_CY[1][0]}</b><span class="ix-cyt">{IT_CY[1][1]}</span><span class="ix-hint">Usa ← → para recorrer los {len(IT)} hallazgos</span></div>'
+ '<div class="ix-panels" aria-live="polite">' +
+ ''.join(f'<div class="ix-steps" data-i="{k}" data-c="{t[0]}"{"" if k==0 else " hidden"}>'
+   f'<div class="ix-st"><span class="eyebrow">01 · Hallazgo</span><p>{t[2]}</p><small>{t[3]}</small></div><i class="ix-ar">→</i>'
+   f'<div class="ix-st"><span class="eyebrow">02 · Cambio</span><p>{t[4]}</p></div><i class="ix-ar">→</i>'
+   f'<div class="ix-st res"><span class="eyebrow">03 · Resultado</span>{_res(t[5],t[6])}<span class="chip {t[8]}">{t[7]}</span></div></div>' for k,t in enumerate(IT)) +
+ '</div>'
+ f'<div class="ix-pager"><button type="button" data-go="-1" aria-label="Hallazgo anterior">←</button><span class="ix-n">1 de {len(IT)}</span><button type="button" data-go="1" aria-label="Hallazgo siguiente">→</button></div>'
+ '</div>')
+def _rows(c): return ''.join(f'<div class="ix-row"><div><span class="eyebrow">Hallazgo</span>{t[2]}<small>{t[3]}</small></div><i>→</i><div><span class="eyebrow">Cambio</span>{t[4]}</div><i>→</i><div class="res"><span class="eyebrow">Resultado</span>{("<b>"+t[5]+"</b> ") if t[5] else ""}{t[6]}<span class="chip {t[8]}">{t[7]}</span></div></div>' for t in IT if t[0]==c)
+_pdf = ('<div class="ix-pdf">'
+ f'<div class="ix-vt"><span class="nd"></span><div><b>01 · Focus group</b><small>12-11-2026 · ~15 personas · MVP en Vercel</small><div class="ix-rows">{_rows(1)}</div></div></div>'
+ f'<div class="ix-vt"><span class="nd"></span><div><b>02 · Test en Maze</b><small>12 personas · Figma V2.1</small><div class="ix-rows">{_rows(2)}</div></div></div>'
+ '<div class="ix-vt end"><span class="nd g"></span><div><b>03 · Entrega final</b><small>ajustes de diciembre · proyección</small></div></div>'
+ '</div>')
+D['ITER'] = f'<figure class="ix" id="ixFig">{_web}{_pdf}<figcaption class="cap">Fig. 5.4 · Cada cambio responde a un hallazgo concreto, y cada hallazgo indica su fuente.</figcaption></figure>'
 
 # ---------- 5.10 Hitos: plan y real ----------
 import datetime as dt
