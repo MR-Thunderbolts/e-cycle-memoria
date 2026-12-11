@@ -864,6 +864,61 @@ html.printing .swot .sw{clip-path:none!important}
   .sc-row.g{grid-template-columns:1fr 1fr}
   .ar-mods li,.ar-ext li,.trace7 li,.dmodel li{padding:8px}
 }
+
+/* 5.8 Iteración entre ciclos · híbrida A + B (web interactiva; PDF con línea vertical) */
+.ix-web{background:#fff;border:1px solid var(--line-l);border-radius:16px;padding:24px 26px 20px}
+.ix-tl{display:grid;grid-template-columns:1fr 1fr .6fr;gap:0}
+.ix-seg{display:flex;flex-direction:column;padding-right:14px}
+.ix-seg>b{font-size:14px}.ix-seg>small{font-size:12px;color:var(--ink-2)}
+.ix-seg.ghost>b,.ix-note{color:#9AA3A0}.ix-note{font-size:13px!important;line-height:1.4!important;margin:0!important}
+.ix-rail{position:relative;height:22px;margin:8px -14px 12px 0}
+.ix-rail::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--line-l);transition:background .3s}
+.ix-rail.on::before{background:var(--primary)}
+.ghost .ix-rail::before{background:repeating-linear-gradient(90deg,#9AA3A0 0 6px,transparent 6px 11px)}
+.ix-rail::after{content:"";position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;background:var(--primary);border:3px solid #fff;box-shadow:0 0 0 2px var(--primary)}
+.ghost .ix-rail::after{background:#fff;box-shadow:0 0 0 2px #9AA3A0}
+.ix-pills{display:flex;flex-wrap:wrap;gap:7px}
+.ix-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:99px;border:1px solid var(--line-l);background:#fff;color:var(--ink);font:600 12.5px/1.2 var(--font);cursor:pointer;min-height:38px}
+.ix-pill i{width:7px;height:7px;border-radius:50%;flex:none}
+.ix-pill:hover{border-color:var(--mint)}
+.ix-pill[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}.ix-pill[aria-pressed=true] i{background:var(--accent)!important}
+.ix-pill:focus-visible,.ix-pager button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.ix-stage{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:22px 0 10px}
+.ix-cy{font:700 12px var(--mono);color:var(--primary);letter-spacing:.06em}
+.ix-cyt{font-size:12.5px;color:var(--ink-2)}.ix-hint{margin-left:auto;font-size:12px;color:var(--ink-2)}
+.ix-steps{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);gap:8px;animation:ixIn .28s ease-out}
+.ix-steps[hidden]{display:none}
+@keyframes ixIn{from{opacity:0;transform:translateY(6px)}}
+.ix-st{border:1px solid var(--line-l);border-radius:12px;padding:15px 17px;display:flex;flex-direction:column;gap:7px;background:#fff}
+.ix-st.res{background:#F1F6F4}
+.ix-st p{margin:0!important;font-size:16px!important;line-height:1.35!important;font-weight:600}
+.ix-st small{font-size:12.5px;color:var(--ink-2)}
+.ix-st .chip{align-self:flex-start}
+.ix-big{font-size:42px;line-height:1;color:var(--primary);font-weight:700}
+.ix-ar{align-self:center;text-align:center;color:var(--mint);font-style:normal;font-weight:700}
+.ix-pager{display:flex;align-items:center;gap:10px;margin-top:14px}
+.ix-pager button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-l);background:#fff;color:var(--primary);font-size:18px;cursor:pointer}
+.ix-pager button:disabled{color:#B8BCB7;cursor:default}
+.ix-n{font:700 13px var(--mono);color:var(--ink-2)}
+.ix-pdf{display:none}
+@media screen and (max-width:760px){.ix-web{padding:18px 16px}.ix-tl{grid-template-columns:1fr}.ix-seg{margin-bottom:8px}.ix-steps{grid-template-columns:1fr}.ix-ar{transform:rotate(90deg)}.ix-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.ix-steps{animation:none}.ix-rail::before{transition:none}}
+/* versión PDF */
+html.printing .ix-web{display:none!important}html.printing .ix-pdf{display:block!important}
+.ix-vt{display:grid;grid-template-columns:16px minmax(0,1fr);column-gap:12px;position:relative}
+.ix-vt::before{content:"";position:absolute;left:7px;top:14px;bottom:0;width:2px;background:var(--primary)}.ix-vt.end::before{display:none}
+.ix-vt .nd{width:14px;height:14px;border-radius:50%;background:var(--primary);margin-top:3px;position:relative}
+.ix-vt .nd.g{background:#fff;border:2px dashed #9AA3A0}
+.ix-vt b{font-size:13px}.ix-vt small{display:block;font-size:10.5px;color:var(--ink-2);margin-bottom:8px}
+.ix-vt.end b{color:#9AA3A0}
+.ix-row{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr);gap:5px;margin-bottom:6px;break-inside:avoid;page-break-inside:avoid}
+.ix-row>div{border:1px solid var(--line-l);border-radius:7px;padding:7px 9px;font-size:11px;line-height:1.35;background:#fff}
+.ix-row>div.res{background:#F1F6F4}.ix-row b{color:var(--primary)}
+.ix-row .eyebrow{display:block;font-size:8.5px;margin-bottom:3px;letter-spacing:.12em}.ix-row .res .eyebrow{color:var(--primary)}
+.ix-row small{display:block;color:var(--ink-2);font-size:9.5px;margin:2px 0 0}
+.ix-row .chip{display:table;font-size:8px;padding:3px 5px;margin-top:5px}
+.ix-row>i{align-self:center;color:#9AA3A0;font-style:normal;font-size:10px;text-align:center}
+@media print{.ix-web{display:none!important}.ix-pdf{display:block!important}}
 </style>
 </head>
 <body>
@@ -1107,6 +1162,30 @@ html.printing .swot .sw{clip-path:none!important}
 </script>
 
 <script>
+/* 5.8 Iteración entre ciclos: la línea de tiempo selecciona, las flechas recorren los hallazgos */
+(function(){
+  var f=document.getElementById('ixFig'); if(!f) return;
+  var pills=[].slice.call(f.querySelectorAll('.ix-pill')), panels=[].slice.call(f.querySelectorAll('.ix-steps')),
+      rails=f.querySelectorAll('.ix-rail'), n=f.querySelector('.ix-n'), cy=f.querySelector('.ix-cy'), cyt=f.querySelector('.ix-cyt'),
+      prev=f.querySelector('[data-go="-1"]'), next=f.querySelector('[data-go="1"]'), N=panels.length, cur=0, vis=false;
+  var CY={1:['01 → 02','Focus group → Test en Maze · ~15 personas, MVP en Vercel → 12 personas, Figma V2.1'],2:['02 → 03','Test en Maze → Entrega final · 12 personas, Figma V2.1 → ajustes de diciembre']};
+  function show(i){ cur=Math.max(0,Math.min(N-1,i));
+    panels.forEach(function(p,k){ p.hidden = k!==cur; });
+    pills.forEach(function(p){ p.setAttribute('aria-pressed', +p.dataset.i===cur ? 'true':'false'); });
+    var c=panels[cur].dataset.c; cy.textContent=CY[c][0]; cyt.textContent=CY[c][1];
+    rails[1].classList.toggle('on', c==='2');
+    n.textContent=(cur+1)+' de '+N; prev.disabled=cur===0; next.disabled=cur===N-1; }
+  pills.forEach(function(p){ p.addEventListener('click', function(){ show(+p.dataset.i); }); });
+  prev.addEventListener('click', function(){ show(cur-1); }); next.addEventListener('click', function(){ show(cur+1); });
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ vis=e[0].isIntersecting; },{threshold:.5}).observe(f.querySelector('.ix-web')); }
+  document.addEventListener('keydown', function(e){
+    if(!vis && !f.contains(document.activeElement)) return;
+    var t=e.target.tagName; if(t==='INPUT'||t==='TEXTAREA'||e.altKey||e.metaKey||e.ctrlKey) return;
+    if(e.key==='ArrowRight'){ show(cur+1); e.preventDefault(); } else if(e.key==='ArrowLeft'){ show(cur-1); e.preventDefault(); } });
+  show(0);
+})();
+</script>
+<script>
 (function(){
   function prep(){
     document.documentElement.classList.add('printing');
@@ -1127,7 +1206,7 @@ html.printing .swot .sw{clip-path:none!important}
       document.querySelectorAll('.prose > *').forEach(function(el){
         if(el.offsetHeight<MAXH && (el.classList.contains('keep') || !/^(P|UL|OL)$/.test(el.tagName))) atom(el); });
       /* figuras largas: se dividen entre sus filas, pero cada fila queda entera */
-      document.querySelectorAll('.iter ol,.why ol,.refpairs,.annex,.ax-grid,.gt').forEach(function(c){ if(c.offsetHeight<MAXH) return; c.style.display='block'; [].forEach.call(c.children,function(k){ if(k.offsetHeight<MAXH){ atom(k); k.style.marginBottom='10px'; } }); });
+      document.querySelectorAll('.ix-rows,.iter ol,.why ol,.refpairs,.annex,.ax-grid,.gt').forEach(function(c){ if(c.offsetHeight<MAXH) return; c.style.display='block'; [].forEach.call(c.children,function(k){ if(k.offsetHeight<MAXH){ atom(k); k.style.marginBottom='10px'; } }); });
       document.querySelectorAll('.keep figure, .keep .dark-block').forEach(function(f){ f.style.marginBottom='18px'; });
     }
     var i=document.getElementById('intro'); if(i) i.hidden=true;
