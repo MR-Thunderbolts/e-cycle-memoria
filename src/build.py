@@ -37,6 +37,8 @@ def footnotes(html):
 
 src = open(os.path.join(HERE,'content.md')).read()
 logo_js = open(os.path.join(HERE,'logo-anim.js')).read()
+lp_js = open(os.path.join(HERE,'liquid-pixel.js')).read()
+lp_css = open(os.path.join(HERE,'liquid-pixel.css')).read()
 parts = re.split(r'<!--CH (.+?)-->', src)
 chapters = []
 for i in range(1, len(parts), 2):
@@ -82,6 +84,6 @@ for c in chapters:
 tocs = '<section class="toc" id="contenidos" aria-label="Contenidos"><h2>Contenidos</h2><ol>' + tocs + '</ol></section>'
 
 tpl = open(os.path.join(HERE,'template.html')).read()
-out = tpl.replace('{{NAV}}', nav).replace('{{TOC}}', tocs).replace('{{BODY}}', body).replace('{{LOGOJS}}', logo_js)
+out = tpl.replace('{{NAV}}', nav).replace('{{TOC}}', tocs).replace('{{BODY}}', body).replace('{{LOGOJS}}', logo_js).replace('{{LPCSS}}', lp_css).replace('{{LPJS}}', lp_js)
 open(os.path.join(HERE,'..','index.html'), 'w').write(out)
 print('ok', len(out), [c['id'] for c in chapters])
