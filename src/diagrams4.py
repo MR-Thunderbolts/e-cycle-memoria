@@ -68,7 +68,7 @@ D['SYSARQ'] = f'''<figure class="sysarq">
  {client('', 'Capa 2 · Gestión', 'Panel del operador', 'Web en escritorio y tablet', ['Resumen y metas', 'Registrar recepción', 'Lotes y trazabilidad', 'Certificados y exportar'], 'pro')}
  {client('', 'Capa 3 · Conductor', 'App del conductor', 'Celular, alto contraste, sin señal', ['Ruta del día', 'Parada y confirmación', 'Peso y foto', 'Motivos de no retiro'], 'pro')}
 </div>
-<div class="ar-link"><span class="ms">swap_vert</span>Una sola API para los tres clientes · hoy no existe</div>
+<div class="ar-link"><span class="ms">swap_vert</span>Una sola API para los tres clientes · hoy, versión de prueba</div>
 <div class="ar-api">
  <div class="ar-api-h"><div><span class="eyebrow">Backend · propuesto</span><b>API de e-cycle</b><small>Un servicio, ocho módulos. Cada paso del aparato se guarda como un evento.</small></div>{CHIP['sup']}</div>
  <ul class="ar-mods">{mods_html}</ul>
@@ -81,13 +81,13 @@ D['SYSARQ'] = f'''<figure class="sysarq">
 </div>
 <div class="ar-lab">Fuera de e-cycle · con quién se conectaría</div>
 <ul class="ar-ext">{ext_html}</ul>
-<figcaption class="cap">Fig. 5.3c · Arquitectura propuesta del sistema completo. Solo la capa ciudadana existe en código y hoy corre entera en el navegador; la API, los datos y las conexiones con otros actores son una propuesta sin implementar ni validar. Fuente: elaboración propia (FigJam 04 · Pizarra UX, «Sistema completo · proyección»).</figcaption>
+<figcaption class="cap">Fig. 5.3c · Arquitectura propuesta del sistema completo. Solo la capa ciudadana existe en código; desde diciembre de 2026 escribe en un backend de prueba con la tabla de eventos, mientras Gestión, Conductor y las conexiones con otros actores son una propuesta sin implementar ni validar. Fuente: elaboración propia (FigJam 04 · Pizarra UX, «Sistema completo · proyección»).</figcaption>
 </figure>'''
 
 # ---------- Cadena de trazabilidad (reemplaza la tabla de datos) ----------
 steps = [
-    ('1', 'Declarado', 'Ciudadano', 'Categoría y cantidad', 'ver', 'Hoy, solo en el navegador'),
-    ('2', 'Solicitado o entregado', 'Ciudadano', 'Sector, día y franja; o el punto del QR', 'sup', 'Interfaz sin envío ni receptor'),
+    ('1', 'Declarado', 'Ciudadano', 'Categoría y cantidad', 'ver', 'Registrado en el backend de prueba'),
+    ('2', 'Solicitado o entregado', 'Ciudadano', 'Sector, día y franja; o el punto del QR', 'ver', 'Registrado con código; nadie lo recibe'),
     ('3', 'Retirado', 'Conductor', 'Peso aproximado, foto y hora', 'pro', ''),
     ('4', 'Recibido', 'Gestión', 'Peso en báscula, categoría corregida y diferencia', 'pro', ''),
     ('5', 'En lote', 'Gestión', 'Lote con identificador', 'pro', ''),
@@ -100,7 +100,7 @@ for n, t, who, data, k, note in steps:
                 f'<small>{data}</small>' + (f'<small class="tr-note">{note}</small>' if note else '') + f'{CHIP[k]}</li>')
 D['TRACE'] = f'''<figure class="trace7">
 <ol>{st_html}</ol>
-<figcaption class="cap">Fig. 5.3d · Qué queda registrado en cada paso y quién lo registra. Hoy la cadena se corta en el paso 2: la declaración se guarda en el navegador y la solicitud de retiro no llega a nadie.</figcaption>
+<figcaption class="cap">Fig. 5.3d · Qué queda registrado en cada paso y quién lo registra. Hoy los pasos 1 y 2 quedan registrados en el backend de prueba; del 3 al 7 no hay operador que los registre y solo se simulan en la consola de trazabilidad.</figcaption>
 </figure>'''
 
 # ---------- Modelo de datos ----------

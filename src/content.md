@@ -280,7 +280,7 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 <div class="vp">
 <div><span class="eyebrow">Clasificar</span><p>Que cada aparato llegue al destino correcto.</p><small>Hoy: pre-clasificación por categoría al declarar.</small></div>
-<div><span class="eyebrow">Trazar</span><p>Que la persona sepa qué pasó con lo que entregó.</p><small>Hoy: no existe después de la entrega. Ciclo 3.</small></div>
+<div><span class="eyebrow">Trazar</span><p>Que la persona sepa qué pasó con lo que entregó.</p><small>Hoy: un backend de prueba registra la declaración y la entrega con un código; los pasos siguientes se simulan.</small></div>
 <div><span class="eyebrow">Educar</span><p>Que entienda qué se puede reciclar y por qué.</p><small>Hoy: un dato educativo al terminar el escaneo.</small></div>
 </div>
 
@@ -300,7 +300,7 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 ### Las tres capas
 
-**Capa Ciudadano.** <span class="chip c-ver">Existe hoy</span> Es una web app progresiva, sin backend: todo corre en el navegador. Tiene cuatro destinos. *Explorar* muestra un mapa y una lista de puntos de recolección, con buscador por comuna o dirección; los puntos corresponden a lugares reales de La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo, mientras las distancias, las posiciones en el mapa y los comercios del canje son datos de ejemplo. *Retiro* guía en cuatro pasos (qué, dónde, cuándo y revisión) una solicitud de retiro a domicilio, muestra el peso estimado y el avance hacia los 5 kg que lo hacen gratuito, y señala cuánta carga lleva el sector. La solicitud no se envía a ningún sistema: la carga del sector es un valor fijo de ejemplo y no hay operador que reciba el pedido. *Escanear*, solo en celular, simula la lectura del QR de un punto (el QR no se interpreta y el prototipo usa siempre el mismo punto), pide declarar cuántos aparatos de cada categoría se entregan (celulares, baterías, notebooks, cables), simula una verificación y suma puntos, con un dato educativo sobre el material de mayor puntaje. *Beneficios* muestra el saldo, los premios canjeables, un código de canje generado en el propio navegador y un historial; los comercios son ejemplos. La cuenta es opcional, se crea con teléfono y código SMS (en el prototipo el código es fijo y existe una cuenta demostrativa) y, sin cuenta, los puntos se guardan 30 días en el navegador.
+**Capa Ciudadano.** <span class="chip c-ver">Existe hoy</span> Es una web app progresiva; la interfaz corre en el navegador y, desde diciembre de 2026, registra entregas y solicitudes en un backend de prueba ([5.3.2](#s5-3-2)). Tiene cuatro destinos. *Explorar* muestra un mapa y una lista de puntos de recolección, con buscador por comuna o dirección; los puntos corresponden a lugares reales de La Florida, Puente Alto, La Cisterna, El Bosque y San Bernardo, mientras las distancias, las posiciones en el mapa y los comercios del canje son datos de ejemplo. *Retiro* guía en cuatro pasos (qué, dónde, cuándo y revisión) una solicitud de retiro a domicilio, muestra el peso estimado y el avance hacia los 5 kg que lo hacen gratuito, y señala cuánta carga lleva el sector. La solicitud no se envía a ningún sistema: la carga del sector es un valor fijo de ejemplo y no hay operador que reciba el pedido. *Escanear*, solo en celular, simula la lectura del QR de un punto (el QR no se interpreta y el prototipo usa siempre el mismo punto), pide declarar cuántos aparatos de cada categoría se entregan (celulares, baterías, notebooks, cables), simula una verificación y suma puntos, con un dato educativo sobre el material de mayor puntaje. *Beneficios* muestra el saldo, los premios canjeables, un código de canje generado en el propio navegador y un historial; los comercios son ejemplos. La cuenta es opcional, se crea con teléfono y código SMS (en el prototipo el código es fijo y existe una cuenta demostrativa) y, sin cuenta, los puntos se guardan 30 días en el navegador.
 
 **Capa Gestión.** <span class="chip c-pro">Proyección · tesis B2B no validada</span> Es el panel que usaría el operador piloto, en escritorio y en una tablet del centro de acopio. Existe como diseño en Figma, sin código ni prueba con un operador: recibe los avisos de entrega y las solicitudes de retiro, registra en recepción el peso y una segunda clasificación (la que podría corregir lo que el ciudadano declaró), agrupa lo recibido en lotes, sigue cada lote hasta el valorizador y emite el reporte que el sistema de gestión necesita para las metas del [DS 22](#ref-ds22). Sus pantallas están en [5.3.2](#s5-3-2).
 
@@ -314,7 +314,7 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 1. **Declarar.** <span class="chip c-ver">Existe hoy</span> La persona indica qué aparato entrega, en una categoría y una cantidad, en Escanear o en el paso «qué» de Retiro.
 2. **Pre-clasificar.** <span class="chip c-ver">Existe hoy</span> La categoría elegida al declarar es la única clasificación del prototipo: sirve para que el aparato vaya al destino que el punto acepta y evita mezclar residuos, el problema que describió la Municipalidad en los puntos fijos. Al terminar el escaneo se muestra un dato educativo. No hay reconocimiento del aparato ni validación del contenido. Una clasificación asistida, en la que un modelo de IA (por ejemplo, Claude Haiku) identifique el aparato desde una foto y sugiera su destino, es una **hipótesis futura sin prototipo ni prueba**, y no forma parte de lo que hoy hace e-cycle. <span class="chip c-sup">Hipótesis · no implementado</span>
-3. **Entregar o pedir retiro.** El camino de entrega en un punto y el formulario de retiro existen como interfaz, pero sin conexión con ningún operador. Que el pedido llegue a un panel real y que la entrega se confirme es parte de lo propuesto. <span class="chip c-sup">Propuesto · no implementado</span>
+3. **Entregar o pedir retiro.** <span class="chip c-ver">Existe hoy · backend de prueba</span> La entrega en un punto y la solicitud de retiro quedan registradas con un código de seguimiento en el backend de prueba, y el punto rechaza las categorías que no recibe. Nadie recibe todavía esos registros: que el pedido llegue a un operador real y que la entrega se confirme sigue siendo parte de lo propuesto. <span class="chip c-sup">Propuesto · no implementado</span>
 4. **Recibir y registrar.** El operador pesa, revisa y registra cada aparato, y corrige la categoría si hace falta. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
 5. **Armar lote.** Lo recibido se agrupa por categoría y peso en lotes con identificador, lo que mantiene el vínculo entre el aparato, el punto de entrega y el lote. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
 6. **Valorizador.** El lote pasa a una planta de valorización, como las que operan aguas abajo en el ecosistema (por ejemplo, [Midas Chile](#ref-desc-midas)). Es otro actor y está fuera del software; e-cycle solo registra la entrega.
@@ -322,7 +322,7 @@ Los referentes de diseño no vienen del reciclaje, sino de productos que ya reso
 
 ## 5.3.2 El sistema completo: e-cycle como paquete {#s5-3-2}
 
-e-cycle no es solo la app del ciudadano: es un paquete de tres capas que comparten un mismo registro por aparato. La capa ciudadana existe y se probó con usuarios; las capas del operador están diseñadas en Figma; el backend que las uniría no existe. Esta sección muestra cómo funcionaría el sistema completo para que el alcance de la propuesta se vea entero, sin presentarlo como construido ni validado. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
+e-cycle no es solo la app del ciudadano: es un paquete de tres capas que comparten un mismo registro por aparato. La capa ciudadana existe y se probó con usuarios; las capas del operador están diseñadas en Figma; y un backend de prueba ya implementa el registro que las uniría, con los pasos del operador simulados. Esta sección muestra cómo funcionaría el sistema completo para que el alcance de la propuesta se vea entero, sin presentarlo como construido ni validado. <span class="chip c-pro">Proyección · tesis B2B no validada</span>
 
 ### Gestión y Conductor, pantalla por pantalla
 
@@ -337,6 +337,10 @@ Los tres clientes hablarían con una sola API. Cada vez que algo le pasa a un ap
 <!--SYSARQ-->
 
 **Stack sugerido.** <span class="chip c-sup">Propuesto · no implementado</span> Mantener TypeScript en todo el sistema, que es el lenguaje de la capa ciudadana; una base de datos relacional (PostgreSQL) con una tabla de eventos; almacenamiento de archivos para fotos y certificados; y un proveedor de SMS para el código de acceso. Gestión y Conductor reutilizarían el sistema de diseño de la capa ciudadana. Es una opción razonable para un equipo pequeño, no una decisión técnica validada.
+
+**Backend de prueba.** <span class="chip c-ver">Existe hoy · prueba técnica</span> En diciembre de 2026 se construyó una versión mínima de esta arquitectura en Supabase (PostgreSQL administrado), para comprobar que el principio funciona y no solo se dibuja. Tiene el catálogo (las cuatro categorías del punto con su destino y su dato educativo, los 11 puntos reales del prototipo y lo que acepta cada uno), las declaraciones con un código de seguimiento, las solicitudes de retiro con la carga del sector, los lotes, las recepciones y una tabla de eventos que **solo se agrega**: una regla de la base de datos impide editar o borrar un evento. Cada promesa queda en un lugar concreto: *clasificar* es la regla que rechaza lo que el punto no recibe y la segunda clasificación en recepción; *trazar* es la tabla de eventos y la consulta que arma la historia de un código; *educar* es el destino y el dato que la entrega devuelve al terminar. Los pasos 1 y 2 se registran de verdad desde la capa ciudadana; los pasos 3 a 7 no tienen quien los ejecute, así que una función los **simula** y marca cada evento simulado. La [consola de trazabilidad](https://e-cycle-tau.vercel.app/trazabilidad.html) permite entregar un aparato y seguir su recorrido. <span class="chip c-pro">Pasos 3 a 7 simulados</span>
+
+Lo que este backend no demuestra: no ha tenido usuarios reales, no envía SMS (usa un identificador anónimo del navegador), no está conectado a ningún operador y el reporte suma kilos de pasos simulados. Comprueba que el modelo de datos y la trazabilidad por eventos funcionan, no que alguien los use o los pague.
 
 ### Qué queda registrado en cada paso
 
@@ -356,13 +360,13 @@ El software no transporta nada: ordena la información para que el operador deci
 
 ### Límites y qué falta validar
 
-- **Alcance del prototipo.** No hay backend, ni base de datos, ni conexión con un operador; la arquitectura y el modelo de datos de esta sección son una propuesta de diseño, no algo construido. El código SMS, la cuenta, los premios, los comercios y la carga del sector son de ejemplo, y el QR del punto es simulado. Lo evaluado con usuarios fue la capa ciudadana, en dos ciclos ([5.8](#s5-8)).
+- **Alcance del prototipo.** Hay un backend de prueba que registra los pasos 1 y 2 y simula el resto, pero no hay conexión con un operador ni datos de uso real; Gestión y Conductor siguen siendo diseño. El código SMS, la cuenta, los premios, los comercios y la carga del sector son de ejemplo, y el QR del punto es simulado. Lo evaluado con usuarios fue la capa ciudadana, en dos ciclos ([5.8](#s5-8)).
 - **Clasificación.** Solo existe la categoría declarada por la persona, que puede equivocarse. La clasificación asistida con IA es una hipótesis: faltaría definir qué modelo, con qué datos, con qué exactitud y qué ocurre cuando el modelo duda.
 - **Operador.** No hubo conversación con Pañiwe ni con otro operador; el contacto obtenido por la Municipalidad el 17/11[^muni] no tuvo respuesta. Falta saber cómo agrupa hoy sus retiros, qué registra, si querría cambiar su forma de operar y si pagaría.
 - **Pagador.** El modelo híbrido (operador que usa y sistema de gestión o productor que pagaría) no se ha probado con ninguno de los dos. Los precios y la forma de cobro son hipótesis sin cifra.
 - **Trazabilidad real.** El seguimiento hasta el valorizador y el reporte REP dependen de que el operador registre, y de acuerdos con el valorizador y el sistema de gestión que hoy no existen.
 - **Datos personales.** Un registro por aparato asociado a una persona exige definir qué se guarda, por cuánto tiempo y con qué consentimiento; no está resuelto en el prototipo.
-- **Backend.** El stack sugerido no se ha contrastado con un desarrollador de backend ni con la operación real; el volumen de datos, el costo de operación y quién lo mantendría están por estimar.
+- **Backend.** El backend de prueba corre en el plan gratuito de Supabase, sin autenticación real ni almacenamiento de fotos. No se ha contrastado con un desarrollador de backend ni con la operación real; el volumen de datos, el costo de operación y quién lo mantendría están por estimar.
 
 ## 5.4 Escalabilidad y sostenibilidad {#s5-4}
 
@@ -577,7 +581,7 @@ Registro de las instancias con personas reales que respaldan el capítulo 5. Los
 | Herramienta | Para qué se usó | Qué no hizo |
 |---|---|---|
 | Claude (Anthropic) | Ordenar contenido, verificar fuentes y cifras, configurar el test en Maze, organizar sus resultados, diagramar láminas y esta memoria | No tomó decisiones de diseño, no generó datos de terreno ni de testeo |
-| Claude Code | Programar el MVP en Vercel a partir del diseño en Figma | No definió flujos ni arquitectura de información |
+| Claude Code | Programar el MVP en Vercel a partir del diseño en Figma, y el backend de prueba en Supabase y su consola a partir del modelo de datos de 5.3.2 | No definió flujos ni arquitectura de información |
 | Figma y Maze | Diseño del prototipo y test no moderado | — |
 
 Las decisiones, los datos de terreno y testeo, y la autoría del proyecto son de Amaro Latoja. El uso de IA respeta el límite declarado por cada ramo.
