@@ -72,7 +72,7 @@
 <path class="ar" d="M456 373H480"/><path class="ah" d="M488 373l-9-5v10z"/>
 
 <!-- leyenda -->
-<rect class="ex" x="24" y="476" width="22" height="14" rx="3"/><text class="s" x="54" y="488">Existe hoy (prototipo ciudadano, sin backend)</text>
+<rect class="ex" x="24" y="476" width="22" height="14" rx="3"/><text class="s" x="54" y="488">Existe hoy (prototipo ciudadano y backend de prueba)</text>
 <rect class="pr" x="344" y="476" width="22" height="14" rx="3"/><text class="s" x="374" y="488">Propuesto, no implementado</text>
 <rect class="pj" x="586" y="476" width="22" height="14" rx="3"/><text class="s" x="616" y="488">Proyección o hipótesis, sin validar</text>
 <rect class="out" x="24" y="508" width="22" height="14" rx="3"/><text class="s" x="54" y="520">Actor externo a e-cycle</text>

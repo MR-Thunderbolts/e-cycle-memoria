@@ -131,10 +131,10 @@ IT = [
  (1,'Retiro sin aviso','No se sabía cuándo el retiro estaba listo','Focus group + experto','Peso siempre visible, kilos que faltan y botón activo solo al llegar a 5 kg','91,7 %','completó el retiro · claridad 4,2 / 5','Aplicado','c-ver'),
  (1,'Dónde canjear','No se encontraba dónde canjear','Focus group + experto','Filtro «Con beneficios» y botón «Ver dónde canjear en el mapa»','75 %','claridad 3,5 / 5: sigue siendo débil','Aplicado','c-sup'),
  (1,'Dirección','Reescribir la dirección en cada retiro','Experto','Direcciones guardadas en la cuenta','','Sin medición propia','Aplicado','c-ver'),
- (1,'Qué recibe cada punto','No se percibía qué recibe cada punto','Focus group','Sin cambio: la ficha y la lista ya existían','','No medido','Ciclo 3','c-pro'),
- (2,'Fricción en el retiro','El retiro se completa con fricción','Maze · 40,1 % de clics fallidos','Ubicar los toques fallidos en los mapas de calor y corregir ese control','','Para la entrega final','Pendiente','c-pro'),
- (2,'Canje débil','El canje sigue siendo débil','Maze · 25 % de abandono','Acortar el camino al canje desde el inicio','','Para la entrega final','Pendiente','c-pro'),
- (2,'Estado del aparato','Se espera saber qué pasó con el aparato','Maze · 6 de 10 respuestas','Pantalla de estado del aparato (solo diseño)','','Para la entrega final','Pendiente','c-pro'),
+ (1,'Qué recibe cada punto','No se percibía qué recibe cada punto','Focus group','Sin cambio: la ficha y la lista ya existían','','No medido','Próxima iteración','c-pro'),
+ (2,'Fricción en el retiro','El retiro se completa con fricción','Maze · 40,1 % de clics fallidos','Ubicar los toques fallidos en los mapas de calor y corregir ese control','','No corregido en esta entrega','Próxima iteración','c-pro'),
+ (2,'Canje débil','El canje sigue siendo débil','Maze · 25 % de abandono','Acortar el camino al canje desde el inicio','','No corregido en esta entrega','Próxima iteración','c-pro'),
+ (2,'Estado del aparato','Se espera saber qué pasó con el aparato','Maze · 6 de 10 respuestas','Pantalla de estado del aparato (solo diseño)','','El backend de prueba registra cada entrega con un código; la pantalla de estado no está en la app','Parcial','c-sup'),
  (2,'Cajón tapa el mapa','El cajón de la lista tapa el mapa y esconde los filtros','Referente Google Maps · decisión del autor (25/11)','Filtros bajo el buscador; sin cajón: los puntos cercanos se ven al abrir el buscador y el detalle al tocar un punto','','Aplicado en Figma, sin medir','Aplicado','c-ver'),
  (2,'Uso poco frecuente','Uso poco frecuente','Maze · 10 de 12','Se mantiene la web app sin tienda de apps','','Decisión confirmada','Confirmado','c-ver'),
  (2,'Misiones y ligas','Piden misiones y ligas','Maze · 1 de 12','No se aplica: la gamificación se eliminó a propósito','','Descartado con fundamento','Descartado','c-int'),
@@ -184,7 +184,7 @@ D['FODA'] = '''<figure class="foda2">
 <span class="ax ax-t">Interno</span><span class="ax ax-r">Externo</span><span class="ax ax-l">A favor</span><span class="ax ax-b">En contra</span>
 <div class="q f"><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
 <div class="q o"><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal de entrega directa y puntos verdes casi vacío (313 de 5.677 t, proxy)</li><li>La Municipalidad abre un puente local</li></ul></div>
-<div class="q d"><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, sin backend</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil</li></ul></div>
+<div class="q d"><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, con un backend solo de prueba</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil</li></ul></div>
 <div class="q a"><h4>Amenazas</h4><ul><li>El canal formal es casi todo convenio con empresas (94 %)</li><li>Reciclapp ya opera retiros en B2C (campañas)</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
 <figcaption class="cap">Fig. DG.1 · FODA del proyecto a noviembre de 2026.</figcaption></figure>'''
 
@@ -228,7 +228,7 @@ D['PROTO'] = '''
     <span class="eyebrow">Pruébalo aquí</span>
     <h4>El producto, funcionando</h4>
     <p>El MVP en Vercel es la versión de mayor fidelidad, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o cambia a la pestaña de Figma para ver el prototipo que se testeó en Maze.</p>
-    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <p class="cap">Con un backend de prueba que registra entregas y retiros; sin datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
     <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
 </div>
