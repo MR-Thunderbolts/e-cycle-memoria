@@ -37,7 +37,7 @@ D['PREPIVOT'] = f'''<figure class="pp">
   </div>
  </li>
 </ol>
-<figcaption class="cap">Fig. 5.6b · La versión pre pivote, del boceto al prototipo. Bocetos y wireframes: Figma «E-cycle» (carpeta Archivo), página «Wire frames»; archivo creado el 10/09/2025. Prototipo: capturas del autor del código previo al 13/10/2026, cuando se eliminó la gamificación. «Copec» era un comercio de ejemplo, sin acuerdo.</figcaption>
+<figcaption class="cap">Fig. 5.6b · La versión pre pivote, del boceto al prototipo. Bocetos y wireframes hechos por el autor, sin IA: Figma «E-cycle» (carpeta Archivo), página «Wire frames»; archivo creado el 10/09/2025. Prototipo: capturas del autor del código previo al 13/10/2026, cuando se eliminó la gamificación. «Copec» era un comercio de ejemplo, sin acuerdo.</figcaption>
 </figure>'''
 
 pairs = [
