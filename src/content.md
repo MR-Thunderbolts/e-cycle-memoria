@@ -6,7 +6,7 @@ En Chile, los residuos electrónicos de los hogares casi no llegan al circuito f
 
 e-cycle es una plataforma web que conecta a los hogares con los operadores que recolectan y valorizan residuos de aparatos eléctricos y electrónicos (RAEE). Su promesa combina clasificación, trazabilidad y educación. El proyecto se desarrolló con el Doble Diamante y un enfoque sistémico.
 
-Hoy existe un MVP de la capa ciudadana publicado en Vercel: es solo frontend, muestra 11 puntos reales de recolección en cinco comunas del sur de la Región Metropolitana y mantiene de ejemplo solo los comercios del canje. Se evaluó con usuarios en dos ciclos —un focus group presencial con cerca de 15 estudiantes de INACAP y un test no moderado en Maze con 12 personas— y con una revisión experta de diseño de producto. Las capas de Gestión y Conductor existen como diseño en Figma y quedan como proyección: no hubo conversación con un operador, por lo que la tesis B2B se declara no validada.
+Hoy existe un MVP de la capa ciudadana publicado en Vercel, con un backend de prueba que registra entregas y retiros (los pasos del operador se simulan); muestra 11 puntos reales de recolección en cinco comunas del sur de la Región Metropolitana y mantiene de ejemplo solo los comercios del canje. Se evaluó con usuarios en dos ciclos —un focus group presencial con cerca de 15 estudiantes de INACAP y un test no moderado en Maze con 12 personas— y con una revisión experta de diseño de producto. Las capas de Gestión y Conductor existen como diseño en Figma y quedan como proyección: no hubo conversación con un operador, por lo que la tesis B2B se declara no validada.
 
 <div class="stats">
   <div class="stat"><b>5,5 %</b><span>de lo recolectado en 2017 llegó por entrega directa y puntos verdes (proxy, no solo hogares)</span><small><a href="#ref-mma2">MMA, FCh y E2BIZ, 2019</a></small></div>
@@ -18,7 +18,7 @@ Hoy existe un MVP de la capa ciudadana publicado en Vercel: es solo frontend, mu
 
 ## Abstract {#abstract}
 
-In Chile, household e-waste rarely reaches the formal system. In 2017, only 5.5% of the e-waste collected (313 of 5,677 tonnes) came through direct drop-off channels and green points, while 94% came from agreements with companies; households account for part of that 5.5%. Just 3.4% of the e-waste generated was formally treated (MMA, Fundación Chile & E2BIZ, 2019). In addition, 94% of the population reports knowing little or nothing about Chile's Extended Producer Responsibility law (IPP UNAB, 2024). e-cycle is a web platform that connects households with the operators that collect and recover waste electrical and electronic equipment (WEEE), built around classification, traceability and education. The citizen layer exists as a frontend-only MVP with sample data, tested with users in two cycles (an in-person focus group with about 15 students and an unmoderated Maze study with 12 participants) and reviewed by a senior product designer. The Management and Driver layers remain Figma designs; with no operator conversation, the B2B thesis is declared unvalidated.
+In Chile, household e-waste rarely reaches the formal system. In 2017, only 5.5% of the e-waste collected (313 of 5,677 tonnes) came through direct drop-off channels and green points, while 94% came from agreements with companies; households account for part of that 5.5%. Just 3.4% of the e-waste generated was formally treated (MMA, Fundación Chile & E2BIZ, 2019). In addition, 94% of the population reports knowing little or nothing about Chile's Extended Producer Responsibility law (IPP UNAB, 2024). e-cycle is a web platform that connects households with the operators that collect and recover waste electrical and electronic equipment (WEEE), built around classification, traceability and education. The citizen layer exists as a published MVP web app with a test backend that records drop-offs and pick-up requests (operator steps are simulated), tested with users in two cycles (an in-person focus group with about 15 students and an unmoderated Maze study with 12 participants) and reviewed by a senior product designer. The Management and Driver layers remain Figma designs; with no operator conversation, the B2B thesis is declared unvalidated.
 
 ## Introducción {#introduccion}
 
@@ -100,7 +100,15 @@ La [Ley 20.920](#ref-ley) obliga a los productores de productos prioritarios, en
 
 **Posición del proyecto.** e-cycle es un "sistema operativo de operadores": software de gestión y trazabilidad, configurado para un operador piloto, que además le facilita organizar su logística de retiro (la flota es del operador). La ventana 2026–2028 permite madurar el producto antes de que el cumplimiento del canal doméstico sea exigible. Según la Municipalidad de La Florida, Pañiwe participa en la mesa de trabajo del decreto y el orden entre actores llegará con el DS 22, porque hoy "no hay incentivo".[^muni] <span class="chip c-int">Según la entrevistada</span>
 
-<p class="todo">Pendiente: tabla de metas por categoría desde el texto oficial del DS 22.</p>
+**Metas por categoría.** El DS 22 agrupa los AEE en tres categorías (aparatos de intercambio de temperatura, paneles fotovoltaicos y otros AEE) y deja las pilas como una categoría aparte (art. 4). Cada porcentaje es de recolección y valorización en conjunto y se calcula sobre el promedio de toneladas puestas en el mercado en los tres años anteriores; en los paneles, sobre la generación estimada de residuos (arts. 21 a 26, [DS 22](#ref-ds22)).
+
+| Meta de recolección y valorización | Año 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 y más |
+|---|---|---|---|---|---|---|---|---|---|---|
+| General: pilas y AEE, salvo paneles (art. 21) | 3 % | 5 % | 8 % | 12 % | 16 % | 20 % | 24 % | 30 % | 37 % | 45 % |
+| Intercambio de temperatura, adicional (art. 23) | — | — | 6 % | 9 % | 13 % | 17 % | 21 % | 25 % | 30 % | 30 % |
+| Paneles fotovoltaicos (art. 25) | — | — | 10 % | 14 % | 18 % | 22 % | 28 % | 34 % | 42 % | 50 % |
+
+Lo que declara la capa ciudadana (celulares, notebooks, cables y baterías) cae en «otros AEE» y pilas, que solo tienen la meta general. <span class="chip c-int">Lectura del autor</span>
 
 ## 2.2 Ecosistema y mapa de actores {#s2-2}
 

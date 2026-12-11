@@ -91,7 +91,7 @@ D['FODA'] = '''<figure class="swot">
     <span class="sw-c"></span><span class="sw-hd">Favorable</span><span class="sw-hd">Desfavorable</span>
     <span class="sw-rh">Origen interno</span>
     <div class="sw f"><b class="L">F</b><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
-    <div class="sw d"><b class="L">D</b><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, sin backend</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil (75 %)</li></ul></div>
+    <div class="sw d"><b class="L">D</b><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, con un backend solo de prueba</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil (75 %)</li></ul></div>
     <span class="sw-rh">Origen externo</span>
     <div class="sw o"><b class="L">O</b><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal de entrega directa y puntos verdes casi vacío (313 de 5.677 t, proxy)</li><li>La Municipalidad abre un puente local</li></ul></div>
     <div class="sw a"><b class="L">A</b><h4>Amenazas</h4><ul><li>El canal formal es casi todo convenio con empresas (94 %)</li><li>Reciclapp ya opera retiros en B2C (campañas)</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
