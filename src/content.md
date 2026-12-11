@@ -397,7 +397,7 @@ El software no transporta nada: ordena la información para que el operador deci
 
 <!--PREPIVOT-->
 
-**Versión previa (descartada con el pivote de septiembre de 2026).** Apostaba por la gamificación: niveles, multiplicadores, misiones e insignias. El código se reemplazó el 13/10/2026. Para entonces ya existía parte del sistema de diseño, y eso hizo difícil seguir iterando directamente en código y en Figma. En la evaluación 2 de Diseño de Experiencia la recompensa del escaneo no se entendía; se simplificó a un beneficio directo y un dato educativo. En Maze, 1 de 12 pidió misiones y ligas: no se aplica, con fundamento.
+**Versión previa (descartada con el pivote de septiembre de 2026).** Apostaba por la gamificación: niveles, multiplicadores, misiones e insignias. El código se reemplazó el 13/10/2026. Para entonces ya existía parte del sistema de diseño, y eso hizo fácil seguir iterando directamente en código y en Figma. En la evaluación 2 de Diseño de Experiencia la recompensa del escaneo no se entendía; se simplificó a un beneficio directo y un dato educativo. En Maze, 1 de 12 pidió misiones y ligas: no se aplica, con fundamento.
 
 **Sistema visual compartido.** Un paso, una decisión: cada pantalla pide una sola decisión con su dato clave a la vista. Plus Jakarta Sans e íconos Material Symbols Rounded; modos claro, oscuro y alto contraste; áreas táctiles de 44 × 44.
 
