@@ -30,8 +30,10 @@
 .opp{position:relative;overflow:hidden;isolation:isolate}
 .opp>.lpopp{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 90% 110% at 100% 100%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 90% 110% at 100% 100%,#000 25%,transparent 75%)}
 /* cierre de Conclusiones */
-.lpclose{position:relative;margin:40px 0 8px;height:300px;border-radius:12px;background:#121212;overflow:hidden}
+.lpclose{position:relative;min-height:max(520px,80vh);background:var(--bg);color:#E2E2E2;overflow:hidden;display:flex;align-items:center;padding:0 clamp(24px,6vw,88px);margin-bottom:72px}
+@media(max-width:700px){.lpclose{align-items:flex-end;padding-bottom:56px}}
 .lpclose .lpc-cv{position:absolute;inset:0}
 .lpc-cv canvas.lpx,.lpopp canvas.lpx{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lpclose .lpc-t{position:absolute;left:20px;bottom:16px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:#9AA3A0}
+.lpclose .op-in{position:relative;z-index:1}
+.lpclose .lpc-t{display:block;margin-top:18px;font-size:clamp(28px,3.4vw,42px);line-height:1.1;font-weight:700;color:#F4F4F2;letter-spacing:-.02em}
 @media print{.chip.lp-q::before{--lpn:initial}.c-ver::before{--lpn:3!important}.c-dec::before,.c-int::before{--lpn:2!important}.c-sup::before{--lpn:1!important}.c-pro::before{--lpn:0!important}.lpclose,.lpopp{display:none!important}.lpw.lp-q .w5{fill:#19B99A}.lpw.lp-q .w3{fill:#8FD9C6}.lpw.lp-q .wg{stroke:#19B99A}}
