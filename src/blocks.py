@@ -51,7 +51,7 @@ BLOCKS['PROTO'] = '''
     <h4>El MVP, funcionando</h4>
     <p>Es la versión de mayor fidelidad del producto, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o ábrelo en tu celular.</p>
     <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
-    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <p class="cap">Con un backend de prueba que registra entregas y retiros; sin datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
     <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
 </div>
