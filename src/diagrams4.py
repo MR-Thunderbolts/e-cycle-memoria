@@ -94,13 +94,53 @@ steps = [
     ('6', 'Entregado al valorizador', 'Gestión y valorizador', 'Destino, fecha y certificado', 'pro', ''),
     ('7', 'Reportado', 'Gestión → sistema de gestión', 'Kilos por categoría para la meta', 'pro', ''),
 ]
-st_html = ''
-for n, t, who, data, k, note in steps:
-    st_html += (f'<li class="tr-{k}"><span class="tr-n">{n}</span><b>{t}</b><span class="tr-who">{who}</span>'
-                f'<small>{data}</small>' + (f'<small class="tr-note">{note}</small>' if note else '') + f'{CHIP[k]}</li>')
-D['TRACE'] = f'''<figure class="trace7">
-<ol>{st_html}</ol>
-<figcaption class="cap">Fig. 5.3d · Qué queda registrado en cada paso y quién lo registra. Hoy los pasos 1 y 2 quedan registrados en el backend de prueba; del 3 al 7 no hay operador que los registre y solo se simulan en la consola de trazabilidad.</figcaption>
+# Carriles por actor (12/12/2026): el aparato baja por los carriles de quien lo registra.
+import html as _h
+LANES = ['Ciudadano', 'Conductor', 'Gestión', 'Valorizador', 'Sistema de gestión']
+LANE_OF = [0, 0, 1, 2, 2, 3, 4]
+_W, _LW, _LH, _TOP, _CS = 1000, 130, 92, 34, 9
+_CW = (_W - _LW) / 7
+def _cx(i): return _LW + _CW * i + _CW / 2
+def _ly(l): return _TOP + _LH * l + 26
+def _seg(x0, y0, x1, y1):
+    dist = abs(x1 - x0) + abs(y1 - y0); n = max(1, int(dist // (_CS + 3))); pts = []
+    for q in range(n + 1):
+        d = q / n * dist
+        if d <= abs(x1 - x0): pts.append((x0 + (1 if x1 > x0 else -1) * d, y0))
+        else: pts.append((x1, y0 + (1 if y1 > y0 else -1) * (d - abs(x1 - x0))))
+    return pts
+def _wrap(t, w=20):
+    out, ln = [], ''
+    for word in t.split():
+        if ln and len(ln + ' ' + word) > w: out.append(ln); ln = word
+        else: ln = (ln + ' ' + word).strip()
+    return out + [ln]
+sv = [f'<svg viewBox="0 0 {_W} {_TOP + _LH * 5 + 6}" class="trl-svg" role="img" aria-label="Recorrido de un aparato por quien lo registra: siete pasos en cinco carriles">']
+for i in range(7): sv.append(f'<text x="{_cx(i):.0f}" y="18" class="trl-col">PASO {i + 1}</text>')
+for j, L in enumerate(LANES):
+    y = _TOP + _LH * j
+    sv.append(f'<rect x="0" y="{y}" width="{_W}" height="{_LH}" class="trl-lane{" alt" if j % 2 else ""}"/><text x="14" y="{y + 30}" class="trl-lab">{L}</text>')
+for i, (n, t, who, data, k, note) in enumerate(steps):
+    x, y = _cx(i), _ly(LANE_OF[i])
+    g = [f'<g class="trs {k}">']
+    for r in range(3):
+        for c in range(3):
+            g.append(f'<rect x="{x - 14 + c * 10:.1f}" y="{y - 14 + r * 10:.1f}" width="8" height="8" rx="2" class="trl-node"/>')
+    g.append(f'<text x="{x - 22:.0f}" y="{y - 12}" class="trl-n" text-anchor="end">{n}</text>')
+    g.append(f'<text x="{x:.0f}" y="{y + 30}" class="trl-t" text-anchor="middle">{_h.escape(t)}</text>')
+    for q, ln in enumerate(_wrap(data)[:3]):
+        g.append(f'<text x="{x:.0f}" y="{y + 44 + q * 12}" class="trl-d" text-anchor="middle">{_h.escape(ln)}</text>')
+    if i < 6:
+        x1, y1 = _cx(i + 1), _ly(LANE_OF[i + 1]); kk = 'ver' if steps[i + 1][4] == 'ver' else 'pro'
+        pts = _seg(x + 19, y, x1 - 19, y1) if y == y1 else _seg(x + 19, y, x1, y)+_seg(x1, y, x1, y1 - 19)[1:]
+        for px, py in pts:
+            g.append(f'<rect x="{px - _CS / 2:.1f}" y="{py - _CS / 2:.1f}" width="{_CS}" height="{_CS}" rx="2" class="trl-c {kk}"/>')
+    g.append('</g>'); sv.append(''.join(g))
+sv.append('</svg>')
+D['TRACE'] = f'''<figure class="trace7 trlanes">
+{''.join(sv)}
+<div class="trl-leg"><span class="lg ver"></span>Registrado hoy (backend de prueba) <span class="lg pro"></span>Proyección: sin operador, solo simulado en la consola</div>
+<figcaption class="cap">Fig. 5.3d · Recorrido de un aparato según quién lo registra. Hoy solo el tramo del ciudadano (pasos 1 y 2) queda registrado en el backend de prueba; del 3 al 7 no hay operador que los registre y solo se simulan en la consola de trazabilidad.</figcaption>
 </figure>'''
 
 # ---------- Modelo de datos ----------

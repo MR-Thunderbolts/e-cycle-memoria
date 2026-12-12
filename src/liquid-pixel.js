@@ -2,13 +2,13 @@
    Motor portado del estándar (marca/liquid-pixel-estandar.html). */
 {
 /* ===== Liquid Pixel sobre la Memoria: portada, aperturas, sellos de figura y coreografía de diagramas ===== */
-const C=['#161e1c','#093029','#004D40','#0c8b6f','#19B99A','#1DE9B6'],AQ='#A6F8F2';
+const C=['#161e1c','#093029','#004D40','#0c8b6f','#19B99A','#1DE9B6'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const hsh=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-const hex2=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));const PALX=[...C,AQ].map(hex2);const CC={};
+const hex2=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));const PALX=[...C,C[5]].map(hex2);const CC={};
 function mixc(l){l=clamp(l,0,6);const lo=Math.min(5,Math.floor(l)),t=Math.round((l-lo)*12)/12,key=lo*13+t*12;if(CC[key])return CC[key];const a=PALX[lo],b=PALX[lo+1];return CC[key]=`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*t)).join(',')})`}
 const BOX={campo:[0,0,1,1,0,-1],tira:[0,0,1,1,1,0]};
 function Sim(fmt,n){
@@ -129,15 +129,14 @@ View.prototype.frame=function(dt){if(!this.size())return;this.t+=dt;const st=thi
     /* energía que recorre la grilla: una onda diagonal lenta que hace respirar el tamaño de cada celda */
     const e=(this.Q?1-this.Q[r*cols+c]:1)*EW*(.5+.5*Math.sin(c*.42+r*.27-T*1.1+Math.sin(T*.23+r*.15)*1.6));
     const lv=Math.min(l,5)/5,f=.4+.22*e+.38*Math.min(1,lv*1.25),s=cell*.9*Math.min(1,f);
-    x.fillStyle=l<.05?mixc(e*.55):mixc(Math.max(l,e*.55));x.beginPath();x.roundRect(c*cell+(cell-s)/2,r*cell+(cell-s)/2,s,s,s*.22);x.fill()}
-  if(this.o.loose){const p=this.o.loose;x.fillStyle=AQ;const s=cell*.88;x.beginPath();x.roundRect(Math.floor(cols*p[0])*cell+(cell-s)/2,Math.floor(rows*p[1])*cell+(cell-s)/2,s,s,s*.3);x.fill()}};
+    x.fillStyle=l<.05?mixc(e*.55):mixc(Math.max(l,e*.55));x.beginPath();x.roundRect(c*cell+(cell-s)/2,r*cell+(cell-s)/2,s,s,s*.22);x.fill()}};
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=VIEWS.find(v=>v.host===e.target);if(v){v.vis=e.isIntersecting;if(v.vis&&RM)v.frame(0)}}),{rootMargin:'100px'});
 
 /* --- portada: el fondo pasa solo de reposo a clasificando, a trazando y vuelve a reposo --- */
 const cover=document.querySelector('.cover');
 if(cover){const host=document.createElement('div');host.className='lpcov';cover.prepend(host);
   const SEQ=[['reposo',10],['clasificando',10],['trazando',10]],TOT=30;
-  const v=new View(host,{fmt:'campo',n:9,fx:.74,cell:()=>LPCELL(),loose:[.93,.1],state:t=>{let m=t%TOT;for(const s of SEQ){if(m<s[1])return s[0];m-=s[1]}return 'reposo'}});
+  const v=new View(host,{fmt:'campo',n:9,fx:.74,cell:()=>LPCELL(),state:t=>{let m=t%TOT;for(const s of SEQ){if(m<s[1])return s[0];m-=s[1]}return 'reposo'}});
   cover.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();v.sim.ptr={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}});cover.addEventListener('pointerleave',()=>v.sim.ptr=null)}
 
 /* --- aperturas: cada capítulo tiene su movimiento --- */
@@ -149,7 +148,7 @@ const FIGMAP=[
  ['figure.why','trazando','ol>li'],['figure.gapbar','educando','.gb-bar'],['div.stats','clasificando','.stat'],['figure.diamond2','trazando','svg g.half, svg g.pin, .dd2>*'],
  ['figure.tline','trazando','ol>li'],['figure.actors','clasificando','g.an, g.core'],['figure.swot','clasificando','.sw'],['figure.niner','trazando','li.n9-r'],
  ['div.refpairs','reposo','article.rpair'],['aside.b2b','reposo',':scope>*'],['figure.flowsol:not(.payflow)','trazando','svg'],['div.screens','reposo','figure.shot'],
- ['figure.sysarq','trazando',':scope>div, :scope>ul'],['figure.trace7','trazando','ol>li'],['figure.dmodel','clasificando','ul>li'],['figure.uflow','trazando','svg g.n, svg path.ed'],
+ ['figure.sysarq','trazando',':scope>div, :scope>ul'],['figure.trace7','trazando','svg g.trs'],['figure.dmodel','clasificando','ul>li'],['figure.uflow','trazando','svg g.n, svg path.ed'],
  ['figure.navmap','trazando','.nm-root, .nm-bus, .nm-cols>*, .nm-acc'],['div.cycles','reposo','.cycle'],['div.dark-block','clasificando','.kpis>*, .rank>*, .split>*'],['figure.ix','trazando','.ix-seg'],
  ['figure.payflow','trazando','svg'],['figure.bmc2','clasificando','.bc'],['figure.gantt','trazando','.gt-row'],['div.ax-grid','reposo','.ax-card']];
 const NAME={reposo:'Reposo',clasificando:'Clasificando',trazando:'Trazando',educando:'Educando'};
