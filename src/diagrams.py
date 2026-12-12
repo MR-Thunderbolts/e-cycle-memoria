@@ -113,14 +113,14 @@ fl += node(*P['a'],"Aparato\nen desuso","n start")+node(*P['b'],"Explorar\nmapa 
 fl += node(*P['d'],"Escanear QR\ny declarar")+node(*P['e'],"Pedir retiro\nqué · dónde · cuándo")+node(*P['f'],"Camión del sector\nal llegar al peso","n sup")
 fl += node(*P['g'],"Suma puntos\n+ dato educativo")+node(*P['h'],"Canjea en\nun comercio")+node(*P['i'],"¿Qué pasó con\nmi aparato?","n proj")
 fl += '</svg>'
-D['USERFLOW'] = f'''<figure class="uflow dark-fig">{fl}
-<div class="legend"><span><i style="background:#19B99A"></i>En el MVP</span><span><i class="dash-o"></i>Supuesto: lo opera el gestor</span><span><i class="dash-g"></i>Proyección · ciclo 3</span></div>
-<figcaption class="cap">Fig. 5.1 · Flujo del ciudadano en el MVP publicado. La cuenta se crea al final, con teléfono y SMS.</figcaption></figure>
+D['USERFLOW'] = f'''<figure class="uflow dark-fig"><div class="scrollx">{fl}</div>
+<div class="legend"><span><i style="background:#19B99A"></i>En el MVP</span><span><i class="dash-o"></i>Propuesta: lo ejecutaría el operador</span><span><i class="dash-g"></i>Proyección: hoy solo en la consola de trazabilidad</span></div>
+<figcaption class="cap">Fig. 5.1 · Flujo del ciudadano en el MVP publicado. La entrega en el punto y la solicitud de retiro quedan registradas en el backend de prueba con un código de seguimiento. La cuenta se crea al final, con teléfono y SMS.</figcaption></figure>
 <figure class="layers">
-  <div class="ly on"><span class="eyebrow">Capa 1</span><b>Ciudadano</b><span>Explorar · Retiro · Escanear · Beneficios</span><em class="chip c-ver">Con código · Vercel</em></div>
+  <div class="ly on"><span class="eyebrow">Capa 1</span><b>Ciudadano</b><span>Explorar · Retiro · Escanear · Beneficios</span><em class="chip c-ver">Código · backend de prueba</em></div>
   <div class="ly"><span class="eyebrow">Capa 2</span><b>Gestión (B2B)</b><span>Rutas, segunda clasificación y reportes REP</span><em class="chip c-pro">Solo en Figma</em></div>
   <div class="ly"><span class="eyebrow">Capa 3</span><b>Conductor</b><span>Retiro colectivo por sector</span><em class="chip c-pro">Solo en Figma</em></div>
-  <figcaption class="cap">Fig. 5.2 · Tres capas del sistema. Solo la ciudadana está construida.</figcaption>
+  <figcaption class="cap">Fig. 5.2 · Tres capas del sistema. Solo la ciudadana está construida, con un backend de prueba que registra entregas y retiros.</figcaption>
 </figure>'''
 
 # ---------- 5.8 Iteración entre ciclos ----------
@@ -140,14 +140,14 @@ IT = [
  (2,'Misiones y ligas','Piden misiones y ligas','Maze · 1 de 12','No se aplica: la gamificación se eliminó a propósito','','Descartado con fundamento','Descartado','c-int'),
 ]
 IT_DOT={'c-ver':'#19B99A','c-sup':'#F29B38','c-pro':'#9AA3A0','c-int':'#004D40'}
-IT_CY={1:('01 → 02','Focus group → Test en Maze · ~15 personas, MVP en Vercel → 12 personas, Figma V2.1'),2:('02 → 03','Test en Maze → Entrega final · 12 personas, Figma V2.1 → ajustes de diciembre')}
+IT_CY={1:('01 → 02','Focus group → Test en Maze · ~15 personas, MVP en Vercel → 12 personas, Figma V2.1'),2:('02 → 03','Test en Maze → Próxima iteración · 12 personas, Figma V2.1 → sin testear')}
 def _res(big,res): return (f'<b class="ix-big">{big}</b><small>{res}</small>' if big else f'<p>{res}</p>')
 def _pills(c): return ''.join(f'<button type="button" class="ix-pill" data-i="{k}" aria-pressed="{"true" if k==0 else "false"}"><i style="background:{IT_DOT[t[8]]}"></i>{t[1]}</button>' for k,t in enumerate(IT) if t[0]==c)
 _web = ('<div class="ix-web" aria-label="Hallazgos por ciclo; usa las flechas izquierda y derecha para recorrerlos">'
  '<div class="ix-tl">'
  f'<div class="ix-seg"><b>01 · Focus group</b><small>12-11 · ~15 personas · MVP en Vercel</small><span class="ix-rail on"></span><div class="ix-pills">{_pills(1)}</div></div>'
  f'<div class="ix-seg"><b>02 · Test en Maze</b><small>12 personas · Figma V2.1</small><span class="ix-rail"></span><div class="ix-pills">{_pills(2)}</div></div>'
- '<div class="ix-seg ghost"><b>03 · Entrega final</b><small>ajustes de diciembre</small><span class="ix-rail"></span><p class="ix-note">Proyección: sin datos todavía.</p></div>'
+ '<div class="ix-seg ghost"><b>03 · Próxima iteración</b><small>sin testear</small><span class="ix-rail"></span><p class="ix-note">Proyección: sin datos todavía.</p></div>'
  '</div>'
  f'<div class="ix-stage"><b class="ix-cy">{IT_CY[1][0]}</b><span class="ix-cyt">{IT_CY[1][1]}</span><span class="ix-hint">Usa ← → para recorrer los {len(IT)} hallazgos</span></div>'
  '<div class="ix-panels" aria-live="polite">' +
@@ -162,7 +162,7 @@ def _rows(c): return ''.join(f'<div class="ix-row"><div><span class="eyebrow">Ha
 _pdf = ('<div class="ix-pdf">'
  f'<div class="ix-vt"><span class="nd"></span><div><b>01 · Focus group</b><small>12-11-2026 · ~15 personas · MVP en Vercel</small><div class="ix-rows">{_rows(1)}</div></div></div>'
  f'<div class="ix-vt"><span class="nd"></span><div><b>02 · Test en Maze</b><small>12 personas · Figma V2.1</small><div class="ix-rows">{_rows(2)}</div></div></div>'
- '<div class="ix-vt end"><span class="nd g"></span><div><b>03 · Entrega final</b><small>ajustes de diciembre · proyección</small></div></div>'
+ '<div class="ix-vt end"><span class="nd g"></span><div><b>03 · Próxima iteración</b><small>sin testear · proyección</small></div></div>'
  '</div>')
 D['ITER'] = f'<figure class="ix" id="ixFig">{_web}{_pdf}<figcaption class="cap">Fig. 5.4 · Cada cambio responde a un hallazgo concreto, y cada hallazgo indica su fuente.</figcaption></figure>'
 
@@ -182,11 +182,11 @@ D['HITOS']=hs
 # ---------- Diagnóstico: FODA en cuadrantes ----------
 D['FODA'] = '''<figure class="foda2">
 <span class="ax ax-t">Interno</span><span class="ax ax-r">Externo</span><span class="ax ax-l">A favor</span><span class="ax ax-b">En contra</span>
-<div class="q f"><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
+<div class="q f"><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Backend de prueba: registra entregas y retiros con un código y un registro de eventos que solo se agrega</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
 <div class="q o"><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal de entrega directa y puntos verdes casi vacío (313 de 5.677 t, proxy)</li><li>La Municipalidad abre un puente local</li></ul></div>
-<div class="q d"><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, con un backend solo de prueba</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil</li></ul></div>
+<div class="q d"><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código; el backend es de prueba, sin usuarios reales y con los pasos del operador simulados</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil</li></ul></div>
 <div class="q a"><h4>Amenazas</h4><ul><li>El canal formal es casi todo convenio con empresas (94 %)</li><li>Reciclapp ya opera retiros en B2C (campañas)</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
-<figcaption class="cap">Fig. DG.1 · FODA del proyecto a noviembre de 2026.</figcaption></figure>'''
+<figcaption class="cap">Fig. DG.1 · FODA del proyecto a diciembre de 2026.</figcaption></figure>'''
 
 # ---------- 5.4 Componente de Retiro (igual a la app) ----------
 D['SIM'] = '''

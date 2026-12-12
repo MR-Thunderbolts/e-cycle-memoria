@@ -39,7 +39,7 @@ methods = [
  ["Entrevista técnica", "Reunión municipal", "Focus group · Maze", "Revisión experta"],
 ]
 cols = ''.join(f'<div class="ph p{i}"><span class="ph-n">{halves[i][1]} · {halves[i][2]}</span><ul>' + ''.join(f'<li>{m}</li>' for m in ms) + '</ul></div>' for i, ms in enumerate(methods))
-D['DIAMOND'] = f'<figure class="diamond2">{svg}<p class="dd2-t">Qué se hizo en cada fase</p><div class="dd2">{cols}</div><figcaption class="cap">Fig. 1.3 · Doble Diamante con enfoque sistémico: los métodos que se usaron en cada fase.</figcaption></figure>'
+D['DIAMOND'] = f'<figure class="diamond2"><div class="scrollx hint dd-sx">{svg}</div><p class="dd2-t">Qué se hizo en cada fase</p><div class="dd2">{cols}</div><figcaption class="cap">Fig. 1.3 · Doble Diamante con enfoque sistémico: los métodos que se usaron en cada fase.</figcaption></figure>'
 
 # ---------- Mapa de actores ----------
 cx, cy = 420, 330
@@ -80,7 +80,7 @@ for lab, ri, ang, st in nodes:
     s += f'<circle cx="{x-w/2+13:.1f}" cy="{y:.1f}" r="4" fill="{col[st]}"/>'
     s += f'<text x="{x-w/2+24:.1f}" y="{y+4.5:.1f}" text-anchor="start" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="600" fill="#E2E2E2">{lab}</text></g>'
 s += '</svg>'
-D['ACTORS'] = f'''<figure class="actors dark-fig">{s}
+D['ACTORS'] = f'''<figure class="actors dark-fig"><div class="scrollx hint ac-sx">{s}</div>
 <div class="legend"><span><i style="background:#1DE9B6"></i>Contacto aplicado</span><span><i style="background:#F29B38"></i>Contactado, sin respuesta</span><span><i style="background:#8E9492"></i>Referencia</span><span><i class="dash-g"></i>Proyección</span></div>
 <div class="allies"><span class="eyebrow">Aliado y consultor</span><p><b>Diego Guajardo</b> · aliado del proyecto · Senior Product Designer, LATAM Airlines · revisión experta del prototipo</p><p><b>Daniel Muñoz</b> · consultor técnico · backend y logística · entrevista técnica (simulada) y sesión presencial</p></div>
 <figcaption class="cap">Fig. 2.2 · Actores por proximidad al aparato en desuso (anillos) y por tipo de rol (sectores). e-cycle opera en el anillo directo, entre el hogar y el operador.</figcaption></figure>'''
@@ -90,13 +90,13 @@ D['FODA'] = '''<figure class="swot">
   <div class="sw-grid">
     <span class="sw-c"></span><span class="sw-hd">Favorable</span><span class="sw-hd">Desfavorable</span>
     <span class="sw-rh">Origen interno</span>
-    <div class="sw f"><b class="L">F</b><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
-    <div class="sw d"><b class="L">D</b><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código, con un backend solo de prueba</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil (75 %)</li></ul></div>
+    <div class="sw f"><b class="L">F</b><h4>Fortalezas</h4><ul><li>MVP publicado y repositorio de código</li><li>Backend de prueba: registra entregas y retiros con un código y un registro de eventos que solo se agrega</li><li>Sistema de diseño y flujos modelados</li><li>Encuadre normativo verificado</li><li>Dos ciclos de testeo y una revisión experta</li></ul></div>
+    <div class="sw d"><b class="L">D</b><h4>Debilidades</h4><ul><li>Solo la capa ciudadana tiene código; el backend es de prueba, sin usuarios reales y con los pasos del operador simulados</li><li>Ninguna conversación con un operador</li><li>Encuesta exploratoria pequeña, sin archivo crudo</li><li>El canje es la tarea más débil (75 %)</li></ul></div>
     <span class="sw-rh">Origen externo</span>
     <div class="sw o"><b class="L">O</b><h4>Oportunidades</h4><ul><li>Ventana 2026–2028 antes de la meta doméstica</li><li>Canal de entrega directa y puntos verdes casi vacío (313 de 5.677 t, proxy)</li><li>La Municipalidad abre un puente local</li></ul></div>
     <div class="sw a"><b class="L">A</b><h4>Amenazas</h4><ul><li>El canal formal es casi todo convenio con empresas (94 %)</li><li>Reciclapp ya opera retiros en B2C (campañas)</li><li>El retiro puede ser inviable a baja escala</li><li>Depende de un operador que aún no es socio</li></ul></div>
   </div>
-  <figcaption class="cap">Fig. DG.1 · Matriz FODA a noviembre de 2026.</figcaption>
+  <figcaption class="cap">Fig. DG.1 · Matriz FODA a diciembre de 2026.</figcaption>
 </figure>'''
 
 # ---------- Flujo de usuario con conectores en codo ----------

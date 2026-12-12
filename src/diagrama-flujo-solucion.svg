@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="t d" font-family="Plus Jakarta Sans, system-ui, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" role="img" aria-labelledby="t d" font-family="Plus Jakarta Sans, system-ui, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
 <title id="t">Recorrido de un aparato en e-cycle, de la declaración al reporte REP</title>
-<desc id="d">Siete pasos: declarar, pre-clasificar, entregar o pedir retiro, recibir y registrar, armar lote, entrega al valorizador y reporte REP. Los pasos 1, 2 y 3 (parcial) existen hoy en el prototipo ciudadano; los pasos 3 (retiro real), 4, 5 y 7 son propuestos; el paso 6 ocurre fuera del software.</desc>
+<desc id="d">Siete pasos, los mismos que registra el backend de prueba: declarar, entregar o pedir retiro, retirar, recibir y pesar, armar lote, entrega al valorizador y reporte REP. Los pasos 1 y 2 existen hoy en la capa ciudadana y quedan registrados en el backend de prueba; los pasos 3 a 7 no tienen operador que los ejecute: son propuesta o proyección y solo se simulan en la consola de trazabilidad. El paso 6 ocurre fuera del software.</desc>
 <style>
 :root{--bg:#ffffff;--ink:#1c2420;--mut:#5b6760;--line:#9aa5a0;--ex:#e3f1e8;--exs:#2f7d52;--pr:#fff3dc;--prs:#b27a14;--pj:#e8eaf6;--pjs:#4a55a2;--out:#f1f1ef;--outs:#7a817d}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--ink:#eef2ef;--mut:#a7b2ac;--line:#5d6863;--ex:#1d3a2a;--exs:#6fcf97;--pr:#3a2e12;--prs:#e3b04b;--pj:#23274a;--pjs:#9aa5f0;--out:#232826;--outs:#98a39d}}
@@ -11,70 +11,60 @@
 .ar{stroke:var(--line);stroke-width:1.8;fill:none} .ah{fill:var(--line)}
 .tag{font-size:11px;font-weight:700}
 </style>
-<rect class="bg" width="960" height="560"/>
-<text class="lane" x="24" y="30">CIUDADANO</text><text class="lane" x="486" y="30">OPERADOR PILOTO (capa Gestión y capa Conductor)</text>
-<line x1="470" y1="18" x2="470" y2="268" stroke="var(--line)" stroke-dasharray="3 5"/>
-
-<!-- fila 1 -->
-<rect class="ex" x="24" y="46" width="200" height="130" rx="12"/>
+<rect class="bg" width="1000" height="610"/>
+<text class="lane" x="24" y="30">CIUDADANO · CAPA CIUDADANA</text><text class="lane" x="512" y="30">OPERADOR PILOTO · CAPAS GESTIÓN Y CONDUCTOR</text>
+<line x1="500.0" y1="18" x2="500.0" y2="292" stroke="var(--line)" stroke-dasharray="3 5"/>
+<rect class="ex" x="24" y="46" width="220" height="160" rx="12"/>
 <text class="n" x="40" y="72">1</text><text class="t" x="40" y="94">Declarar</text>
-<text class="s" x="40" y="116">Elige categoría y cantidad</text><text class="s" x="40" y="133">en la web app.</text>
-<text class="tag" x="40" y="162" fill="var(--exs)">EXISTE HOY</text>
-
-<rect class="ex" x="256" y="46" width="200" height="130" rx="12"/>
-<text class="n" x="272" y="72">2</text><text class="t" x="272" y="94">Pre-clasificar</text>
-<text class="s" x="272" y="116">Categoría al declarar y dato</text><text class="s" x="272" y="133">educativo al terminar.</text>
-<text class="tag" x="272" y="162" fill="var(--exs)">EXISTE HOY (simple)</text>
-
-<rect class="pr" x="488" y="46" width="200" height="130" rx="12"/>
-<text class="n" x="504" y="72">3</text><text class="t" x="504" y="94">Entregar o pedir retiro</text>
-<text class="s" x="504" y="116">Punto limpio (QR simulado)</text><text class="s" x="504" y="133">o retiro por sector; camión</text><text class="s" x="504" y="150">del operador.</text>
-<text class="tag" x="504" y="168" fill="var(--prs)">PROPUESTO · NO IMPLEMENTADO</text>
-
-<rect class="pr" x="720" y="46" width="216" height="130" rx="12"/>
-<text class="n" x="736" y="72">4</text><text class="t" x="736" y="94">Recibir y registrar</text>
-<text class="s" x="736" y="116">Pesaje y segunda clasificación</text><text class="s" x="736" y="133">en recepción, por aparato.</text>
-<text class="tag" x="736" y="168" fill="var(--prs)">PROPUESTO · NO IMPLEMENTADO</text>
-
-<!-- flechas fila 1 -->
-<path class="ar" d="M224 111H248"/><path class="ah" d="M256 111l-9-5v10z"/>
-<path class="ar" d="M456 111H480"/><path class="ah" d="M488 111l-9-5v10z"/>
-<path class="ar" d="M688 111H712"/><path class="ah" d="M720 111l-9-5v10z"/>
-<!-- bajada -->
-<path class="ar" d="M828 176V214H124V252"/><path class="ah" d="M124 260l-5-9h10z"/>
-
-<!-- hipótesis IA -->
-<rect class="pj" x="256" y="188" width="200" height="56" rx="10"/>
-<text class="tag" x="268" y="208" fill="var(--pjs)">HIPÓTESIS FUTURA</text>
-<text class="s" x="268" y="225">Foto del aparato, destino sugerido</text><text class="s" x="268" y="239">por un modelo de IA.</text>
-<path class="ar" d="M356 176V188" stroke-dasharray="2 3"/>
-
-<line x1="24" y1="272" x2="936" y2="272" stroke="var(--line)" stroke-dasharray="3 5"/>
-<text class="lane" x="24" y="294">OPERADOR PILOTO, VALORIZADOR Y SISTEMA DE GESTIÓN</text>
-
-<!-- fila 2 -->
-<rect class="pr" x="24" y="308" width="200" height="130" rx="12"/>
-<text class="n" x="40" y="334">5</text><text class="t" x="40" y="356">Armar lote</text>
-<text class="s" x="40" y="378">Agrupa aparatos por categoría</text><text class="s" x="40" y="395">y peso con trazabilidad.</text>
-<text class="tag" x="40" y="424" fill="var(--prs)">PROPUESTO · NO IMPLEMENTADO</text>
-
-<rect class="out" x="256" y="308" width="200" height="130" rx="12"/>
-<text class="n" x="272" y="334">6</text><text class="t" x="272" y="356">Valorizador</text>
-<text class="s" x="272" y="378">Recibe el lote y trata el</text><text class="s" x="272" y="395">residuo. Fuera del software.</text>
-<text class="tag" x="272" y="424" fill="var(--outs)">OTRO ACTOR</text>
-
-<rect class="pj" x="488" y="308" width="220" height="130" rx="12"/>
-<text class="n" x="504" y="334">7</text><text class="t" x="504" y="356">Reporte REP</text>
-<text class="s" x="504" y="378">Datos por lote para que el</text><text class="s" x="504" y="395">sistema de gestión reporte.</text>
-<text class="tag" x="504" y="424" fill="var(--pjs)">PROYECCIÓN · TESIS B2B NO VALIDADA</text>
-
-<path class="ar" d="M224 373H248"/><path class="ah" d="M256 373l-9-5v10z"/>
-<path class="ar" d="M456 373H480"/><path class="ah" d="M488 373l-9-5v10z"/>
-
-<!-- leyenda -->
-<rect class="ex" x="24" y="476" width="22" height="14" rx="3"/><text class="s" x="54" y="488">Existe hoy (prototipo ciudadano y backend de prueba)</text>
-<rect class="pr" x="344" y="476" width="22" height="14" rx="3"/><text class="s" x="374" y="488">Propuesto, no implementado</text>
-<rect class="pj" x="586" y="476" width="22" height="14" rx="3"/><text class="s" x="616" y="488">Proyección o hipótesis, sin validar</text>
-<rect class="out" x="24" y="508" width="22" height="14" rx="3"/><text class="s" x="54" y="520">Actor externo a e-cycle</text>
-<text class="s" x="344" y="520">El camión y el personal son del operador; e-cycle no opera flota.</text>
+<text class="s" x="40" y="116">Elige categoría y cantidad:</text><text class="s" x="40" y="133">es la pre-clasificación</text><text class="s" x="40" y="150">simple.</text>
+<text class="tag" x="40" y="175" fill="var(--exs)">EXISTE HOY</text>
+<text class="s" x="40" y="192" style="font-size:11.5px">Queda en el backend de prueba</text>
+<rect class="ex" x="268" y="46" width="220" height="160" rx="12"/>
+<text class="n" x="284" y="72">2</text><text class="t" x="284" y="94">Entregar o pedir retiro</text>
+<text class="s" x="284" y="116">Entrega en un punto o pide</text><text class="s" x="284" y="133">el retiro (propuesta). Recibe</text><text class="s" x="284" y="150">un código EC.</text>
+<text class="tag" x="284" y="175" fill="var(--exs)">EXISTE HOY</text>
+<text class="s" x="284" y="192" style="font-size:11.5px">Queda en el backend de prueba</text>
+<rect class="pr" x="512" y="46" width="220" height="160" rx="12"/>
+<text class="n" x="528" y="72">3</text><text class="t" x="528" y="94">Retirar</text>
+<text class="s" x="528" y="116">El conductor del operador</text><text class="s" x="528" y="133">retira del punto o por sector,</text><text class="s" x="528" y="150">con peso y foto.</text>
+<text class="tag" x="528" y="175" fill="var(--prs)">PROPUESTO</text>
+<text class="s" x="528" y="192" style="font-size:11.5px">Hoy solo se simula</text>
+<rect class="pr" x="756" y="46" width="220" height="160" rx="12"/>
+<text class="n" x="772" y="72">4</text><text class="t" x="772" y="94">Recibir y pesar</text>
+<text class="s" x="772" y="116">Peso real y segunda</text><text class="s" x="772" y="133">clasificación en recepción,</text><text class="s" x="772" y="150">por aparato.</text>
+<text class="tag" x="772" y="175" fill="var(--prs)">PROPUESTO</text>
+<text class="s" x="772" y="192" style="font-size:11.5px">Hoy solo se simula</text>
+<path class="ar" d="M244 121H260"/><path class="ah" d="M268 121l-9-5v10z"/>
+<path class="ar" d="M488 121H504"/><path class="ah" d="M512 121l-9-5v10z"/>
+<path class="ar" d="M732 121H748"/><path class="ah" d="M756 121l-9-5v10z"/>
+<rect class="pj" x="24" y="218" width="220" height="60" rx="10"/>
+<text class="tag" x="36" y="238" fill="var(--pjs)">HIPÓTESIS FUTURA</text>
+<text class="s" x="36" y="256">Foto del aparato y destino</text><text class="s" x="36" y="272">sugerido por un modelo de IA.</text>
+<path class="ar" d="M134.0 206V218" stroke-dasharray="2 3"/>
+<path class="ar" d="M866.0 206V282H458V322"/>
+<path class="ah" d="M458 330l-5-9h10z"/>
+<line x1="24" y1="292" x2="976" y2="292" stroke="var(--line)" stroke-dasharray="3 5"/>
+<text class="lane" x="24" y="316">OPERADOR PILOTO, VALORIZADOR Y SISTEMA DE GESTIÓN</text>
+<rect class="pr" x="268" y="330" width="220" height="160" rx="12"/>
+<text class="n" x="284" y="356">5</text><text class="t" x="284" y="378">Armar lote</text>
+<text class="s" x="284" y="400">Agrupa por categoría y peso,</text><text class="s" x="284" y="417">con identificador y</text><text class="s" x="284" y="434">trazabilidad.</text>
+<text class="tag" x="284" y="459" fill="var(--prs)">PROPUESTO</text>
+<text class="s" x="284" y="476" style="font-size:11.5px">Hoy solo se simula</text>
+<rect class="out" x="512" y="330" width="220" height="160" rx="12"/>
+<text class="n" x="528" y="356">6</text><text class="t" x="528" y="378">Valorizador</text>
+<text class="s" x="528" y="400">Recibe el lote y trata el</text><text class="s" x="528" y="417">residuo. Está fuera del</text><text class="s" x="528" y="434">software.</text>
+<text class="tag" x="528" y="459" fill="var(--outs)">OTRO ACTOR</text>
+<text class="s" x="528" y="476" style="font-size:11.5px">Su entrega se simula</text>
+<rect class="pj" x="756" y="330" width="220" height="160" rx="12"/>
+<text class="n" x="772" y="356">7</text><text class="t" x="772" y="378">Reporte REP</text>
+<text class="s" x="772" y="400">Kilos por categoría para que</text><text class="s" x="772" y="417">el sistema de gestión</text><text class="s" x="772" y="434">reporte sus metas.</text>
+<text class="tag" x="772" y="459" fill="var(--pjs)">PROYECCIÓN</text>
+<text class="s" x="772" y="476" style="font-size:11.5px">Tesis B2B no validada</text>
+<path class="ar" d="M488 405H504"/><path class="ah" d="M512 405l-9-5v10z"/>
+<path class="ar" d="M732 405H748"/><path class="ah" d="M756 405l-9-5v10z"/>
+<rect class="ex" x="24" y="520" width="22" height="14" rx="3"/><text class="s" x="54" y="532">Existe hoy: capa ciudadana y backend de prueba</text>
+<rect class="pr" x="512" y="520" width="22" height="14" rx="3"/><text class="s" x="542" y="532">Propuesto: sin operador; se simula en la consola</text>
+<rect class="pj" x="24" y="548" width="22" height="14" rx="3"/><text class="s" x="54" y="560">Proyección o hipótesis, sin validar</text>
+<rect class="out" x="512" y="548" width="22" height="14" rx="3"/><text class="s" x="542" y="560">Actor externo a e-cycle</text>
+<text class="s" x="24" y="594">El camión y el personal son del operador: e-cycle no opera flota. El retiro a domicilio es una propuesta.</text>
 <metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxZGFmNjI3Mi00MTRlLTQ4OWQtYTUwMi04ZmZmOWFkNjViOTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaCITbK2XB5wj57fBqc/Ny6cAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozOTBhNmE0NC1kZTVjLTRkMTktODFmNy1hMzQ3ZWYzYjRlMTNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoQ//xpO687gYyt2ZcitUFgAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggmVRSD73XZ4TfMQB34K0VHdAt3LkOVHsfAHvox/b8Ut+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaPQ40bFb7yNO7n+D4UGRXh4AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIHeesdFcDjEx7g9vYQVvhwWPNmsoK0UKilGoqm1lEqR4ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GRmVZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjFkYWY2MjcyLTQxNGUtNDg5ZC1hNTAyLThmZmY5YWQ2NWI5MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQ4MmNmNWM1LWMyMjQtNGM0Zi04NTI3LWM0NDdjOTNlNjBmMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCZVFIPvddnhN8xAHfgrRUd0C3cuQ5Uex8Ae+jH9vxS36JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggtwU1goVqVcRrdlXUA/SxA6jmTLvvbscghLbvSB2WqWCiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggfFOSD5hboUe+wRKEpt9y6jUjSekAxXxHbHeqvJ7yp+50Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQLPwzJsxe9jrQ50R4AYW5bGTsF6+SZKrEnnmLIBMNTJWhwRlt4CJbtnwjIMLb81W+AfQL3zja/VvcSikNYe1h4A=</c2pa:manifest></metadata></svg>
