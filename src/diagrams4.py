@@ -98,7 +98,7 @@ steps = [
 import html as _h
 LANES = ['Ciudadano', 'Conductor', 'Gestión', 'Valorizador', 'Sistema de gestión']
 LANE_OF = [0, 0, 1, 2, 2, 3, 4]
-_W, _LW, _LH, _TOP, _CS = 1000, 130, 92, 34, 9
+_W, _LW, _LH, _TOP, _CS = 1000, 140, 104, 34, 9
 _CW = (_W - _LW) / 7
 def _cx(i): return _LW + _CW * i + _CW / 2
 def _ly(l): return _TOP + _LH * l + 26
@@ -109,7 +109,7 @@ def _seg(x0, y0, x1, y1):
         if d <= abs(x1 - x0): pts.append((x0 + (1 if x1 > x0 else -1) * d, y0))
         else: pts.append((x1, y0 + (1 if y1 > y0 else -1) * (d - abs(x1 - x0))))
     return pts
-def _wrap(t, w=20):
+def _wrap(t, w=18):
     out, ln = [], ''
     for word in t.split():
         if ln and len(ln + ' ' + word) > w: out.append(ln); ln = word
@@ -127,9 +127,9 @@ for i, (n, t, who, data, k, note) in enumerate(steps):
         for c in range(3):
             g.append(f'<rect x="{x - 14 + c * 10:.1f}" y="{y - 14 + r * 10:.1f}" width="8" height="8" rx="2" class="trl-node"/>')
     g.append(f'<text x="{x - 22:.0f}" y="{y - 12}" class="trl-n" text-anchor="end">{n}</text>')
-    g.append(f'<text x="{x:.0f}" y="{y + 30}" class="trl-t" text-anchor="middle">{_h.escape(t)}</text>')
-    for q, ln in enumerate(_wrap(data)[:3]):
-        g.append(f'<text x="{x:.0f}" y="{y + 44 + q * 12}" class="trl-d" text-anchor="middle">{_h.escape(ln)}</text>')
+    g.append(f'<text x="{x:.0f}" y="{y + 33}" class="trl-t" text-anchor="middle">{_h.escape(t)}</text>')
+    for q, ln in enumerate(_wrap(data)[:4]):
+        g.append(f'<text x="{x:.0f}" y="{y + 49 + q * 14}" class="trl-d" text-anchor="middle">{_h.escape(ln)}</text>')
     if i < 6:
         x1, y1 = _cx(i + 1), _ly(LANE_OF[i + 1]); kk = 'ver' if steps[i + 1][4] == 'ver' else 'pro'
         pts = _seg(x + 19, y, x1 - 19, y1) if y == y1 else _seg(x + 19, y, x1, y)+_seg(x1, y, x1, y1 - 19)[1:]
