@@ -90,9 +90,9 @@ _svg = _re.sub(r'class="([^"]+)"', lambda m: 'class="' + ' '.join('fs-' + c for 
 for _v in ('prs','exs','pjs','outs','line'): _svg = _svg.replace(f'var(--{_v})', f'var(--fs-{_v})')
 _svg = _svg.replace('aria-labelledby="t d"','aria-labelledby="fs-t fs-d"').replace('<title id="t">','<title id="fs-t">').replace('<desc id="d">','<desc id="fs-d">')
 _svg = _svg.replace('<svg ', '<svg class="fs-svg" ', 1)
-D['FLOW'] = ('<figure class="flowsol">' + _svg +
-  '<figcaption class="cap">Fig. 5.3 · Recorrido de un aparato en e-cycle. Verde: existe hoy. Ámbar punteado: propuesto, no implementado. '
-  'Violeta punteado: proyección o hipótesis sin validar. Gris: actor externo a e-cycle.</figcaption></figure>')
+D['FLOW'] = ('<figure class="flowsol flowrec"><div class="scrollx">' + _svg + '</div>' +
+  '<figcaption class="cap">Fig. 5.3 · Recorrido de un aparato en e-cycle, en los mismos siete pasos que registra el backend de prueba. Verde: existe hoy y queda registrado. '
+  'Ámbar punteado: propuesto, sin operador que lo ejecute; solo se simula en la consola de trazabilidad. Violeta punteado: proyección o hipótesis sin validar. Gris: actor externo a e-cycle.</figcaption></figure>')
 
 
 # ---------- 5.9 Quién paga y qué recibe (mismo lenguaje que Fig. 5.3) ----------

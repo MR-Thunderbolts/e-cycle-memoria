@@ -2,13 +2,13 @@
    Motor portado del estándar (marca/liquid-pixel-estandar.html). */
 {
 /* ===== Liquid Pixel sobre la Memoria: portada, aperturas, sellos de figura y coreografía de diagramas ===== */
-const C=['#161e1c','#093029','#004D40','#0c8b6f','#19B99A','#1DE9B6'],AQ='#A6F8F2';
+const C=['#161e1c','#093029','#004D40','#0c8b6f','#19B99A','#1DE9B6'];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const hsh=i=>{const s=Math.sin(i*127.1)*43758.5453;return s-Math.floor(s)};
 let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-const hex2=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));const PALX=[...C,AQ].map(hex2);const CC={};
+const hex2=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));const PALX=[...C,C[5]].map(hex2);const CC={};
 function mixc(l){l=clamp(l,0,6);const lo=Math.min(5,Math.floor(l)),t=Math.round((l-lo)*12)/12,key=lo*13+t*12;if(CC[key])return CC[key];const a=PALX[lo],b=PALX[lo+1];return CC[key]=`rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*t)).join(',')})`}
 const BOX={campo:[0,0,1,1,0,-1],tira:[0,0,1,1,1,0]};
 function Sim(fmt,n){
@@ -127,17 +127,16 @@ View.prototype.frame=function(dt){if(!this.size())return;this.t+=dt;const st=thi
   const T=this.t,EW=this.o.energy==null?1:this.o.energy;
   for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const l=D[r*cols+c];
     /* energía que recorre la grilla: una onda diagonal lenta que hace respirar el tamaño de cada celda */
-    const e=EW*(.5+.5*Math.sin(c*.42+r*.27-T*1.1+Math.sin(T*.23+r*.15)*1.6));
+    const e=(this.Q?1-this.Q[r*cols+c]:1)*EW*(.5+.5*Math.sin(c*.42+r*.27-T*1.1+Math.sin(T*.23+r*.15)*1.6));
     const lv=Math.min(l,5)/5,f=.4+.22*e+.38*Math.min(1,lv*1.25),s=cell*.9*Math.min(1,f);
-    x.fillStyle=l<.05?mixc(e*.55):mixc(Math.max(l,e*.55));x.beginPath();x.roundRect(c*cell+(cell-s)/2,r*cell+(cell-s)/2,s,s,s*.22);x.fill()}
-  if(this.o.loose){const p=this.o.loose;x.fillStyle=AQ;const s=cell*.88;x.beginPath();x.roundRect(Math.floor(cols*p[0])*cell+(cell-s)/2,Math.floor(rows*p[1])*cell+(cell-s)/2,s,s,s*.3);x.fill()}};
+    x.fillStyle=l<.05?mixc(e*.55):mixc(Math.max(l,e*.55));x.beginPath();x.roundRect(c*cell+(cell-s)/2,r*cell+(cell-s)/2,s,s,s*.22);x.fill()}};
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=VIEWS.find(v=>v.host===e.target);if(v){v.vis=e.isIntersecting;if(v.vis&&RM)v.frame(0)}}),{rootMargin:'100px'});
 
 /* --- portada: el fondo pasa solo de reposo a clasificando, a trazando y vuelve a reposo --- */
 const cover=document.querySelector('.cover');
 if(cover){const host=document.createElement('div');host.className='lpcov';cover.prepend(host);
   const SEQ=[['reposo',10],['clasificando',10],['trazando',10]],TOT=30;
-  const v=new View(host,{fmt:'campo',n:9,fx:.74,cell:()=>LPCELL(),loose:[.93,.1],state:t=>{let m=t%TOT;for(const s of SEQ){if(m<s[1])return s[0];m-=s[1]}return 'reposo'}});
+  const v=new View(host,{fmt:'campo',n:9,fx:.74,cell:()=>LPCELL(),state:t=>{let m=t%TOT;for(const s of SEQ){if(m<s[1])return s[0];m-=s[1]}return 'reposo'}});
   cover.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();v.sim.ptr={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height}});cover.addEventListener('pointerleave',()=>v.sim.ptr=null)}
 
 /* --- aperturas: cada capítulo tiene su movimiento --- */
@@ -149,7 +148,7 @@ const FIGMAP=[
  ['figure.why','trazando','ol>li'],['figure.gapbar','educando','.gb-bar'],['div.stats','clasificando','.stat'],['figure.diamond2','trazando','svg g.half, svg g.pin, .dd2>*'],
  ['figure.tline','trazando','ol>li'],['figure.actors','clasificando','g.an, g.core'],['figure.swot','clasificando','.sw'],['figure.niner','trazando','li.n9-r'],
  ['div.refpairs','reposo','article.rpair'],['aside.b2b','reposo',':scope>*'],['figure.flowsol:not(.payflow)','trazando','svg'],['div.screens','reposo','figure.shot'],
- ['figure.sysarq','trazando',':scope>div, :scope>ul'],['figure.trace7','trazando','ol>li'],['figure.dmodel','clasificando','ul>li'],['figure.uflow','trazando','svg g.n, svg path.ed'],
+ ['figure.sysarq','trazando',':scope>div, :scope>ul'],['figure.trace7','trazando','svg g.trs'],['figure.dmodel','clasificando','ul>li'],['figure.uflow','trazando','svg g.n, svg path.ed'],
  ['figure.navmap','trazando','.nm-root, .nm-bus, .nm-cols>*, .nm-acc'],['div.cycles','reposo','.cycle'],['div.dark-block','clasificando','.kpis>*, .rank>*, .split>*'],['figure.ix','trazando','.ix-seg'],
  ['figure.payflow','trazando','svg'],['figure.bmc2','clasificando','.bc'],['figure.gantt','trazando','.gt-row'],['div.ax-grid','reposo','.ax-card']];
 const NAME={reposo:'Reposo',clasificando:'Clasificando',trazando:'Trazando',educando:'Educando'};
@@ -198,20 +197,41 @@ document.querySelectorAll('.stat>b').forEach(b=>{const v=pval(b.textContent);if(
 document.querySelectorAll('.opp').forEach(o=>{const h=document.createElement('div');h.className='lpopp';o.prepend(h);new View(h,{fmt:'campo',n:4,cell:()=>Math.max(10,LPCELL()*.5),energy:.8,state:()=>'reposo'})});
 
 /* --- cierre de Conclusiones: educando, el líquido llena el símbolo de reciclaje --- */
-const RECY=new Path2D('m389-626 68-113-59-98q-12-20-34.5-20T329-837l-77 129q-8 14-4.5 30.5T265-653l69 41q14 8 30.5 4t24.5-18Zm366 306-68-113q-9-14-4.5-30.5T701-488l70-40q14-8 30-4t24 18l44 73q11 17 12 38t-9 39q-10 20-29.5 32T800-320h-45ZM606-74l-98-98q-12-12-12-28t12-28l98-98q10-10 22-5t12 19v32h190l-58 116q-11 20-30 32t-42 12h-60v32q0 14-12 19t-22-5Zm-353-46q-20 0-36.5-10.5T192-158q-8-16-7.5-33.5T194-224l34-56h132q17 0 28.5 11.5T400-240v80q0 17-11.5 28.5T360-120H253Zm-99-114L89-364q-9-18-8.5-38.5T92-441l16-27-27-16q-11-7-9-20.5T87-521l133-33q16-4 30.5 4.5T269-525l33 134q3 13-8 21t-22 1l-27-17-91 152Zm501-352-133-33q-13-3-14.5-16.5T517-656l27-16-125-208h141q21 0 39.5 10.5T629-841l52 87 26-16q11-7 22 1t8 21l-33 133q-4 16-18.5 24.5T655-586Z');
-function rmask(N){const S=6,oc=document.createElement('canvas');oc.width=oc.height=N*S;const o=oc.getContext('2d');o.scale(N*S/960,N*S/960);o.translate(0,960);o.fill(RECY);const id=o.getImageData(0,0,N*S,N*S).data,m=new Uint8Array(N*N);
+const ISOB=new Path2D('M19.8022 0H28.0532C30.2534 0 31.3535 1.10012 31.3535 3.30037V6.60074C31.3535 8.80099 30.2534 9.90111 28.0532 9.90111H20.6273C18.9771 9.90111 18.152 10.7262 18.152 12.3764V13.2015C18.152 14.8517 17.327 15.6768 15.6768 15.6768H13.2015C11.5513 15.6768 10.7262 16.5019 10.7262 18.152V29.7033C10.7262 31.3535 11.5513 32.1786 13.2015 32.1786H15.6768C17.327 32.1786 18.152 33.0037 18.152 34.6539V35.479C18.152 37.1292 18.9771 37.9543 20.6273 37.9543H29.7033C31.3535 37.9543 32.1786 37.1292 32.1786 35.479V34.6539C32.1786 33.0037 33.0037 32.1786 34.6539 32.1786H35.479C37.1292 32.1786 37.9543 31.3535 37.9543 29.7033V27.2281C37.9543 25.0278 39.0544 23.9277 41.2546 23.9277H44.555C46.7553 23.9277 47.8554 25.0278 47.8554 27.2281V33.8288C47.8554 36.0291 46.7553 37.1292 44.555 37.1292H43.7299C42.0797 37.1292 41.2546 37.9543 41.2546 39.6045V41.2546C41.2546 43.4549 40.1545 44.555 37.9543 44.555H36.3041C34.6539 44.555 33.8288 45.1051 33.8288 46.2052C33.8288 47.3053 32.7287 47.8554 30.5284 47.8554H18.152C15.9518 47.8554 14.8517 47.0303 14.8517 45.3801V44.555C14.8517 42.9048 14.0266 42.0797 12.3764 42.0797H9.90111C7.70087 42.0797 6.60074 40.9796 6.60074 38.7794V37.1292C6.60074 35.479 5.77565 34.6539 4.12546 34.6539H3.30037C1.10012 34.6539 0 33.5538 0 31.3535V16.5019C0 14.3016 1.10012 13.2015 3.30037 13.2015H4.12546C5.77565 13.2015 6.60074 12.3764 6.60074 10.7262V9.07602C6.60074 6.87577 7.70087 5.77565 9.90111 5.77565H12.3764C14.0266 5.77565 14.8517 4.95056 14.8517 3.30037C14.8517 1.10012 16.5019 0 19.8022 0Z'),ISOD=['M40.0171 2.47528H36.7167C35.5775 2.47528 34.654 3.3988 34.654 4.53802V7.83839C34.654 8.9776 35.5775 9.90112 36.7167 9.90112H40.0171C41.1563 9.90112 42.0798 8.9776 42.0798 7.83839V4.53802C42.0798 3.3988 41.1563 2.47528 40.0171 2.47528Z', 'M48.268 9.07604H46.6179C45.9343 9.07604 45.3802 9.63015 45.3802 10.3137V11.9639C45.3802 12.6474 45.9343 13.2015 46.6179 13.2015H48.268C48.9516 13.2015 49.5057 12.6474 49.5057 11.9639V10.3137C49.5057 9.63015 48.9516 9.07604 48.268 9.07604Z'].map(d=>new Path2D(d));
+/* símbolo de reciclaje dibujado para la grilla: tres flechas en triángulo, con punta ancha para que se lean como flechas */
+function recyDraw(o,S){const cx=S/2,cy=S*.57,R=S*.47,V=[0,1,2].map(i=>{const a=-Math.PI/2+i*2*Math.PI/3;return[cx+R*Math.cos(a),cy+R*Math.sin(a)]}),w=S*.13,hw=S*.31;
+  for(let i=0;i<3;i++){const A=V[i],B=V[(i+1)%3],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,P=(t,k)=>[A[0]+dx*t+nx*k,A[1]+dy*t+ny*k];
+    const pts=[P(.13,-w/2),P(.6,-w/2),P(.6,-hw/2),P(.87,0),P(.6,hw/2),P(.6,w/2),P(.13,w/2)];o.beginPath();o.moveTo(...pts[0]);pts.slice(1).forEach(q=>o.lineTo(...q));o.closePath();o.fill()}}
+/* rasteriza una forma a N×N celdas: celda encendida si la forma cubre más de la mitad */
+function smask(k,N){const S=8,oc=document.createElement('canvas');oc.width=oc.height=N*S;const o=oc.getContext('2d');
+  if(k==='recy')recyDraw(o,N*S);else{const sc=N*S/49.6;o.scale(sc,sc);o.translate(0,(49.6-47.9)/2);o.fill(ISOB);ISOD.forEach(d=>o.fill(d))}
+  const id=o.getImageData(0,0,N*S,N*S).data,m=new Uint8Array(N*N);
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){let on=0;for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(id[((r*S+y)*N*S+c*S+x)*4+3]>127)on++;m[r*N+c]=on/(S*S)>.45?1:0}return m}
 const c6=document.querySelector('#c6');
 if(c6){const box=document.createElement('div');box.className='lpclose';box.setAttribute('aria-hidden','true');box.innerHTML='<div class="lpc-cv"></div><div class="op-in"><span class="eyebrow">Cierre</span><span class="lpc-t">clasificar · trazar · educar</span></div>';c6.after(box);
-  let MK=null,MN=0;const LOOP=12;
-  new View(box.querySelector('.lpc-cv'),{fmt:'campo',n:5,fx:.5,cell:()=>LPCELL(),state:()=>'reposo',cap:(v,L)=>{
-    const P=v.W<700,N=P?Math.min(v.cols-2,Math.floor(v.rows*.5)):Math.min(v.rows-4,Math.floor(v.cols*.42));if(N!==MN){MN=N;MK=rmask(N)}
-    const ox=P?Math.floor((v.cols-N)/2):Math.min(v.cols-N-1,Math.max(0,Math.round(v.cols*.72-N/2))),oy=P?2:Math.floor((v.rows-N)/2),t=v.t%LOOP;
-    for(let i=0;i<L.length;i++)L[i]*=.45;
-    for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!MK[r*N+c])continue;const i=(oy+r)*v.cols+ox+c,h=hsh(i*7.13);
-      const fy=(N-r)/N,dc=Math.abs(c-N/2)/N,born=1+fy*2.4+dc*.8+h*.5,edge=Math.min(r,c,N-1-r,N-1-c,(N-1)/2)/((N-1)/2),die=10.2+(1-edge)*0+edge*1.3+h*.3;
-      if(t<born||t>die)continue;const blink=(Math.sin(t*1.7+h*40)>.93)?-2:0;
-      L[i]=Math.max(L[i],Math.min(5,3.6+1.2*Math.sin(t*1.3-fy*4+h*3)+blink))}}})}
+  /* las gotas que flotan alrededor se acercan y el líquido llena la forma desde donde están: primero el símbolo de reciclaje, después el isotipo.
+     La forma queda sólida; alrededor, un halo que sigue su contorno (no un cuadro) baja la energía para que se recorte limpia. */
+  const SH=['recy','iso'],SEG=10,MC={},HC={};
+  function halo(MK,N){const H=new Uint8Array((N+4)*(N+4));for(let r=-2;r<N+2;r++)for(let c=-2;c<N+2;c++){let d=9;if(r>=0&&c>=0&&r<N&&c<N&&MK[r*N+c])d=0;else for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){const rr=r+y,cc=c+x;if(rr>=0&&cc>=0&&rr<N&&cc<N&&MK[rr*N+cc])d=Math.min(d,Math.max(Math.abs(x),Math.abs(y)))}H[(r+2)*(N+4)+c+2]=d}return H}
+  const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+  new View(box.querySelector('.lpc-cv'),{fmt:'campo',n:6,fx:.6,energy:.7,cell:(W,H)=>Math.max(12,Math.min(LPCELL(),Math.floor((W<700?W:H)/36))),state:()=>'reposo',cap:(v,L)=>{
+    const P=v.W<700,N=P?Math.min(v.cols-2,Math.floor(v.rows*.55)):Math.min(v.rows-4,Math.floor(v.cols*.42));
+    const k=SH[Math.floor(v.t/SEG)%SH.length],t=v.t%SEG,key=k+N;if(!MC[key]){MC[key]=smask(k,N);HC[key]=halo(MC[key],N)}const MK=MC[key],HM=HC[key];
+    const ox=P?Math.floor((v.cols-N)/2):Math.min(v.cols-N-1,Math.max(0,Math.round(v.cols*.72-N/2))),oy=P?2:Math.floor((v.rows-N)/2);
+    /* al empezar cada forma, las dos gotas más cercanas reciben su casa dentro de la forma y flotan hacia ella; el líquido se expande desde ellas */
+    const seg=Math.floor(v.t/SEG);
+    if(v.seg!==seg){v.seg=seg;const cxn=(ox+N/2)/v.cols,cyn=(oy+N/2)/v.rows;
+      const ord=v.sim.b.map((b,j)=>[Math.hypot((b.x-cxn)*v.cols,(b.y-cyn)*v.rows),j]).sort((a,b)=>a[0]-b[0]).slice(0,2).map(q=>q[1]);
+      const tg=k==='recy'?[[.3,.62],[.7,.62]]:[[.22,.5],[.6,.82]];
+      v.seeds=ord.map((j,q)=>{const b=v.sim.b[j];b.hx=(ox+N*tg[q][0])/v.cols;b.hy=(oy+N*tg[q][1])/v.rows;return j})}
+    const R=N*1.15*(t<4.4?ease((t-1.6)/2.8):t<8.6?1:1-ease((t-8.6)/1.2));
+    if(!v.Q||v.Q.length!==L.length)v.Q=new Float32Array(L.length);const Q=v.Q;Q.fill(0);if(R<=0)return;
+    const drops=(v.seeds||[]).map(j=>{const b=v.sim.b[j];return[b.x*v.cols,b.y*v.rows]});
+    const hs=Math.min(1,R/(N*.6));
+    for(let r=-2;r<N+2;r++)for(let c=-2;c<N+2;c++){const rr=oy+r,cc=ox+c;if(rr<0||cc<0||rr>=v.rows||cc>=v.cols)continue;const d=HM[(r+2)*(N+4)+c+2],i=rr*v.cols+cc;
+      if(d===0){let m=1e9;for(const q of drops){const e=Math.hypot(q[0]-cc,q[1]-rr);if(e<m)m=e}
+        if(m<=R){Q[i]=1;L[i]=4.75+.25*Math.sin(t*1.4-r*.3+c*.1)}else Q[i]=.6*hs}
+      else if(d===1){Q[i]=.9*hs;L[i]*=1-.75*hs}else if(d===2){Q[i]=.45*hs;L[i]*=1-.4*hs}}}})}
 
 let last=0;function loop(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;if(!RM){for(const v of VIEWS)if(v.vis)v.frame(dt);drawMarks(dt)}requestAnimationFrame(loop)}requestAnimationFrame(loop);
 if(RM){VIEWS.forEach(v=>v.frame(0));drawMarks(0)}

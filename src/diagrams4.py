@@ -9,6 +9,7 @@ CHIP = {
     'sup': '<em class="chip c-sup">Propuesto</em>',
     'pro': '<em class="chip c-pro">Proyección</em>',
     'ext': '<em class="chip c-ext">Fuera de e-cycle</em>',
+    'prueba': '<em class="chip c-ver">Versión de prueba</em>',
 }
 
 # ---------- Pantallas de Gestión y Conductor ----------
@@ -44,16 +45,16 @@ def client(cls, eb, title, sub, items, chip):
     return f'<div class="ar-cl {cls}"><span class="eyebrow">{eb}</span><b>{title}</b><small>{sub}</small><ul>{li}</ul>{CHIP[chip]}</div>'
 
 mods = [
-    ('person', 'Cuentas', 'Teléfono y código SMS; cuenta opcional.'),
-    ('location_on', 'Puntos y mapa', 'Puntos, horarios y qué acepta cada uno.'),
-    ('edit_note', 'Declaraciones', 'Categoría y cantidad que declara la persona.'),
-    ('local_shipping', 'Retiros y sectores', 'Junta solicitudes por sector hasta la carga mínima.'),
-    ('route', 'Rutas', 'Ruta del día y lista de paradas por conductor.'),
-    ('inventory_2', 'Recepción y lotes', 'Peso real, segunda clasificación y lotes.'),
-    ('timeline', 'Trazabilidad', 'Registro de eventos: solo se agrega, no se edita.'),
-    ('summarize', 'Reportes y beneficios', 'Kilos por categoría para la meta; saldo y canje.'),
+    ('person', 'Cuentas', 'Teléfono y código SMS; cuenta opcional.', ''),
+    ('location_on', 'Puntos y mapa', 'Puntos, horarios y qué acepta cada uno.', ''),
+    ('edit_note', 'Declaraciones', 'Categoría y cantidad que declara la persona.', 'En prueba'),
+    ('local_shipping', 'Retiros y sectores', 'Junta solicitudes por sector hasta la carga mínima.', 'En prueba'),
+    ('route', 'Rutas', 'Ruta del día y lista de paradas por conductor.', ''),
+    ('inventory_2', 'Recepción y lotes', 'Peso real, segunda clasificación y lotes.', 'Simulado'),
+    ('timeline', 'Trazabilidad', 'Registro de eventos: solo se agrega, no se edita.', 'En prueba'),
+    ('summarize', 'Reportes y beneficios', 'Kilos por categoría para la meta; saldo y canje.', ''),
 ]
-mods_html = ''.join(f'<li><span class="ms">{i}</span><b>{t}</b><small>{d}</small></li>' for i, t, d in mods)
+mods_html = ''.join(f'<li class="{"on" if st == "En prueba" else ("sim" if st else "")}"><span class="ms">{i}</span><b>{t}</b><small>{d}</small>' + (f'<i class="ar-st">{st}</i>' if st else '') + '</li>' for i, t, d, st in mods)
 ext = [('Operador piloto', 'Camión, personal y acopio. Pañiwe como objetivo, sin contacto.'),
        ('Valorizador', 'Midas, Chilenter. e-cycle solo registra la entrega.'),
        ('Sistema de gestión', 'TRAEE. Recibiría el reporte. Sin contacto.'),
@@ -70,18 +71,18 @@ D['SYSARQ'] = f'''<figure class="sysarq">
 </div>
 <div class="ar-link"><span class="ms">swap_vert</span>Una sola API para los tres clientes · hoy, versión de prueba</div>
 <div class="ar-api">
- <div class="ar-api-h"><div><span class="eyebrow">Backend · propuesto</span><b>API de e-cycle</b><small>Un servicio, ocho módulos. Cada paso del aparato se guarda como un evento.</small></div>{CHIP['sup']}</div>
+ <div class="ar-api-h"><div><span class="eyebrow">Backend · propuesto, con versión de prueba</span><b>API de e-cycle</b><small>Un servicio, ocho módulos. Cada paso del aparato se guarda como un evento. Los módulos marcados ya corren en el backend de prueba (Supabase).</small></div>{CHIP['sup']}</div>
  <ul class="ar-mods">{mods_html}</ul>
 </div>
 <div class="ar-link"><span class="ms">swap_vert</span>Lee y escribe</div>
 <div class="ar-data">
- <div><b>Base de datos relacional</b><small>Personas, puntos, solicitudes, rutas, recepciones y lotes. PostgreSQL como opción por defecto.</small>{CHIP['sup']}</div>
- <div><b>Registro de eventos</b><small>Una fila por cada cosa que le pasa a un aparato o lote: quién, cuándo y dónde. Base de la trazabilidad y del reporte.</small>{CHIP['sup']}</div>
+ <div><b>Base de datos relacional</b><small>Personas, puntos, solicitudes, rutas, recepciones y lotes. Hoy, PostgreSQL en el backend de prueba (sin personas reales ni rutas).</small>{CHIP['prueba']}</div>
+ <div><b>Registro de eventos</b><small>Una fila por cada cosa que le pasa a un aparato o lote: quién, cuándo y dónde. Solo se agrega: la base de datos impide editar o borrar.</small>{CHIP['prueba']}</div>
  <div><b>Archivos</b><small>Fotos de retiro y de recepción; certificados en PDF.</small>{CHIP['sup']}</div>
 </div>
 <div class="ar-lab">Fuera de e-cycle · con quién se conectaría</div>
 <ul class="ar-ext">{ext_html}</ul>
-<figcaption class="cap">Fig. 5.3c · Arquitectura propuesta del sistema completo. Solo la capa ciudadana existe en código; desde diciembre de 2026 escribe en un backend de prueba con la tabla de eventos, mientras Gestión, Conductor y las conexiones con otros actores son una propuesta sin implementar ni validar. Fuente: elaboración propia (FigJam 04 · Pizarra UX, «Sistema completo · proyección»).</figcaption>
+<figcaption class="cap">Fig. 5.3c · Arquitectura propuesta del sistema completo. Solo la capa ciudadana existe en código; desde diciembre de 2026 escribe en un backend de prueba que implementa la base de datos, el registro de eventos y los módulos marcados «En prueba» (los de recepción y lotes solo se simulan), mientras Gestión, Conductor y las conexiones con otros actores son una propuesta sin implementar ni validar. Fuente: elaboración propia (FigJam 04 · Pizarra UX, «Sistema completo · proyección»).</figcaption>
 </figure>'''
 
 # ---------- Cadena de trazabilidad (reemplaza la tabla de datos) ----------
@@ -94,13 +95,53 @@ steps = [
     ('6', 'Entregado al valorizador', 'Gestión y valorizador', 'Destino, fecha y certificado', 'pro', ''),
     ('7', 'Reportado', 'Gestión → sistema de gestión', 'Kilos por categoría para la meta', 'pro', ''),
 ]
-st_html = ''
-for n, t, who, data, k, note in steps:
-    st_html += (f'<li class="tr-{k}"><span class="tr-n">{n}</span><b>{t}</b><span class="tr-who">{who}</span>'
-                f'<small>{data}</small>' + (f'<small class="tr-note">{note}</small>' if note else '') + f'{CHIP[k]}</li>')
-D['TRACE'] = f'''<figure class="trace7">
-<ol>{st_html}</ol>
-<figcaption class="cap">Fig. 5.3d · Qué queda registrado en cada paso y quién lo registra. Hoy los pasos 1 y 2 quedan registrados en el backend de prueba; del 3 al 7 no hay operador que los registre y solo se simulan en la consola de trazabilidad.</figcaption>
+# Carriles por actor (12/12/2026): el aparato baja por los carriles de quien lo registra.
+import html as _h
+LANES = ['Ciudadano', 'Conductor', 'Gestión', 'Valorizador', 'Sistema de gestión']
+LANE_OF = [0, 0, 1, 2, 2, 3, 4]
+_W, _LW, _LH, _TOP, _CS = 1000, 140, 104, 34, 9
+_CW = (_W - _LW) / 7
+def _cx(i): return _LW + _CW * i + _CW / 2
+def _ly(l): return _TOP + _LH * l + 26
+def _seg(x0, y0, x1, y1):
+    dist = abs(x1 - x0) + abs(y1 - y0); n = max(1, int(dist // (_CS + 3))); pts = []
+    for q in range(n + 1):
+        d = q / n * dist
+        if d <= abs(x1 - x0): pts.append((x0 + (1 if x1 > x0 else -1) * d, y0))
+        else: pts.append((x1, y0 + (1 if y1 > y0 else -1) * (d - abs(x1 - x0))))
+    return pts
+def _wrap(t, w=18):
+    out, ln = [], ''
+    for word in t.split():
+        if ln and len(ln + ' ' + word) > w: out.append(ln); ln = word
+        else: ln = (ln + ' ' + word).strip()
+    return out + [ln]
+sv = [f'<svg viewBox="0 0 {_W} {_TOP + _LH * 5 + 6}" class="trl-svg" role="img" aria-label="Recorrido de un aparato por quien lo registra: siete pasos en cinco carriles">']
+for i in range(7): sv.append(f'<text x="{_cx(i):.0f}" y="18" class="trl-col">PASO {i + 1}</text>')
+for j, L in enumerate(LANES):
+    y = _TOP + _LH * j
+    sv.append(f'<rect x="0" y="{y}" width="{_W}" height="{_LH}" class="trl-lane{" alt" if j % 2 else ""}"/><text x="14" y="{y + 30}" class="trl-lab">{L}</text>')
+for i, (n, t, who, data, k, note) in enumerate(steps):
+    x, y = _cx(i), _ly(LANE_OF[i])
+    g = [f'<g class="trs {k}">']
+    for r in range(3):
+        for c in range(3):
+            g.append(f'<rect x="{x - 14 + c * 10:.1f}" y="{y - 14 + r * 10:.1f}" width="8" height="8" rx="2" class="trl-node"/>')
+    g.append(f'<text x="{x - 22:.0f}" y="{y - 12}" class="trl-n" text-anchor="end">{n}</text>')
+    g.append(f'<text x="{x:.0f}" y="{y + 33}" class="trl-t" text-anchor="middle">{_h.escape(t)}</text>')
+    for q, ln in enumerate(_wrap(data)[:4]):
+        g.append(f'<text x="{x:.0f}" y="{y + 49 + q * 14}" class="trl-d" text-anchor="middle">{_h.escape(ln)}</text>')
+    if i < 6:
+        x1, y1 = _cx(i + 1), _ly(LANE_OF[i + 1]); kk = 'ver' if steps[i + 1][4] == 'ver' else 'pro'
+        pts = _seg(x + 19, y, x1 - 19, y1) if y == y1 else _seg(x + 19, y, x1, y)+_seg(x1, y, x1, y1 - 19)[1:]
+        for px, py in pts:
+            g.append(f'<rect x="{px - _CS / 2:.1f}" y="{py - _CS / 2:.1f}" width="{_CS}" height="{_CS}" rx="2" class="trl-c {kk}"/>')
+    g.append('</g>'); sv.append(''.join(g))
+sv.append('</svg>')
+D['TRACE'] = f'''<figure class="trace7 trlanes">
+{''.join(sv)}
+<div class="trl-leg"><span class="lg ver"></span>Registrado hoy (backend de prueba) <span class="lg pro"></span>Proyección: sin operador, solo simulado en la consola</div>
+<figcaption class="cap">Fig. 5.3d · Recorrido de un aparato según quién lo registra. Hoy solo el tramo del ciudadano (pasos 1 y 2) queda registrado en el backend de prueba; del 3 al 7 no hay operador que los registre y solo se simulan en la consola de trazabilidad.</figcaption>
 </figure>'''
 
 # ---------- Modelo de datos ----------
