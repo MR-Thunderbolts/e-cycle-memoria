@@ -1009,10 +1009,12 @@ html.printing .ix-web{display:none!important}html.printing .ix-pdf{display:block
 .opp{position:relative;overflow:hidden;isolation:isolate}
 .opp>.lpopp{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 90% 110% at 100% 100%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 90% 110% at 100% 100%,#000 25%,transparent 75%)}
 /* cierre de Conclusiones */
-.lpclose{position:relative;margin:40px 0 8px;height:300px;border-radius:12px;background:#121212;overflow:hidden}
+.lpclose{position:relative;min-height:max(520px,80vh);background:var(--bg);color:#E2E2E2;overflow:hidden;display:flex;align-items:center;padding:0 clamp(24px,6vw,88px);margin-bottom:72px}
+@media(max-width:700px){.lpclose{align-items:flex-end;padding-bottom:56px}}
 .lpclose .lpc-cv{position:absolute;inset:0}
 .lpc-cv canvas.lpx,.lpopp canvas.lpx{position:absolute;inset:0;width:100%;height:100%;display:block}
-.lpclose .lpc-t{position:absolute;left:20px;bottom:16px;font:600 11px/1 var(--mono);letter-spacing:.08em;color:#9AA3A0}
+.lpclose .op-in{position:relative;z-index:1}
+.lpclose .lpc-t{display:block;margin-top:18px;font-size:clamp(28px,3.4vw,42px);line-height:1.1;font-weight:700;color:#F4F4F2;letter-spacing:-.02em}
 @media print{.chip.lp-q::before{--lpn:initial}.c-ver::before{--lpn:3!important}.c-dec::before,.c-int::before{--lpn:2!important}.c-sup::before{--lpn:1!important}.c-pro::before{--lpn:0!important}.lpclose,.lpopp{display:none!important}.lpw.lp-q .w5{fill:#19B99A}.lpw.lp-q .w3{fill:#8FD9C6}.lpw.lp-q .wg{stroke:#19B99A}}
 </style>
 </head>
@@ -2978,12 +2980,12 @@ document.querySelectorAll('.opp').forEach(o=>{const h=document.createElement('di
 const RECY=new Path2D('m389-626 68-113-59-98q-12-20-34.5-20T329-837l-77 129q-8 14-4.5 30.5T265-653l69 41q14 8 30.5 4t24.5-18Zm366 306-68-113q-9-14-4.5-30.5T701-488l70-40q14-8 30-4t24 18l44 73q11 17 12 38t-9 39q-10 20-29.5 32T800-320h-45ZM606-74l-98-98q-12-12-12-28t12-28l98-98q10-10 22-5t12 19v32h190l-58 116q-11 20-30 32t-42 12h-60v32q0 14-12 19t-22-5Zm-353-46q-20 0-36.5-10.5T192-158q-8-16-7.5-33.5T194-224l34-56h132q17 0 28.5 11.5T400-240v80q0 17-11.5 28.5T360-120H253Zm-99-114L89-364q-9-18-8.5-38.5T92-441l16-27-27-16q-11-7-9-20.5T87-521l133-33q16-4 30.5 4.5T269-525l33 134q3 13-8 21t-22 1l-27-17-91 152Zm501-352-133-33q-13-3-14.5-16.5T517-656l27-16-125-208h141q21 0 39.5 10.5T629-841l52 87 26-16q11-7 22 1t8 21l-33 133q-4 16-18.5 24.5T655-586Z');
 function rmask(N){const S=6,oc=document.createElement('canvas');oc.width=oc.height=N*S;const o=oc.getContext('2d');o.scale(N*S/960,N*S/960);o.translate(0,960);o.fill(RECY);const id=o.getImageData(0,0,N*S,N*S).data,m=new Uint8Array(N*N);
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){let on=0;for(let y=0;y<S;y++)for(let x=0;x<S;x++)if(id[((r*S+y)*N*S+c*S+x)*4+3]>127)on++;m[r*N+c]=on/(S*S)>.45?1:0}return m}
-const c6=document.querySelector('#c6 .prose');
-if(c6){const box=document.createElement('div');box.className='lpclose';box.setAttribute('aria-hidden','true');box.innerHTML='<div class="lpc-cv"></div><span class="lpc-t">clasificar · trazar · educar</span>';c6.appendChild(box);
+const c6=document.querySelector('#c6');
+if(c6){const box=document.createElement('div');box.className='lpclose';box.setAttribute('aria-hidden','true');box.innerHTML='<div class="lpc-cv"></div><div class="op-in"><span class="eyebrow">Cierre</span><span class="lpc-t">clasificar · trazar · educar</span></div>';c6.after(box);
   let MK=null,MN=0;const LOOP=12;
-  new View(box.querySelector('.lpc-cv'),{fmt:'campo',n:5,fx:.5,cell:(W,H)=>H/28,state:()=>'reposo',cap:(v,L)=>{
-    const N=Math.min(v.rows-2,v.cols-4);if(N!==MN){MN=N;MK=rmask(N)}
-    const ox=Math.floor((v.cols-N)/2),oy=Math.floor((v.rows-N)/2),t=v.t%LOOP;
+  new View(box.querySelector('.lpc-cv'),{fmt:'campo',n:5,fx:.5,cell:()=>LPCELL(),state:()=>'reposo',cap:(v,L)=>{
+    const P=v.W<700,N=P?Math.min(v.cols-2,Math.floor(v.rows*.5)):Math.min(v.rows-4,Math.floor(v.cols*.42));if(N!==MN){MN=N;MK=rmask(N)}
+    const ox=P?Math.floor((v.cols-N)/2):Math.min(v.cols-N-1,Math.max(0,Math.round(v.cols*.72-N/2))),oy=P?2:Math.floor((v.rows-N)/2),t=v.t%LOOP;
     for(let i=0;i<L.length;i++)L[i]*=.45;
     for(let r=0;r<N;r++)for(let c=0;c<N;c++){if(!MK[r*N+c])continue;const i=(oy+r)*v.cols+ox+c,h=hsh(i*7.13);
       const fy=(N-r)/N,dc=Math.abs(c-N/2)/N,born=1+fy*2.4+dc*.8+h*.5,edge=Math.min(r,c,N-1-r,N-1-c,(N-1)/2)/((N-1)/2),die=10.2+(1-edge)*0+edge*1.3+h*.3;
