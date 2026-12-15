@@ -102,7 +102,7 @@ BLOCKS['BMC'] = '''
   <div class="b5"><span class="eyebrow">Relación</span><p>Piloto acompañado con el operador y soporte continuo.</p></div>
   <div class="b6"><span class="eyebrow">Canales</span><p>Web app para el ciudadano. Venta directa al operador piloto. Municipio como puente.</p></div>
   <div class="b7"><span class="eyebrow">Segmentos</span><span class="tag pay">Podría pagar</span><p>Sistema de gestión o productor (por el dato trazado), con el operador piloto como usuario del software. Hipótesis.</p><span class="tag use">Usa</span><p>Ciudadanos del sur de Santiago; piloto en La Florida.</p></div>
-  <div class="b8"><span class="eyebrow">Costos</span><p>Desarrollo y hosting; incorporación de comercios. La logística y la flota del retiro son del operador. Montos por estimar.</p></div>
+  <div class="b8"><span class="eyebrow">Costos</span><p>Desarrollo y hosting; incorporación de comercios. La logística y la flota del retiro son del operador. Unos $417.000 al mes en la etapa académica e inversión de unos $7 M para el piloto (ver 5.9).</p></div>
   <div class="b9"><span class="eyebrow">Ingresos</span><p>Hipótesis híbrida, no validada con operadores: el operador piloto usa el software (configuración y licencia) y el sistema de gestión o el productor pagaría por el dato trazado, con un cobro variable por aparato o tonelada trazada. e-cycle no es Sistema de Gestión (Art. 20) ni opera flota propia.</p></div>
 </div>
 <p class="cap">Supuesto: Primer borrador del modelo de negocio (I+E III, evaluación 3), ajustado a software para un operador piloto con logística del operador. Proyección: se valida con un operador.</p>
