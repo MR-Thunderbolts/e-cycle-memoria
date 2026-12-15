@@ -163,5 +163,5 @@ en_html = ''.join(f'<li><b>{t}</b><small>{f}</small>' + (f'<em>{n}</em>' if n el
 D['DMODEL'] = f'''<figure class="dmodel">
 <ul>{en_html}</ul>
 <p class="dm-rel"><span>Persona → Declaración → Recepción → Lote → Reporte</span><span>Solicitud → Parada → Ruta</span><span>Todo cambio de estado escribe un Evento</span></p>
-<figcaption class="cap">Fig. 5.3e · Modelo de datos básico propuesto, en doce entidades. <span class="chip c-sup">Propuesto · no implementado</span></figcaption>
+<figcaption class="cap">Fig. 5.3e · Modelo de datos básico propuesto, en doce entidades; propuesto, no implementado.</figcaption>
 </figure>'''
