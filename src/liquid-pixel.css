@@ -30,7 +30,7 @@
 .opp{position:relative;overflow:hidden;isolation:isolate}
 .opp>.lpopp{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 90% 110% at 100% 100%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse 90% 110% at 100% 100%,#000 25%,transparent 75%)}
 /* cierre de Conclusiones */
-.lpclose{position:relative;min-height:max(520px,80vh);background:var(--bg);color:#E2E2E2;overflow:hidden;display:flex;align-items:center;padding:0 clamp(24px,6vw,88px);margin-bottom:72px}
+.lpclose{position:relative;min-height:max(520px,80vh);background:var(--bg);color:#E2E2E2;overflow:hidden;display:flex;align-items:center;padding:0 clamp(24px,6vw,88px)}
 @media(max-width:700px){.lpclose{align-items:flex-end;padding-bottom:56px}}
 .lpclose .lpc-cv{position:absolute;inset:0}
 .lpc-cv canvas.lpx,.lpopp canvas.lpx{position:absolute;inset:0;width:100%;height:100%;display:block}

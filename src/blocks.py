@@ -51,7 +51,7 @@ BLOCKS['PROTO'] = '''
     <h4>El MVP, funcionando</h4>
     <p>Es la versión de mayor fidelidad del producto, con todos los ajustes del prototipo de Figma aplicados. Navega Explorar, Retiro y Beneficios dentro del marco, o ábrelo en tu celular.</p>
     <p class="btns"><a class="btn" href="https://e-cycle-tau.vercel.app" target="_blank" rel="noopener">Abrir e-cycle-tau.vercel.app ↗</a><a class="btn ghost" href="https://www.figma.com/design/JZAtWuWnesyXYAVKl7o0G4/02-Producto?node-id=0-1" target="_blank" rel="noopener">Prototipo en Figma ↗</a></p>
-    <p class="cap">Solo frontend, sin backend ni datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
+    <p class="cap">Con un backend de prueba que registra entregas y retiros; sin datos de uso real. Los 11 puntos son reales; los comercios del canje, de ejemplo.</p>
     <div class="qrs"><div class="qr">QRVERCEL<span>Escanea para abrir el MVP</span></div><div class="qr">QRFIGMA<span>Escanea para abrir el diseño en Figma</span></div></div>
   </div>
 </div>
@@ -62,7 +62,7 @@ BLOCKS['CYCLES'] = '''
   <div class="cycle"><span class="eyebrow">Ciclo 1</span><h4>Focus group presencial</h4><dl><dt>Formato</dt><dd>Moderado, en sala, con tareas guiadas</dd><dt>Participantes</dt><dd>Cerca de 15 estudiantes de INACAP · 12 de noviembre de 2026</dd><dt>Prototipo</dt><dd>MVP en Vercel</dd><dt>Tareas</dt><dd>Encontrar y filtrar un punto · declarar un aparato · canjear · pedir retiro</dd><dt>Registro</dt><dd>Audio transcrito; hallazgos cualitativos, sin conteos[^focus]</dd></dl></div>
   <div class="cycle"><span class="eyebrow">Ciclo 2</span><h4>Test no moderado en Maze</h4><dl><dt>Formato</dt><dd>Remoto, sin moderador</dd><dt>Participantes</dt><dd>12 personas · 23 y 24 de noviembre de 2026</dd><dt>Prototipo</dt><dd>Figma «E-Cycle V2.1», con los ajustes del ciclo 1</dd><dt>Tareas</dt><dd>Pedir un retiro · encontrar dónde canjear · escalas, ranking y pregunta abierta</dd><dt>Métricas</dt><dd>Éxito, abandono, clics fallidos y tiempo[^maze]</dd></dl></div>
 </div>
-<p class="cap"><span class="chip c-sup">Límite</span> Muestras pequeñas y por conveniencia: orientan el diseño, no representan a la población.</p>
+<p class="cap">Límite: Muestras pequeñas y por conveniencia: orientan el diseño, no representan a la población.</p>
 '''
 
 BLOCKS['RESULTS'] = '''
@@ -105,7 +105,7 @@ BLOCKS['BMC'] = '''
   <div class="b8"><span class="eyebrow">Costos</span><p>Desarrollo y hosting; incorporación de comercios. La logística y la flota del retiro son del operador. Montos por estimar.</p></div>
   <div class="b9"><span class="eyebrow">Ingresos</span><p>Hipótesis híbrida, no validada con operadores: el operador piloto usa el software (configuración y licencia) y el sistema de gestión o el productor pagaría por el dato trazado, con un cobro variable por aparato o tonelada trazada. e-cycle no es Sistema de Gestión (Art. 20) ni opera flota propia.</p></div>
 </div>
-<p class="cap"><span class="chip c-sup">Supuesto</span> Primer borrador del modelo de negocio (I+E III, evaluación 3), ajustado a software para un operador piloto con logística del operador. Proyección: se valida con un operador.</p>
+<p class="cap">Supuesto: Primer borrador del modelo de negocio (I+E III, evaluación 3), ajustado a software para un operador piloto con logística del operador. Proyección: se valida con un operador.</p>
 '''
 
 A = [
@@ -166,7 +166,7 @@ FIGMA_CONDUCTOR = FIGMA_BASE + '?node-id=1-30020'
 BLOCKS['B2B'] = f'''
 <aside class="b2b" aria-labelledby="b2b-t">
   <div class="b2b-txt">
-    <span class="chip c-pro">Proyección · tesis B2B no validada</span>
+    <span class="eyebrow">Proyección</span>
     <h4 id="b2b-t">Gestión y Conductor: diseñadas, no validadas</h4>
     <p>Las dos capas del operador existen solo como pantallas en Figma, en el archivo 02 · Producto (páginas «Gestión · proyección» y «Conductor · proyección»). No tienen código ni se probaron con nadie: no hubo contacto con Pañiwe ni con otro operador, así que lo que muestran es cómo podría trabajar un operador, no cómo trabaja. La capa ciudadana es la única programada y se puede abrir en Vercel.</p>
     <p class="btns"><a class="btn ghost" href="{FIGMA_GESTION}" target="_blank" rel="noopener">Gestión en Figma ↗</a><a class="btn ghost" href="{FIGMA_CONDUCTOR}" target="_blank" rel="noopener">Conductor en Figma ↗</a><a class="btn ghost" href="{VERCEL}" target="_blank" rel="noopener">Ciudadano en Vercel ↗</a></p>
